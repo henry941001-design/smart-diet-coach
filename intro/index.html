@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>智能飲控 飲食教練</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday product site for a student team's proposal, warm and clear
+   IDEA a lunch tray and the walk to the next meal: record, understand, choose
+   PICTURE the concept phone screens up top, then a working demo where the recorded lunch drives the dinner pick
+   COLOUR white ground, leaf green fields, carrot orange accent, rice white in panels
+   TYPE Noto Sans TC 900 display + Noto Sans TC 400/500 text
+   LAYOUT laptop: title across green band, screens beneath; phone: title, screens, sections stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1712);--ink:light-dark(#14201a,#e9f1eb);--mute:light-dark(#4d5d54,#a9bab0);--leaf:light-dark(#1d6b44,#16402b);--leaf2:light-dark(#2f8a5a,#2f8a5a);--onleaf:#f3faf5;--panel:light-dark(#f1f6f1,#16231c);--line:light-dark(#d5e2d8,#2a3d32);--carrot:light-dark(#e2670f,#ff8f3a);--carrotbg:light-dark(#fff1e5,#3a2412)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{line-height:1.15;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,42px);font-weight:900}
+h3{font-size:19px;font-weight:700}
+p{margin:0}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:var(--leaf);color:var(--onleaf);border-bottom:1px solid #ffffff22}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:0 max(5vw,16px);height:56px}
+.brand{font-weight:900;font-size:18px;white-space:nowrap;display:flex;align-items:center;gap:8px;text-decoration:none}
+.links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.links a{flex:none;text-decoration:none;padding:8px 12px;border-radius:8px;font-size:15px;opacity:.88}
+.links a:hover,.links a:focus-visible{background:#ffffff1f;opacity:1;outline:none}
+.hero{background:var(--leaf);color:var(--onleaf);padding-bottom:0}
+.hero h1{font-size:clamp(36px,6vw,64px);font-weight:900;max-width:15em}
+.hero .sub{font-size:clamp(17px,2vw,20px);margin-top:16px;max-width:36em;opacity:.92}
+.meta{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:20px;font-size:15px;opacity:.85}
+.meta span{white-space:nowrap}
+.shot{margin:40px auto 0;max-width:1000px;background:#eef3f6;border-radius:20px 20px 0 0;overflow:hidden;box-shadow:0 -1px 0 #ffffff30}
+.shot img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.cap{font-size:14px;color:var(--mute);text-align:center;padding:10px 16px 0}
+.lead{font-size:17px;color:var(--mute);max-width:44em;margin-top:14px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:stretch;margin-top:32px}
+.pains{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+.pains li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;padding:16px;border-radius:14px;background:var(--panel)}
+.ico{width:44px;height:44px;border-radius:12px;background:var(--leaf);display:grid;place-items:center}
+.ico svg{width:24px;height:24px;stroke:var(--onleaf);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pains p{color:var(--mute);font-size:15px}
+.tag{display:inline-block;margin-top:18px;background:var(--carrotbg);color:var(--carrot);font-weight:700;padding:6px 14px;border-radius:99px;font-size:15px}
+.photo{border-radius:18px;overflow:hidden;min-height:300px;position:relative}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.route{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:36px;position:relative}
+.route::before{content:"";position:absolute;left:12%;right:12%;top:34px;border-top:3px dashed var(--leaf2)}
+.stop{text-align:center;padding:0 10px;position:relative}
+.stop .dot{width:68px;height:68px;margin:0 auto 14px;border-radius:50%;background:var(--bg);border:3px solid var(--leaf2);display:grid;place-items:center;font-weight:900;font-size:22px;color:var(--leaf2)}
+.stop:last-child .dot{background:var(--carrot);border-color:var(--carrot);color:#fff}
+.stop p{color:var(--mute);font-size:15px;margin-top:6px}
+.note{margin-top:28px;padding:14px 18px;border-left:4px solid var(--carrot);background:var(--carrotbg);border-radius:0 10px 10px 0;font-size:15px}
+.demo{background:var(--panel)}
+.demo-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:32px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:22px}
+.card h3{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.card h3 small{font-size:13px;font-weight:500;color:var(--mute)}
+.food{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.food b{font-weight:700}
+.food .low{display:block;font-size:13px;color:var(--carrot);font-weight:500}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{font:inherit;font-size:15px;border:0;background:transparent;color:var(--ink);min-width:48px;min-height:44px;padding:0 10px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--leaf2);color:#fff}
+.seg button:focus-visible,.btn:focus-visible,.chk:focus-within{outline:3px solid var(--carrot);outline-offset:2px}
+.kcal{display:flex;align-items:baseline;gap:8px;margin-top:18px}
+.kcal strong{font-size:clamp(40px,6vw,54px);font-weight:900;color:var(--leaf2);line-height:1;font-variant-numeric:tabular-nums}
+.macros{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--mute);font-size:15px;margin-top:6px}
+.macros span{white-space:nowrap}
+.btn{font:inherit;font-weight:700;border:0;border-radius:12px;min-height:48px;padding:0 20px;cursor:pointer;background:var(--leaf2);color:#fff;width:100%;margin-top:18px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);width:auto;margin-top:0;min-height:44px}
+.btn[disabled]{opacity:.55;cursor:default}
+.day{margin-top:20px;padding-top:16px;border-top:1px dashed var(--line);font-size:15px}
+.bar{height:12px;border-radius:99px;background:var(--panel);overflow:hidden;margin:6px 0 10px;border:1px solid var(--line)}
+.bar i{display:block;height:100%;background:var(--leaf2);transition:width .4s}
+.bar.p i{background:var(--carrot)}
+.row{display:flex;justify-content:space-between;gap:10px}
+.row span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums}
+label.sl{display:block;margin-top:14px;font-size:15px}
+label.sl .row b{color:var(--leaf2);white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--leaf2);height:32px}
+.chk{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:15px;min-height:44px;border-radius:8px}
+.chk input{width:20px;height:20px;accent-color:var(--leaf2)}
+.recs{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.recs li{border:1px solid var(--line);border-radius:14px;padding:14px}
+.recs li.top{border-color:var(--leaf2);box-shadow:inset 4px 0 0 var(--leaf2)}
+.recs .row b{font-size:16px}
+.recs .why{font-size:14px;color:var(--mute);margin-top:4px}
+.recs .fb{color:var(--carrot)}
+.go{font-size:14px;font-weight:700;color:var(--leaf2);white-space:nowrap}
+.empty{color:var(--mute);font-size:15px;padding:16px;text-align:center;border:1px dashed var(--line);border-radius:14px}
+.small{font-size:13px;color:var(--mute);margin-top:12px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:32px}
+.col{border-radius:16px;padding:22px;background:var(--panel);border-top:6px solid var(--leaf2)}
+.col.llm{border-top-color:var(--carrot)}
+.col ul{margin:12px 0 0;padding-left:1.2em;color:var(--mute)}
+.col li{margin-bottom:6px}
+.principle{margin-top:20px;background:var(--leaf);color:var(--onleaf);border-radius:16px;padding:20px 24px;font-weight:700;font-size:17px}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-radius:18px;overflow:hidden;margin-top:32px;border:1px solid var(--line)}
+.vs>div{padding:24px}
+.vs>div:last-child{background:var(--leaf);color:var(--onleaf)}
+.vs ul{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}
+.vs li{padding-left:28px;position:relative}
+.vs li::before{content:"";position:absolute;left:0;top:.55em;width:12px;height:12px;border-radius:50%;border:2px solid currentColor;opacity:.6}
+.vs>div:last-child li::before{background:var(--carrot);border-color:var(--carrot);opacity:1}
+.weeks{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin-top:32px}
+.wk{font-size:13px;color:var(--mute);text-align:center;padding-bottom:6px;white-space:nowrap}
+.ph{border-radius:12px;padding:16px;color:var(--onleaf);background:var(--leaf)}
+.ph:nth-of-type(odd){background:var(--leaf2)}
+.ph.end{background:var(--carrot);color:#fff}
+.ph b{display:block;font-size:17px}
+.ph small{display:block;font-size:13px;opacity:.85;white-space:nowrap}
+.ph p{font-size:14px;margin-top:8px;opacity:.95}
+.goals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:32px}
+.goal{border-radius:16px;background:var(--panel);padding:20px}
+.goal strong{display:block;font-size:clamp(34px,5vw,48px);font-weight:900;color:var(--leaf2);line-height:1.05;white-space:nowrap}
+.goal span{color:var(--mute);font-size:15px}
+.lists{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:18px}
+.lists>div{border:1px solid var(--line);border-radius:16px;padding:20px}
+.lists ul{margin:10px 0 0;padding-left:1.2em;color:var(--mute)}
+.end{background:var(--leaf);color:var(--onleaf);text-align:center}
+.flow{display:flex;justify-content:center;align-items:center;gap:clamp(10px,3vw,28px);font-size:clamp(30px,6vw,60px);font-weight:900;flex-wrap:wrap;margin-top:12px}
+.flow i{font-style:normal;color:var(--carrot)}
+.end p{opacity:.9;margin-top:14px;font-size:17px}
+.end .btn{display:inline-flex;align-items:center;width:auto;background:var(--carrot);margin-top:28px;text-decoration:none}
+footer{background:var(--bg);font-size:14px;color:var(--mute)}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+footer h3{font-size:16px;color:var(--ink);margin-bottom:6px}
+footer ul{margin:0;padding-left:1.1em}
+footer a{overflow-wrap:anywhere}
+@media(max-width:860px){.goals{grid-template-columns:repeat(2,minmax(0,1fr))}.cols{grid-template-columns:minmax(0,1fr)}.demo-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.weeks{grid-template-columns:minmax(0,1fr)}.wk{display:none}.ph{grid-column:auto!important}}
+@media(max-width:600px){.two,.vs,.lists,footer .wrap{grid-template-columns:minmax(0,1fr)}.route{grid-template-columns:minmax(0,1fr);gap:18px}.route::before{left:33px;right:auto;top:20px;bottom:20px;border-top:0;border-left:3px dashed var(--leaf2)}.stop{display:grid;grid-template-columns:68px minmax(0,1fr);gap:14px;text-align:left;align-items:center;padding:0}.stop .dot{margin:0}.brand span{display:none}.shot{border-radius:14px 14px 0 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{transition:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#top"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="#f07a1a"/><path d="M7 14c2-6 9-8 13-7-1 5-5 10-12 9" fill="#f3faf5"/></svg>智能飲控<span>｜AI 飲食教練</span></a>
+  <div class="links">
+    <a href="#problem">痛點</a><a href="#flow">流程</a><a href="#demo">Demo</a><a href="#arch">架構</a><a href="#value">價值</a><a href="#plan">時程</a><a href="#verify">驗證</a>
+  </div>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+  <h1>拍下這一餐，幫你選下一餐</h1>
+  <p class="sub">AI 多模態飲食互動教練：把餐點辨識、營養紀錄、附近餐廳推薦與導航接成同一個流程，讓飲食紀錄直接幫助下一餐的決定。</p>
+  <div class="meta"><span>AI 技術 × 產業應用（健康）</span><span>團隊：劉威昀・郭庭佑・吳瑞豐</span></div>
+  <div class="shot"><img src="demo.jpg" alt="兩支手機的概念介面：左邊確認雞肉便當並估算 620 大卡，右邊推薦 150 元內、步行 10 分鐘內的示意餐廳 A 並提供導航" width="1300" height="867"></div>
+</div></header>
+
+<section class="band" id="problem"><div class="wrap">
+  <h2>拍了午餐，晚餐還是不知道怎麼選</h2>
+  <p class="lead">外食族的問題不只是記錄麻煩，而是資訊彼此沒有接起來。就算知道中午吃了什麼，也很難回答：現在附近有哪些符合預算、又比較符合自己目標的餐點？</p>
+  <div class="two">
+    <div>
+      <ul class="pains">
+        <li><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><h3>記錄耗時</h3><p>查食物熱量、估份量，再到紀錄工具手動輸入。</p></div></li>
+        <li><div class="ico"><svg viewBox="0 0 24 24"><path d="M9 9a3 3 0 1 1 4 2.8c-.7.3-1 .9-1 1.7V14"/><circle cx="12" cy="18" r=".6"/></svg></div><div><h3>知道吃了什麼，仍難決定下一餐</h3><p>紀錄停在「記下來」，沒有變成下一餐的建議。</p></div></li>
+        <li><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s-6-5.5-6-10a6 6 0 0 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg></div><div><h3>還要跨平台找餐廳</h3><p>晚上再打開地圖，逐一確認價格和菜單。</p></div></li>
+      </ul>
+      <span class="tag">初期對象：大學生與上班族</span>
+    </div>
+    <div class="photo"><img src="photo.jpg" alt="用手機拍下桌上餐點的人" loading="lazy" width="800" height="750"></div>
+  </div>
+</div></section>
+
+<section class="band" id="flow" style="background:var(--panel)"><div class="wrap">
+  <h2>四步，從紀錄走到下一餐</h2>
+  <p class="lead">先完成這條核心流程，範圍聚焦校園與辦公商圈。系統辨識食物後，一定會請使用者確認種類和份量，再用營養資料庫估算數值。</p>
+  <div class="route">
+    <div class="stop"><div class="dot">1</div><div><h3>設定目標</h3><p>個人偏好、預算與位置</p></div></div>
+    <div class="stop"><div class="dot">2</div><div><h3>拍照與確認</h3><p>辨識食物，確認份量後估算營養</p></div></div>
+    <div class="stop"><div class="dot">3</div><div><h3>更新當日紀錄</h3><p>比較目前攝取與個人目標</p></div></div>
+    <div class="stop"><div class="dot">4</div><div><h3>推薦與導航</h3><p>篩選附近餐點，說明推薦原因</p></div></div>
+  </div>
+  <p class="note">語音、穿戴裝置與運動追蹤列為後續擴充，不在第一版範圍內。</p>
+</div></section>
+
+<section class="band demo" id="demo"><div class="wrap">
+  <h2>試試看：午餐的紀錄，會改變晚餐的推薦</h2>
+  <p class="lead">左邊調整便當份量並確認記錄，右邊的推薦會依「今天還差多少蛋白質」重新排序。照片無法直接判斷重量、用油或醬料，所以確認這一步刻意保留。</p>
+  <div class="demo-grid">
+    <div class="card">
+      <h3>① 確認這一餐 <small>雞肉便當</small></h3>
+      <div id="foods"></div>
+      <div class="kcal"><strong id="kcal">620</strong><span>kcal（估算）</span></div>
+      <div class="macros" id="macros"></div>
+      <button class="btn" id="save">確認並記錄</button>
+      <div class="day">
+        <div class="row"><span>今日熱量</span><span id="dk"></span></div>
+        <div class="bar"><i id="bk"></i></div>
+        <div class="row"><span>今日蛋白質</span><span id="dp"></span></div>
+        <div class="bar p"><i id="bp"></i></div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>② 推薦下一餐 <small>步行範圍內</small></h3>
+      <label class="sl" for="budget"><span class="row"><span>預算上限</span><b id="bv"></b></span><input type="range" id="budget" min="80" max="250" step="10" value="150"></label>
+      <label class="sl" for="walk"><span class="row"><span>步行時間</span><b id="wv"></b></span><input type="range" id="walk" min="3" max="20" step="1" value="10"></label>
+      <label class="chk" for="pro"><input type="checkbox" id="pro" checked>符合個人蛋白質目標</label>
+      <ul class="recs" id="recs"></ul>
+    </div>
+  </div>
+  <p class="small">示範用的食物數值、每日目標（1,800 kcal、蛋白質 90 g）與店家全部是假設資料，只用來說明流程。</p>
+</div></section>
+
+<section class="band" id="arch"><div class="wrap">
+  <h2>語言模型負責說清楚，不負責決定營養數字</h2>
+  <p class="lead">分工明確的架構：營養數值以後端資料與計算為準，資料來源、估算狀態與使用者修正一起保留，讓結果可以回頭檢查。</p>
+  <div class="cols">
+    <div class="col"><h3>前端與辨識</h3><ul><li>拍照／文字輸入</li><li>視覺模型（CV）提供食物候選</li><li>使用者確認份量</li></ul></div>
+    <div class="col"><h3>後端與資料服務</h3><ul><li>營養資料庫與計算</li><li>當日紀錄與條件排序</li><li>店家資料、地圖導航</li></ul></div>
+    <div class="col llm"><h3>LLM 教練</h3><ul><li>理解使用者需求</li><li>呼叫正確的工具</li><li>解釋推薦理由</li></ul></div>
+  </div>
+  <p class="principle">核心原則：營養數值以後端資料與計算為準，並保留來源與估算狀態。</p>
+  <p class="small">前端規劃使用 React 與 React Native；實際模型與服務版本在實作階段確認。</p>
+</div></section>
+
+<section class="band" id="value" style="background:var(--panel)"><div class="wrap">
+  <h2>不是重做拍照或地圖，而是把它們接起來</h2>
+  <p class="lead">當日攝取、個人目標、預算和偏好一起放進推薦條件。使用者不只看到清單，也懂推薦依據，確認或修正後繼續累積紀錄。</p>
+  <div class="vs">
+    <div><h3>一般分散式作法</h3><ul><li>飲食紀錄與餐廳搜尋分開</li><li>使用者自己整合資訊</li><li>多以距離、評分或熱門度選擇</li></ul></div>
+    <div><h3>本提案</h3><ul><li>紀錄、推薦與導航接續完成</li><li>加入當日攝取與目標差距</li><li>推薦理由可理解、結果可修正</li></ul></div>
+  </div>
+  <p class="small">差異在流程整合與推薦依據；實際效益仍須透過使用者測試驗證。</p>
+</div></section>
+
+<section class="band" id="plan"><div class="wrap">
+  <h2>八週做出一套能操作的核心流程原型</h2>
+  <p class="lead">提案通過後起算，每個階段都以可操作的功能為交付，優先讓整條流程跑通。工作依後端整合、影像與營養、前端介面、推薦與測試四個模組分配。</p>
+  <div class="weeks">
+    <div class="wk">第 1 週</div><div class="wk">第 2 週</div><div class="wk">第 3 週</div><div class="wk">第 4 週</div><div class="wk">第 5 週</div><div class="wk">第 6 週</div><div class="wk">第 7 週</div><div class="wk">第 8 週</div>
+    <div class="ph" style="grid-column:span 2"><small>1–2 週</small><b>需求與設計</b><p>資料來源與原型、系統架構</p></div>
+    <div class="ph" style="grid-column:span 3"><small>3–5 週</small><b>辨識與紀錄</b><p>營養估算、每日攝取</p></div>
+    <div class="ph" style="grid-column:span 2"><small>6–7 週</small><b>推薦與教練</b><p>餐廳與導航、工具串接</p></div>
+    <div class="ph end"><small>第 8 週</small><b>整合與驗證</b><p>使用者任務、成果展示</p></div>
+  </div>
+  <p class="small">成員分工與實際進度由團隊確認。</p>
+</div></section>
+
+<section class="band" id="verify" style="background:var(--panel)"><div class="wrap">
+  <h2>用相同任務比較：人工流程 vs. 原型</h2>
+  <p class="lead">以下都是預計的驗證目標，目前尚無實測成績。</p>
+  <div class="goals">
+    <div class="goal"><strong>≥10 位</strong><span>目標使用者</span></div>
+    <div class="goal"><strong>−30%</strong><span>操作時間</span></div>
+    <div class="goal"><strong>≥80%</strong><span>核心任務完成率</span></div>
+    <div class="goal"><strong>≥4/5</strong><span>整體滿意度</span></div>
+  </div>
+  <div class="lists">
+    <div><h3>對照方式</h3><ul><li>同一情境任務，分別用人工搜尋紀錄流程與原型完成</li><li>營養估算另以有標示、可查證的餐點比較，分開檢查辨識正確率與熱量、三大營養素誤差</li></ul></div>
+    <div><h3>風險處理</h3><ul><li>辨識不確定：先請使用者確認</li><li>資料不足：退回類型、預算、距離的保守推薦</li><li>個資：最小蒐集，限制資料存取</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band end"><div class="wrap">
+  <h2>讓飲食紀錄接上下一餐</h2>
+  <div class="flow"><span>記錄</span><i>→</i><span>理解</span><i>→</i><span>選擇</span></div>
+  <p>以可操作原型，驗證更順暢的外食決策流程。</p>
+  <a class="btn" href="#demo">再試一次 Demo</a>
+  <p class="small" style="color:inherit;opacity:.8">本服務定位為一般飲食資訊，不取代醫療專業。</p>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div><h3>智能飲控</h3><p>AI 多模態飲食互動教練｜AI 技術 × 產業應用（健康）<br>劉威昀・郭庭佑・吳瑞豐</p><p style="margin-top:8px">內容依據：AI多模態飲食互動教練_企劃書.docx</p></div>
+  <div><h3>圖片來源</h3><ul>
+    <li><a href="https://unsplash.com/photos/people-taking-photos-of-food-at-a-cafe-table-Fnhd7Ndr4p8">Wenbin Sia / Unsplash</a>（拍照用餐）</li>
+    <li>Demo 圖：OpenAI 影像生成的概念介面，店家、地圖與數值皆為示意</li>
+  </ul></div>
+</div></footer>
+
+<script>
+{
+const foods=[
+  {n:'雞肉',k:250,p:27,f:15,c:2},
+  {n:'白飯',k:320,p:6,f:1,c:70},
+  {n:'青菜',k:50,p:2,f:4,c:3,low:true}
+];
+const mult=[0.5,1,1.5],names=['少','正常','多'];
+const sel=[1,1,1];
+const target={k:1800,p:90};
+const day={k:520,p:28};/* 示意：早餐已記錄 */
+let saved=false;
+const shops=[
+  {n:'示意餐廳 A',d:'雞肉蔬菜餐',price:140,walk:6,p:38},
+  {n:'示意餐廳 B',d:'鮭魚炊飯',price:180,walk:8,p:32},
+  {n:'示意餐廳 C',d:'牛肉湯麵',price:130,walk:12,p:30},
+  {n:'示意餐廳 D',d:'豆腐蔬食便當',price:120,walk:9,p:22},
+  {n:'示意餐廳 E',d:'自助餐',price:110,walk:4,p:null},
+  {n:'示意餐廳 F',d:'嫩煎雞胸沙拉碗',price:210,walk:15,p:42}
+];
+const $=id=>document.getElementById(id);
+const meal=()=>foods.reduce((a,x,i)=>{const m=mult[sel[i]];a.k+=x.k*m;a.p+=x.p*m;a.f+=x.f*m;a.c+=x.c*m;return a},{k:0,p:0,f:0,c:0});
+function renderFoods(){
+  $('foods').innerHTML=foods.map((x,i)=>`<div class="food"><div><b>${x.n}</b>${x.low?'<span class="low">辨識信心較低，請確認份量或改用文字輸入</span>':''}</div><div class="seg" role="group" aria-label="${x.n}份量">${names.map((t,j)=>`<button type="button" data-i="${i}" data-j="${j}" aria-pressed="${sel[i]===j}">${t}</button>`).join('')}</div></div>`).join('');
+  const m=meal();
+  $('kcal').textContent=Math.round(m.k);
+  $('macros').innerHTML=`<span>蛋白質 ${Math.round(m.p)} g</span><span>脂肪 ${Math.round(m.f)} g</span><span>碳水 ${Math.round(m.c)} g</span>`;
+}
+function renderDay(){
+  const m=saved?meal():{k:0,p:0};
+  const k=day.k+m.k,p=day.p+m.p;
+  $('dk').textContent=`${Math.round(k)} / ${target.k} kcal`;
+  $('dp').textContent=`${Math.round(p)} / ${target.p} g`;
+  $('bk').style.width=Math.min(100,k/target.k*100)+'%';
+  $('bp').style.width=Math.min(100,p/target.p*100)+'%';
+  $('save').textContent=saved?'已記錄，可再調整後更新':'確認並記錄';
+  return Math.max(0,target.p-p);
+}
+function renderRecs(){
+  const need=renderDay();
+  const b=+$('budget').value,w=+$('walk').value,pro=$('pro').checked;
+  $('bv').textContent=`${b} 元內`;$('wv').textContent=`${w} 分鐘內`;
+  const fit=shops.filter(s=>s.price<=b&&s.walk<=w);
+  const score=s=>{if(s.p==null)return -1;return pro?-Math.abs(Math.min(s.p,need)-need)+s.p/100:-s.walk};
+  fit.sort((a,c)=>(a.p==null)-(c.p==null)||score(c)-score(a));
+  if(!fit.length){$('recs').innerHTML='<li class="empty">這個預算與步行範圍內沒有找到店家，試著放寬條件。</li>';return}
+  $('recs').innerHTML=fit.slice(0,3).map((s,i)=>{
+    let why=`NT$${s.price}，在 ${b} 元內；步行 ${s.walk} 分鐘。`;
+    if(s.p==null)why=`<span class="fb">缺少可靠的菜單營養資料，只依類型、預算與距離推薦，不自行補出營養數值。</span>`;
+    else if(pro)why+=` 蛋白質約 ${s.p} g，今天還差約 ${Math.round(need)} g。`;
+    return `<li class="${i===0&&s.p!=null?'top':''}"><div class="row"><b>${s.n}｜${s.d}</b><span class="go">查看導航 →</span></div><div class="why">${why}</div></li>`;
+  }).join('');
+}
+$('foods').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;sel[+t.dataset.i]=+t.dataset.j;renderFoods();renderRecs()});
+$('save').addEventListener('click',()=>{saved=true;renderRecs()});
+['budget','walk','pro'].forEach(id=>$(id).addEventListener('input',renderRecs));
+renderFoods();renderRecs();
+}
+</script>
+</body>
+</html>
