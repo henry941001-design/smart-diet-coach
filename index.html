@@ -17,6 +17,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1712);--ink:light-dark(#14201a,#e9f1eb);--mute:light-dark(#53625a,#a9bab0);--leaf:light-dark(#1d6b44,#174a31);--g:light-dark(#2a8656,#3aa36c);--panel:light-dark(#f2f7f3,#16231c);--line:light-dark(#d3e0d6,#2a3d32);--c:light-dark(#d45f0c,#ff9445);--cbg:light-dark(#fff1e5,#3a2412);--err:light-dark(#b3261e,#ff8a80)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
 h1,h2,h3{margin:0;line-height:1.2;letter-spacing:-.01em}
 h2{font-size:clamp(24px,3.4vw,32px);font-weight:900}
@@ -47,7 +48,8 @@ main{max-width:1080px;margin:0 auto;padding:clamp(20px,3vw,36px) max(3vw,16px) 6
 .or::before,.or::after{content:"";flex:1;border-top:1px solid var(--line)}
 .field{display:grid;gap:4px;font-size:15px}
 .field span{color:var(--mute);font-size:14px}
-input[type=text],input[type=number],select{font-size:16px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);min-height:44px;width:100%}
+input[type=text],input[type=number],input[type=date],select{font-size:16px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg);min-height:44px;width:100%}
+input[type=date]{width:auto;cursor:pointer}
 input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--c);outline-offset:1px}
 .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .row>.grow{flex:1 1 180px}
@@ -82,6 +84,11 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid 
 .note{font-size:13px;color:var(--mute);margin-top:12px}
 .daynav{display:flex;align-items:center;gap:8px;margin-top:16px;flex-wrap:wrap}
 .daynav b{font-size:18px;min-width:8em;text-align:center}
+.reportnav{margin-top:16px}.reportnav [aria-pressed=true]{background:var(--g);color:white}
+.reportchange{margin-top:16px}.reportchange b{font-variant-numeric:tabular-nums}
+.foodpick{display:grid;gap:6px}.directory{margin-top:16px}.directory .shops{max-height:420px;overflow:auto;padding-right:4px}
+.directory .shops li{flex-wrap:wrap}.directory h3{margin-bottom:10px}
+.shop-links{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
 .st{background:var(--panel);border-radius:16px;padding:16px}
 .st .v{font-size:clamp(26px,3.6vw,34px);font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -143,7 +150,7 @@ summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:
         <img id="preview" alt="" hidden>
       </label>
       <div class="or">或用文字描述</div>
-      <div class="row"><input type="text" id="desc" class="grow" placeholder="例如：雞腿便當，飯吃一半" aria-label="用文字描述這一餐"></div>
+      <div class="row"><input type="text" id="desc" class="grow" maxlength="300" placeholder="例如：雞腿便當，飯吃一半" aria-label="用文字描述這一餐"></div>
       <div class="row" style="margin-top:12px">
         <button class="btn grow" id="analyze" type="button">AI 辨識</button>
         <button class="btn alt" id="addManual" type="button">手動加入食物</button>
@@ -153,6 +160,7 @@ summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:
     <div class="card">
       <div class="ith"><h3>確認種類與份量</h3>
         <select id="slot" aria-label="餐別" style="width:auto"><option>早餐</option><option>午餐</option><option>晚餐</option><option>點心</option></select></div>
+      <div class="row" style="margin-top:10px"><label for="mealDate">用餐日期</label><input type="date" id="mealDate" required></div>
       <p class="note" id="aiNote" style="margin-top:6px"></p>
       <div class="items" id="items"></div>
       <div class="total"><strong id="tk">0</strong><span>kcal（估算）</span></div>
@@ -165,9 +173,21 @@ summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:
 
 <section class="view" id="v-today">
   <h2>今日紀錄</h2>
-  <div class="daynav"><button class="btn alt sm" id="prevDay" type="button" aria-label="前一天">‹ 前一天</button><b id="dayLabel"></b><button class="btn alt sm" id="nextDay" type="button" aria-label="後一天">後一天 ›</button></div>
-  <div class="stats" id="stats"></div>
-  <div class="meals" id="meals"></div>
+  <div class="row reportnav" id="reportNav" aria-label="紀錄範圍">
+    <button class="btn alt sm" type="button" data-period="day" aria-pressed="true">單日</button>
+    <button class="btn alt sm" type="button" data-period="week" aria-pressed="false">週報</button>
+    <button class="btn alt sm" type="button" data-period="month" aria-pressed="false">月報</button>
+  </div>
+  <div id="dayView">
+    <div class="daynav"><button class="btn alt sm" id="prevDay" type="button" aria-label="前一天">‹ 前一天</button><input type="date" id="historyDate" aria-label="查看紀錄日期" required><button class="btn alt sm" id="nextDay" type="button" aria-label="後一天">後一天 ›</button><button class="btn alt sm" id="goToday" type="button">回今天</button></div>
+    <div class="stats" id="stats"></div>
+    <div class="meals" id="meals"></div>
+  </div>
+  <div id="periodView" hidden>
+    <div class="row reportchange"><button class="btn alt sm" id="prevPeriod" type="button">上一期</button><b id="periodLabel"></b><button class="btn alt sm" id="nextPeriod" type="button">下一期</button></div>
+    <div class="stats" id="periodStats"></div>
+    <p class="note" id="periodNote"></p>
+  </div>
   <p class="status" id="syncStatus"></p>
 </section>
 
@@ -180,11 +200,23 @@ summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:
     <label class="field"><span>所在位置（導航搜尋用）</span><input type="text" id="fLoc" placeholder="例如：台科大、公館站"></label>
   </div>
   <div class="recs" id="recs"></div>
-  <div class="row" style="margin-top:14px"><button class="btn" id="coachBtn" type="button">請 AI 教練說明第一名</button></div>
-  <div class="coach" id="coach" hidden></div>
-  <details id="shopBox">
-    <summary>附近店家資料（共用清單）</summary>
-    <p class="note" style="margin-top:0">登錄常去的店家後，推薦會用真實價格與步行時間；有店家標示的熱量與蛋白質就能依營養排序，沒有的會退回只看預算與距離。這份清單和能編輯這個頁面的人共用。</p>
+  <div class="row" style="margin-top:14px"><button class="btn" id="coachBtn" type="button">為什麼推薦這道？</button></div>
+  <div class="coach" id="coach" role="status" hidden></div>
+  <details id="shopBox" open>
+    <summary>附近店家資料</summary>
+    <div class="directory">
+      <h3>台科大周邊餐廳 <span class="badge" id="directoryCount"></span></h3>
+      <form class="row" id="placeForm" role="search">
+        <input class="grow" type="text" id="placeQuery" maxlength="80" placeholder="輸入店名、地址或料理類型" aria-label="搜尋附近店家">
+        <button class="btn alt" type="submit">搜尋地圖</button>
+      </form>
+      <p class="status" id="placeStatus" role="status"></p>
+      <ul class="shops" id="placeHits" aria-label="地圖搜尋結果" hidden></ul>
+      <p class="note" id="placeCredit" hidden>地圖搜尋由 <a href="https://www.geoapify.com/" target="_blank" rel="noopener">Geoapify</a> 提供，圖資 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>。</p>
+      <ul class="shops" id="directory" aria-label="台科大周邊餐廳清單"></ul>
+    </div>
+    <h3>已登錄餐點</h3>
+    <p class="note">選店家可帶入店名和地址。登錄餐點、價格與步行時間後，才會列入下一餐推薦。</p>
     <ul class="shops" id="shops"></ul>
     <form class="shopform" id="shopForm">
       <label class="field w2"><span>店名 *</span><input type="text" id="sName" required maxlength="40"></label>
@@ -223,6 +255,7 @@ summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:
 <p class="foot">智能飲控是一般飲食資訊服務，不取代醫療專業。營養表為常見食物的約略值（每 100 g 熟重），精確數值請以衛福部食品營養成分資料庫或店家標示為準；套餐價格為台灣常見價位估計。紀錄只存在你自己的帳號空間，別人看不到。</p>
 </main>
 
+<script src="catalog.js"></script>
 <script>
 {
 const FOODS={
@@ -243,7 +276,23 @@ danbing:['蛋餅',230,8,11,25,['egg']],fries:['薯條',312,3.4,15,41,[]],curry:[
 soymilk:['無糖豆漿',35,3.5,1.9,1,[],'ml'],milk:['鮮奶',63,3.2,3.6,4.8,['dairy'],'ml'],
 milktea:['全糖奶茶',60,.8,2,11,['dairy'],'ml'],pearls:['珍珠',140,0,.2,35,[]],yogurt:['無糖優格',60,3.5,3,5,['dairy']],
 banana:['香蕉',85,1.3,.2,22,[]],apple:['蘋果',52,.3,.2,14,[]],guava:['芭樂',38,.8,.1,9,[]],
-cheese:['起司片',330,20,26,4,['dairy']],soup:['清湯',10,.5,.3,1,[],'ml']
+cheese:['起司片',330,20,26,4,['dairy']],soup:['清湯',10,.5,.3,1,[],'ml'],
+tempurashrimp:['炸蝦天婦羅',240,12,12,21,['fish']],
+donburi:['日式丼飯（一般）',168,8,5,23,[]],
+chickenbento:['雞腿便當（一般）',170,10,6,19,['meat']],
+friedchickenbento:['炸雞排便當（一般）',187,9,7,22,['meat']],
+curryrice:['咖哩飯（一般）',157,5,5,23,[]],
+groundporkrice:['滷肉飯',185,5,7,25,['meat','pork']],
+beefnoodle:['牛肉麵（含湯）',101,5,4,11,['meat','beef']],
+ramen:['日式拉麵（含湯）',104,5,4,12,[]],
+driednoodle:['乾麵',181,5,6,27,[]],
+coldnoodle:['涼麵（含醬）',184,6,8,22,[]],
+miso:['味噌湯',35,2,1,4,[],'ml'],
+blacktea:['無糖茶',0,0,0,0,[],'ml'],
+latte:['拿鐵（無糖）',49,3,2,5,['dairy'],'ml'],
+bokchoy:['小白菜（熟）',15,1.5,.2,2,[]],
+broccoli:['青花菜（熟）',35,2.4,.4,7,[]],
+omelette:['煎蛋／蔥蛋',195,12,15,3,['egg']]
 };
 const TEMPLATES=[
 ['烤雞腿便當',120,'雞腿便當',{rice:200,chickenleg:130,vegstir:120,egg:50}],
@@ -268,6 +317,9 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const r0=n=>Math.round(n),r1=n=>Math.round(n*10)/10;
 const pad=n=>String(n).padStart(2,'0');
 const dkey=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const fromKey=key=>new Date(Number(key.slice(0,4)),Number(key.slice(5,7))-1,Number(key.slice(8,10)),12);
+const validDay=key=>/^\d{4}-\d{2}-\d{2}$/.test(key)&&key>='1900-01-01'&&key<=dkey(new Date())&&dkey(fromKey(key))===key;
+const shiftDay=(date,offset)=>new Date(date.getFullYear(),date.getMonth(),date.getDate()+offset,12);
 const nut=(id,g)=>{const f=FOODS[id];if(!f)return{k:0,p:0,f:0,c:0};const m=g/100;return{k:f[1]*m,p:f[2]*m,f:f[3]*m,c:f[4]*m}};
 const sum=a=>a.reduce((s,x)=>({k:s.k+x.k,p:s.p+x.p,f:s.f+x.f,c:s.c+x.c}),{k:0,p:0,f:0,c:0});
 const itemNut=it=>it.id==='custom'?{k:+it.ck||0,p:+it.cp||0,f:+it.cf||0,c:+it.cc||0}:nut(it.id,+it.grams||0);
@@ -276,12 +328,21 @@ const unitOf=id=>FOODS[id]?.[6]||'g';
 
 let profile={...DEF},meals=[],shops=[],items=[],imgBlob=null,src='manual',day=new Date();
 let db=null,uid=null,sample=null,canShop=true,gotPf=false;
+let services={ai:false,places:false},serviceCheck=Promise.resolve();
+async function api(path,body){
+  const res=await fetch('./api/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(30000)});
+  const data=await res.json();
+  if(!res.ok)throw new Error(data.error||'暫時無法連線');
+  return data;
+}
 
 /* ---------- storage ---------- */
-const ls={get(k,d){try{return JSON.parse(localStorage.getItem('zk-'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('zk-'+k,JSON.stringify(v))}catch{}}};
+const ls={get(k,d){try{return JSON.parse(localStorage.getItem('zk-'+k))??d}catch{return d}},set(k,v){localStorage.setItem('zk-'+k,JSON.stringify(v))}};
 function loadLocal(){profile={...DEF,...ls.get('profile',{})};meals=ls.get('meals',[]);shops=ls.get('shops',[]);renderAll()}
 async function boot(){
   loadLocal();
+  if(location.protocol!=='file:')serviceCheck=fetch('./api/config',{signal:AbortSignal.timeout(4000)})
+    .then(res=>res.ok?res.json():null).then(config=>{if(config)services=config}).catch(()=>{});
   const use=window.claude?.use;if(!use)return;
   try{sample=await use('sample')}catch{sample=null}
   try{
@@ -300,79 +361,138 @@ async function boot(){
 }
 async function putMeal(m){
   if(db){await db.collection('data/users/'+uid).doc(m._id).set(strip(m));return}
-  meals=[...meals.filter(x=>x._id!==m._id),m];ls.set('meals',meals);renderAll();
+  const next=[...meals.filter(x=>x._id!==m._id),m];ls.set('meals',next);meals=next;renderAll();
 }
 async function delMeal(id){
   if(db){await db.collection('data/users/'+uid).doc(id).delete();return}
-  meals=meals.filter(x=>x._id!==id);ls.set('meals',meals);renderAll();
+  const next=meals.filter(x=>x._id!==id);ls.set('meals',next);meals=next;renderAll();
 }
 async function putProfile(p){
   if(db){await db.doc('data/users/'+uid+'/profile').set(p);return}
-  profile=p;ls.set('profile',p);renderAll();
+  ls.set('profile',p);profile=p;renderAll();
 }
 async function putShop(s){
   if(db){await db.collection('shops').doc(s._id).set(strip(s));return}
-  shops=[...shops,s];ls.set('shops',shops);renderNext();renderShops();
+  const next=[...shops,s];ls.set('shops',next);shops=next;renderNext();renderShops();
 }
 async function delShop(id){
   if(db){await db.collection('shops').doc(id).delete();return}
-  shops=shops.filter(x=>x._id!==id);ls.set('shops',shops);renderNext();renderShops();
+  const next=shops.filter(x=>x._id!==id);ls.set('shops',next);shops=next;renderNext();renderShops();
 }
 const strip=o=>{const c={...o};delete c._id;return c};
 
 /* ---------- routing ---------- */
 const VIEWS=['record','today','next','goals'];
+let currentView='';
 function route(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'record';
   VIEWS.forEach(x=>{$('v-'+x).classList.toggle('on',x===v)});
   document.querySelectorAll('.tabs a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(v!==currentView){
+    if(v==='record')resetMealDate();
+    if(v==='today'){day=new Date();period='day';periodAnchor=day;renderToday()}
+    currentView=v;
+  }
   if(v==='next')renderNext();}
 window.addEventListener('hashchange',route);
 
 /* ---------- record ---------- */
 const hr=new Date().getHours();$('slot').value=hr<10?'早餐':hr<15?'午餐':hr<21?'晚餐':'點心';
-const foodOptions=sel=>`<option value="" ${sel===''?'selected':''} disabled>請選最接近的食物</option>`+Object.entries(FOODS).map(([k,f])=>`<option value="${k}" ${k===sel?'selected':''}>${esc(f[0])}</option>`).join('')+`<option value="custom" ${sel==='custom'?'selected':''}>自訂數值（例如店家標示）</option>`;
+let manualMealDate=false, savingMeal=false, analyzingMeal=false, photoVersion=0;
+function resetMealDate(){
+  const field=$('mealDate'),today=dkey(new Date());
+  field.min='1900-01-01';field.max=today;field.value=today;manualMealDate=false;
+}
+for(const id of ['mealDate','historyDate']){
+  $(id).addEventListener('click',event=>{
+    try{event.currentTarget.showPicker?.()}catch{}
+  });
+}
+$('mealDate').addEventListener('change',()=>{manualMealDate=true;renderTotal()});
+const foodEntries=Object.entries(FOODS).map(([id,f])=>({
+  id,name:f[0],keys:[f[0],...f[0].split('／'),...(FOOD_ALIASES[id]||[])].map(normalizeSearch)
+}));
+const exactFood=name=>foodEntries.find(f=>f.keys.includes(normalizeSearch(name)))?.id||'';
+function foodOptions(selected,query=''){
+  const key=normalizeSearch(query);
+  const entries=foodEntries.filter(f=>f.id===selected||!key||f.keys.some(k=>k.includes(key)));
+  return `<option value="" ${!selected?'selected':''} disabled>${entries.length?'請選擇食物':'找不到相符品項'}</option>`+
+    entries.map(f=>`<option value="${f.id}" ${f.id===selected?'selected':''}>${esc(f.name)}</option>`).join('')+
+    `<option value="custom" ${selected==='custom'?'selected':''}>自訂數值（例如店家標示）</option>`;
+}
 function renderItems(){
   if(!items.length){$('items').innerHTML='<div class="empty">還沒有食物。上傳照片讓 AI 辨識，或手動加入。</div>'}
   else $('items').innerHTML=items.map((it,i)=>{
     const n=itemNut(it),low=it.conf!=null&&it.conf<.6,unknown=!it.id;
     const u=unitOf(it.id);
     return `<div class="it ${low||unknown?'low':''}">
-      <div class="ith"><div><b>${esc(it.name||FOODS[it.id]?.[0]||'未知食物')}</b>${unknown?'<div class="flag">清單裡沒有這項，請選最接近的食物或輸入自訂數值</div>':low?'<div class="flag">AI 不太確定，請確認種類與份量</div>':''}</div>
+      <div class="ith"><div><b>${esc(it.name||FOODS[it.id]?.[0]||'待選食物')}</b>${unknown?'<div class="flag">請搜尋品項、選相近食物或輸入自訂數值</div>':it.approximate?`<div class="flag">以「${esc(FOODS[it.id][0])}」估算，請確認</div>`:low?'<div class="flag">請確認種類與估算份量</div>':''}</div>
       <button class="x" type="button" data-del="${i}" aria-label="移除這項">×</button></div>
-      <div class="itc"><select data-i="${i}" data-k="id" aria-label="食物種類">${foodOptions(it.id||'')}</select>
+      <div class="itc"><div class="foodpick"><input type="text" data-i="${i}" data-k="search" maxlength="50" placeholder="搜尋食物或別名" aria-label="搜尋食物或別名" value="${esc(it.search||'')}"><select data-i="${i}" data-k="id" aria-label="食物種類">${foodOptions(it.id||'',it.search)}</select></div>
       ${it.id==='custom'?'':`<div class="grams"><button type="button" data-step="-" data-i="${i}" aria-label="減少">−</button><input type="number" min="0" max="3000" inputmode="numeric" data-i="${i}" data-k="grams" value="${r0(+it.grams||0)}" aria-label="份量"><span class="unit">${u}</span><button type="button" data-step="+" data-i="${i}" aria-label="增加">+</button></div>`}</div>
-      ${it.id==='custom'?`<div class="cust">${[['ck','熱量 kcal'],['cp','蛋白質 g'],['cf','脂肪 g'],['cc','碳水 g']].map(([k,l])=>`<label class="field"><span>${l}</span><input type="number" min="0" inputmode="decimal" data-i="${i}" data-k="${k}" value="${esc(it[k]??'')}"></label>`).join('')}</div>`:''}
+      ${it.id==='custom'?`<label class="field"><span>食物名稱</span><input type="text" maxlength="40" data-i="${i}" data-k="name" value="${esc(it.name||'')}"></label><div class="cust">${[['ck','熱量 kcal'],['cp','蛋白質 g'],['cf','脂肪 g'],['cc','碳水 g']].map(([k,l])=>`<label class="field"><span>${l}</span><input type="number" min="0" step="any" inputmode="decimal" data-i="${i}" data-k="${k}" value="${esc(it[k]??'')}"></label>`).join('')}</div>`:''}
       <div class="nut">${r0(n.k)} kcal・蛋白質 ${r1(n.p)} g・脂肪 ${r1(n.f)} g・碳水 ${r1(n.c)} g</div></div>`}).join('');
   renderTotal();
+}
+function mealProblem(){
+  if(manualMealDate&&!validDay($('mealDate').value))return '請選擇今天或更早的用餐日期。';
+  for(const [index,it] of items.entries()){
+    const label=it.name?.trim()||FOODS[it.id]?.[0]||'第 '+(index+1)+' 項';
+    if(!it.id)return label+'還沒選擇食物種類。';
+    if(it.id==='custom'){
+      if(it.ck==null||it.ck===''||!Number.isFinite(+it.ck)||+it.ck<0)return label+'需要填寫有效的熱量。';
+      if(['cp','cf','cc'].some(k=>it[k]!=null&&it[k]!==''&&(!Number.isFinite(+it[k])||+it[k]<0)))return label+'的營養數值需為 0 或正數。';
+    }else if(!(+it.grams>0&&+it.grams<=3000))return label+'的份量需大於 0 且不超過 3000 '+unitOf(it.id)+'。';
+  }
+  return '';
 }
 function renderTotal(){
   const t=sum(items.map(itemNut));
   $('tk').textContent=r0(t.k);
   $('tm').innerHTML=`<span>蛋白質 ${r1(t.p)} g</span><span>脂肪 ${r1(t.f)} g</span><span>碳水 ${r1(t.c)} g</span>`;
-  const ok=items.length&&items.every(it=>it.id&&(it.id==='custom'?+it.ck>0:+it.grams>0));
-  $('save').disabled=!ok;
-  $('saveStatus').textContent=items.length&&!ok?'每一項都要選好種類並填入份量，才能記錄。':'';$('saveStatus').classList.remove('err');
+  const problem=mealProblem();
+  $('save').disabled=!items.length||!!problem||savingMeal||analyzingMeal;
+  $('saveStatus').textContent=savingMeal?'儲存中…':problem;
+  $('saveStatus').classList.toggle('err',!!problem);
 }
 $('items').addEventListener('change',e=>{const t=e.target,i=+t.dataset.i;if(isNaN(i))return;const k=t.dataset.k;
-  if(k==='id'){items[i].id=t.value;if(t.value!=='custom'&&!(+items[i].grams))items[i].grams=100;items[i].conf=null;renderItems()}});
+  if(k==='id'){items[i].id=t.value;items[i].search='';items[i].approximate=false;
+    if(t.value!=='custom'){items[i].name=FOODS[t.value][0];if(!(+items[i].grams))items[i].grams=100}
+    renderItems()}});
 $('items').addEventListener('input',e=>{const t=e.target,i=+t.dataset.i;if(isNaN(i)||!t.dataset.k||t.dataset.k==='id')return;
+  if(t.dataset.k==='search'){
+    items[i].search=t.value;
+    t.closest('.foodpick').querySelector('select').innerHTML=foodOptions(items[i].id,t.value);
+    return;
+  }
   items[i][t.dataset.k]=t.value;const nn=t.closest('.it').querySelector('.nut');const n=itemNut(items[i]);
   nn.textContent=`${r0(n.k)} kcal・蛋白質 ${r1(n.p)} g・脂肪 ${r1(n.f)} g・碳水 ${r1(n.c)} g`;renderTotal()});
 $('items').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.del!=null){items.splice(+b.dataset.del,1);renderItems();return}
-  if(b.dataset.step){const i=+b.dataset.i,g=+items[i].grams||0,st=unitOf(items[i].id)==='ml'?50:10;items[i].grams=Math.max(0,g+(b.dataset.step==='+'?st:-st));items[i].conf=null;renderItems()}});
-$('addManual').addEventListener('click',()=>{items.push({id:'',name:'',grams:100,conf:null});if(src!=='photo')src='manual';renderItems();$('items').lastElementChild?.querySelector('select')?.focus()});
+  if(b.dataset.step){const i=+b.dataset.i,g=+items[i].grams||0,st=unitOf(items[i].id)==='ml'?50:10;items[i].grams=Math.max(0,Math.min(3000,g+(b.dataset.step==='+'?st:-st)));renderItems()}});
+$('addManual').addEventListener('click',()=>{if(!items.length)src='manual';items.push({id:'',name:'',grams:100,conf:null});renderItems();$('items').lastElementChild?.querySelector('input')?.focus()});
 
 function setImage(file){
-  if(!file||!file.type.startsWith('image/')){$('aiStatus').textContent='請選擇圖片檔。';return}
+  if(!file)return;
+  const version=++photoVersion;
+  imgBlob=null;
+  const status=$('aiStatus'),button=$('analyze');
+  if(!file.type.startsWith('image/')){
+    $('preview').hidden=true;$('dropHint').hidden=false;status.textContent='請選擇圖片檔。';status.classList.add('err');button.disabled=analyzingMeal;return;
+  }
+  button.disabled=true;status.textContent='正在載入照片…';status.classList.remove('err');
   const url=URL.createObjectURL(file);const img=$('preview');
   img.onload=async()=>{
-    try{const max=1024,sc=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));const cv=document.createElement('canvas');
+    try{URL.revokeObjectURL(url);const max=1024,sc=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));const cv=document.createElement('canvas');
       cv.width=r0(img.naturalWidth*sc);cv.height=r0(img.naturalHeight*sc);cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
-      imgBlob=await new Promise(res=>cv.toBlob(res,'image/jpeg',.85));$('aiStatus').textContent='照片已載入，按「AI 辨識」。';$('aiStatus').classList.remove('err');
-    }catch{imgBlob=file}
+      const resized=await new Promise(res=>cv.toBlob(res,'image/jpeg',.85));
+      if(version!==photoVersion)return;
+      if(!resized)throw new Error('image');
+      imgBlob=resized;status.textContent='照片已載入，按「AI 辨識」。';
+      button.disabled=analyzingMeal;
+    }catch{if(version===photoVersion)failImage()}
   };
-  img.onerror=()=>{img.hidden=true;$('dropHint').hidden=false;imgBlob=null;$('aiStatus').textContent='這個圖片格式讀不出來，請改用 JPG 或 PNG。';$('aiStatus').classList.add('err')};
+  function failImage(){URL.revokeObjectURL(url);img.hidden=true;$('dropHint').hidden=false;imgBlob=null;status.textContent='這個圖片格式讀不出來，請改用 JPG 或 PNG。';status.classList.add('err');button.disabled=analyzingMeal}
+  img.onerror=failImage;
   img.src=url;img.hidden=false;$('dropHint').hidden=true;
 }
 $('file').addEventListener('change',e=>setImage(e.target.files[0]));
@@ -381,62 +501,151 @@ const drop=$('drop');
 ['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,()=>drop.classList.remove('over')));
 drop.addEventListener('drop',e=>{e.preventDefault();const f=e.dataTransfer.files[0];if(f)setImage(f)});
 
+const recognitionList=foodEntries.map(({id,name})=>
+  `${id}:${name}${FOOD_ALIASES[id]?.length?'（'+FOOD_ALIASES[id].join('、')+'）':''}${unitOf(id)==='ml'?' [ml]':''}`).join('\n');
+function matchDescription(text){
+  return text.normalize('NFKC').split(/[、,，;；+＋\n]+/).map(s=>s.trim()).filter(Boolean).slice(0,12).map(part=>{
+    const quantity=part.match(/(\d+(?:\.\d+)?)\s*(毫升|ml|公克|克|g)(?![a-z])/i);
+    const name=(quantity?part.replace(quantity[0],''):part).trim();
+    const id=exactFood(name);
+    const unit=quantity&&(/毫升|ml/i.test(quantity[2])?'ml':'g');
+    const grams=id&&unit===unitOf(id)?+quantity[1]:0;
+    return {id:id||'unknown',name:name.slice(0,40),grams,confidence:0};
+  });
+}
+function recognizedItems(response){
+  if(!Array.isArray(response?.items))return [];
+  return response.items.filter(x=>x&&typeof x==='object').slice(0,12).map(x=>{
+    const name=String(x.name||'').trim().slice(0,40);
+    const exact=exactFood(name);
+    const suggested=typeof x.id==='string'&&Object.hasOwn(FOODS,x.id)?x.id:'';
+    const id=exact||suggested;
+    const grams=+x.grams>0&&+x.grams<=3000?+x.grams:0;
+    return {id,name:name||FOODS[id]?.[0]||'',grams,approximate:!!id&&!!name&&!exact,
+      conf:Math.min(1,Math.max(0,+x.confidence||0))};
+  }).filter(x=>x.name||x.id);
+}
+function imageData(blob){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onload=()=>resolve(reader.result);
+    reader.onerror=()=>reject(reader.error);
+    reader.readAsDataURL(blob);
+  });
+}
 $('analyze').addEventListener('click',async()=>{
-  const st=$('aiStatus');st.classList.remove('err');
-  const text=$('desc').value.trim();
-  if(!imgBlob&&!text){st.textContent='先上傳照片或輸入文字描述。';st.classList.add('err');return}
-  if(!sample){st.textContent='這個檢視無法使用 AI 辨識，請用「手動加入食物」。';st.classList.add('err');return}
-  let imgOK=false;try{imgOK=!!(await sample.limits())?.images}catch{}
-  if(imgBlob&&!imgOK&&!text){st.textContent='目前無法傳送照片給 AI，請改用文字描述或手動加入。';st.classList.add('err');return}
-  const list=Object.entries(FOODS).map(([k,f])=>`${k}:${f[0]}${f[6]?'(ml)':''}`).join(', ');
-  const prompt=`你是台灣外食族的飲食紀錄助手。${imgBlob&&imgOK?'請辨識照片中的餐點。':''}${text?`使用者描述：「${text}」。`:''}
-把每一樣食物對應到下面清單中最接近的 id，並估計可食部分的份量（固體用公克熟重，飲料湯品用 ml）。
-清單：${list}
-規則：
-1. 只能使用清單中的 id；清單沒有合適的，id 填 "unknown"，name 寫出食物名稱。
-2. 便當、套餐要拆成各組成（飯、主菜、配菜、蛋）。
-3. confidence 為 0 到 1，代表你對種類和份量的把握；醬料、用油、被遮住或份量難判斷時給 0.5 以下。
-4. 不要提供熱量或營養數字。
-5. note 用一句繁體中文說明最不確定的地方。
-只回傳 JSON：{"items":[{"id":"rice","name":"白飯","grams":200,"confidence":0.8}],"note":"..."}`;
-  const btn=$('analyze');btn.disabled=true;st.textContent='辨識中…';
+  const status=$('aiStatus'),button=$('analyze'),desc=$('desc');
+  if(analyzingMeal||savingMeal)return;
+  const text=desc.value.trim();
+  const photo=imgBlob,version=photoVersion;
+  status.classList.remove('err');
+  if(!photo&&!text){status.textContent='先上傳照片或輸入文字描述。';status.classList.add('err');return}
+  analyzingMeal=true;button.disabled=true;desc.readOnly=true;$('addManual').disabled=true;$('items').inert=true;
+  status.textContent='辨識中…';renderTotal();
+  let mode='text';
   try{
-    const opts={modelTier:'default'};if(imgBlob&&imgOK)opts.images=[imgBlob];
-    const res=await sample.json(prompt,opts);
-    const arr=Array.isArray(res?.items)?res.items:[];
-    const got=arr.slice(0,12).map(x=>{const id=FOODS[x?.id]?String(x.id):'';const g=Math.min(3000,Math.max(0,+x?.grams||0));
-      return{id,name:String(x?.name||'').slice(0,30)||(FOODS[id]?.[0]||''),grams:g||100,conf:Math.min(1,Math.max(0,+x?.confidence||0))}});
-    if(!got.length){st.textContent='AI 沒辨識出食物，請換一張照片、補充文字或手動加入。';st.classList.add('err')}
-    else{items=got;src=imgBlob?'photo':'text';$('aiNote').textContent=res?.note?('AI 提醒：'+String(res.note).slice(0,120)):'';
-      st.textContent=`辨識出 ${got.length} 項，請在右邊確認。`;renderItems()}
-  }catch(e){st.classList.add('err');
-    st.textContent=e?.code==='not_granted'?'沒有取得 AI 使用許可，請用手動加入。':e?.code==='rate_limited'?'AI 使用太頻繁，請稍後再試。':'辨識失敗，請再試一次或手動加入。'}
-  finally{btn.disabled=false}
+    await serviceCheck;
+    let result;
+    if(sample){
+      let canSendPhoto=false;
+      if(photo){try{canSendPhoto=!!(await sample.limits())?.images}catch{}}
+      if(photo&&canSendPhoto)mode='photo';
+      if(!text&&mode!=='photo')throw new Error('目前無法傳送照片，請補充文字或手動加入。');
+      const prompt=`辨識這餐的食物，依清單選最接近的 id。找不到相近品項時用 unknown。常見組合餐優先拆成清楚可辨識的食材，避免重複計算。估可食熟重（g 或 ml），無法估計則填 0。confidence 介於 0 到 1。請勿提供營養數值。
+清單：
+${recognitionList}
+使用者描述：${JSON.stringify(text)}
+只回傳 JSON {"items":[{"id":"rice","name":"白飯","grams":120,"confidence":0.8}],"note":"最不確定之處"}`;
+      result=await sample.json(prompt,mode==='photo'?{images:[photo],modelTier:'default'}:{modelTier:'default'});
+    }else if(services.ai){
+      mode=photo?'photo':'text';
+      result=await api('recognize',{description:text,image:photo?await imageData(photo):null,foods:recognitionList});
+    }else if(text){
+      mode='lookup';
+      result={items:matchDescription(text),note:'目前使用文字查表。請確認品項，並補上未辨識的份量。'};
+    }else throw new Error('照片辨識需啟用 AI 後端。你可以輸入食物名稱查表，或手動加入。');
+    if(version!==photoVersion)return;
+    const found=recognizedItems(result);
+    if(!found.length)throw new Error('沒有辨識出食物。請換照片、補充文字或手動加入。');
+    if(mode==='lookup')found.forEach(it=>{it.conf=null});
+    items=found;src=mode;
+    $('aiNote').textContent=typeof result.note==='string'?result.note.slice(0,160):'';
+    status.textContent=(mode==='lookup'?'文字查表找到':'辨識出')+` ${found.length} 項，請確認種類和份量。`;
+    renderItems();
+  }catch(error){
+    if(version!==photoVersion)return;
+    status.classList.add('err');
+    status.textContent=error?.code==='rate_limited'?'AI 使用太頻繁，請稍後再試。':
+      error?.code==='not_granted'?'請允許使用 AI，或改用手動加入。':
+      /^[\u3400-\u9fff]/.test(error?.message||'')?error.message:'辨識暫時失敗，請再試一次或手動加入。';
+  }finally{
+    const stillLoading=version!==photoVersion&&status.textContent==='正在載入照片…';
+    analyzingMeal=false;button.disabled=stillLoading;desc.readOnly=false;$('addManual').disabled=false;$('items').inert=false;renderTotal();
+  }
 });
 
 $('save').addEventListener('click',async()=>{
+  if(savingMeal||analyzingMeal||!items.length||mealProblem()){renderTotal();return}
   const now=new Date(),ts=now.getTime();
-  const its=items.map(it=>{const n=itemNut(it);return{id:it.id,name:it.id==='custom'?(it.name||'自訂食物'):(FOODS[it.id][0]),grams:it.id==='custom'?null:r0(+it.grams),k:r0(n.k),p:r1(n.p),f:r1(n.f),c:r1(n.c),from:it.id==='custom'?'使用者輸入':'營養表估算',ai:it.conf!=null}});
+  const date=manualMealDate?$('mealDate').value:dkey(now);
+  const its=items.map(it=>{const n=itemNut(it);return{id:it.id,name:it.name?.trim()||FOODS[it.id]?.[0]||'自訂食物',grams:it.id==='custom'?null:r1(+it.grams),k:r0(n.k),p:r1(n.p),f:r1(n.f),c:r1(n.c),from:it.id==='custom'?'使用者輸入':'營養表估算',ai:it.conf!=null}});
   const t=sum(its);
-  const m={_id:'m-'+ts,type:'meal',ts,date:dkey(now),slot:$('slot').value,src,items:its,total:{k:r0(t.k),p:r1(t.p),f:r1(t.f),c:r1(t.c)}};
-  const b=$('save');b.disabled=true;$('saveStatus').textContent='儲存中…';
-  try{await putMeal(m);items=[];imgBlob=null;$('preview').hidden=true;$('dropHint').hidden=false;$('file').value='';$('desc').value='';$('aiNote').textContent='';$('aiStatus').textContent='';src='manual';
-    renderItems();$('saveStatus').textContent='已記錄。到「下一餐」看看推薦。';day=new Date();renderToday()}
-  catch(e){$('saveStatus').textContent=e?.code==='quota_exceeded'?'儲存空間已滿，請刪除舊紀錄。':'儲存失敗，請再試一次。';$('saveStatus').classList.add('err');b.disabled=false}
+  const m={_id:'m-'+ts+'-'+Math.random().toString(36).slice(2,9),type:'meal',ts,date,slot:$('slot').value,src,items:its,total:{k:r0(t.k),p:r1(t.p),f:r1(t.f),c:r1(t.c)}};
+  savingMeal=true;renderTotal();$('items').inert=true;$('addManual').disabled=true;
+  try{await putMeal(m);items=[];imgBlob=null;++photoVersion;$('preview').hidden=true;$('dropHint').hidden=false;$('file').value='';$('desc').value='';$('aiNote').textContent='';$('aiStatus').textContent='';src='manual';
+    savingMeal=false;resetMealDate();renderItems();$('saveStatus').textContent=`已記錄到 ${date}。`;
+  }catch(e){savingMeal=false;renderTotal();$('saveStatus').textContent=e?.code==='quota_exceeded'||e?.name==='QuotaExceededError'?'儲存空間已滿，請刪除舊紀錄。':'儲存失敗，請再試一次。';$('saveStatus').classList.add('err')}
+  finally{$('items').inert=false;$('addManual').disabled=false;$('analyze').disabled=false}
 });
 
 /* ---------- today ---------- */
 const mealsOn=k=>meals.filter(m=>m.date===k).sort((a,b)=>a.ts-b.ts);
 const eaten=k=>sum(mealsOn(k).map(m=>m.total||{k:0,p:0,f:0,c:0}));
+let period='day',periodAnchor=new Date();
+const stat=(label,value)=>`<div class="st"><div class="t">${label}</div><div class="v">${value}</div></div>`;
+function reportRange(date,type){
+  if(type==='week'){
+    const start=shiftDay(date,-((date.getDay()+6)%7));
+    return [start,shiftDay(start,6)];
+  }
+  return [new Date(date.getFullYear(),date.getMonth(),1,12),new Date(date.getFullYear(),date.getMonth()+1,0,12)];
+}
+function renderPeriod(){
+  const [start,end]=reportRange(periodAnchor,period);
+  const first=dkey(start),last=dkey(end);
+  $('periodLabel').textContent=first.replaceAll('-','/')+' ～ '+last.replaceAll('-','/');
+  $('nextPeriod').disabled=last>=dkey(new Date());
+  const daily=new Map();
+  for(const meal of meals){
+    if(meal.date<first||meal.date>last||!meal.total)continue;
+    const total=daily.get(meal.date)||{k:0,p:0};
+    total.k+=Number(meal.total.k)||0;total.p+=Number(meal.total.p)||0;daily.set(meal.date,total);
+  }
+  const days=[...daily.values()];
+  if(!days.length){
+    $('periodStats').innerHTML='<p class="empty" style="grid-column:1/-1">這段期間還沒有飲食紀錄。</p>';
+  }else{
+    const kDays=days.filter(d=>d.k<=+profile.k).length;
+    const pDays=days.filter(d=>d.p>=+profile.p).length;
+    const average=key=>r0(days.reduce((total,d)=>total+d[key],0)/days.length);
+    $('periodStats').innerHTML=stat('有紀錄天數',days.length+' 天')+stat('平均熱量',average('k')+' kcal')+
+      stat('平均蛋白質',average('p')+' g')+stat('熱量／蛋白質達標',kDays+'／'+pDays+' 天');
+  }
+  $('periodNote').textContent=`以有紀錄的天數計算。依目前每日目標判定，熱量至多 ${profile.k} kcal，蛋白質至少 ${profile.p} g。`;
+}
 function renderToday(){
+  for(const button of $('reportNav').querySelectorAll('button'))button.setAttribute('aria-pressed',String(button.dataset.period===period));
+  $('dayView').hidden=period!=='day';$('periodView').hidden=period==='day';
+  if(period!=='day'){renderPeriod();return}
   const k=dkey(day),isToday=k===dkey(new Date());
-  $('dayLabel').textContent=isToday?`今天 ${day.getMonth()+1}/${day.getDate()}`:`${day.getMonth()+1}/${day.getDate()}`;
+  $('historyDate').min='1900-01-01';$('historyDate').max=dkey(new Date());$('historyDate').value=k;
   $('nextDay').disabled=isToday;
+  $('goToday').disabled=isToday;
   const e=eaten(k);
   const st=(t,v,goal,u)=>{const pc=goal?Math.min(100,v/goal*100):0;return `<div class="st"><div class="t">${t}</div><div class="v">${r0(v)}<small style="font-size:15px;font-weight:500"> ${goal?`/ ${goal} `:''}${u}</small></div>${goal?`<div class="bar ${v>goal?'over':''}"><i style="width:${pc}%"></i></div>`:''}</div>`};
   $('stats').innerHTML=st('熱量',e.k,+profile.k,'kcal')+st('蛋白質',e.p,+profile.p,'g')+st('脂肪',e.f,0,'g')+st('碳水',e.c,0,'g');
   const ms=mealsOn(k);
-  $('meals').innerHTML=ms.length?ms.map(m=>{const d=new Date(m.ts);return `<div class="meal"><div class="mh"><b>${esc(m.slot)}</b><span class="badge">${pad(d.getHours())}:${pad(d.getMinutes())}・${m.src==='photo'?'照片辨識':m.src==='text'?'文字辨識':'手動'}</span></div>
+  $('meals').innerHTML=ms.length?ms.map(m=>{const d=new Date(m.ts);return `<div class="meal"><div class="mh"><b>${esc(m.slot)}</b><span class="badge">${m.date===dkey(d)?pad(d.getHours())+':'+pad(d.getMinutes()):'補登'}・${({photo:'照片辨識',text:'文字辨識',lookup:'文字查表'})[m.src]||'手動'}</span></div>
     <ul>${(m.items||[]).map(it=>`<li>${esc(it.name)}${it.grams!=null?` ${esc(it.grams)} ${unitOf(it.id)}`:''}：${esc(it.k)} kcal、蛋白質 ${esc(it.p)} g</li>`).join('')}</ul>
     <div class="mf"><span><b>${esc(m.total?.k)} kcal</b>・蛋白質 ${esc(m.total?.p)} g・脂肪 ${esc(m.total?.f)} g・碳水 ${esc(m.total?.c)} g</span><button class="btn alt sm" type="button" data-rm="${esc(m._id)}">刪除</button></div></div>`}).join('')
     :`<div class="empty">${isToday?'今天還沒有紀錄。<a href="#record" class="go">去記錄這一餐</a>':'這天沒有紀錄。'}</div>`;
@@ -444,8 +653,23 @@ function renderToday(){
 $('meals').addEventListener('click',async e=>{const b=e.target.closest('[data-rm]');if(!b)return;
   if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='確定刪除？';b.classList.add('warn');b.classList.remove('alt');setTimeout(()=>{if(b.isConnected){b.dataset.sure='';b.textContent='刪除';b.classList.remove('warn');b.classList.add('alt')}},4000);return}
   b.disabled=true;try{await delMeal(b.dataset.rm)}catch{b.disabled=false;b.textContent='刪除失敗'}});
-$('prevDay').addEventListener('click',()=>{day=new Date(day.getFullYear(),day.getMonth(),day.getDate()-1);renderToday()});
-$('nextDay').addEventListener('click',()=>{day=new Date(day.getFullYear(),day.getMonth(),day.getDate()+1);renderToday()});
+$('prevDay').addEventListener('click',()=>{const date=shiftDay(day,-1);if(validDay(dkey(date)))day=date;renderToday()});
+$('nextDay').addEventListener('click',()=>{const date=shiftDay(day,1);if(validDay(dkey(date)))day=date;renderToday()});
+$('historyDate').addEventListener('change',e=>{if(validDay(e.target.value))day=fromKey(e.target.value);renderToday()});
+$('goToday').addEventListener('click',()=>{day=new Date();renderToday()});
+$('reportNav').addEventListener('click',e=>{
+  const mode=e.target.closest('[data-period]')?.dataset.period;
+  if(!mode||mode===period)return;
+  period=mode;periodAnchor=new Date();renderToday();
+});
+function stepPeriod(offset){
+  const [start]=reportRange(periodAnchor,period);
+  const date=period==='week'?shiftDay(start,offset*7):new Date(start.getFullYear(),start.getMonth()+offset,1,12);
+  if(validDay(dkey(date)))periodAnchor=date;
+  renderToday();
+}
+$('prevPeriod').addEventListener('click',()=>stepPeriod(-1));
+$('nextPeriod').addEventListener('click',()=>stepPeriod(1));
 
 /* ---------- next meal ---------- */
 let filt=null;
@@ -453,8 +677,9 @@ function allowed(t){if(profile.diet==='vegan'&&['meat','fish','egg','dairy','bee
   if(profile.diet==='lacto'&&['meat','fish','beef','pork'].some(x=>t.has(x)))return false;
   if(profile.noBeef&&t.has('beef'))return false;if(profile.noPork&&t.has('pork'))return false;return true}
 const mapUrl=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
-let ranked=[],gap=null;
+let ranked=[],gap=null,coachRevision=0;
 function renderNext(){
+  coachRevision++;$('coach').hidden=true;
   if(!filt)filt={b:+profile.b||150,w:+profile.walk||10,loc:profile.loc||''};
   if(document.activeElement!==$('fBudget'))$('fBudget').value=filt.b;
   if(document.activeElement!==$('fWalk'))$('fWalk').value=filt.w;
@@ -475,7 +700,7 @@ function renderNext(){
   const noN=fit.filter(c=>c.k==null||c.p==null).sort((a,b)=>a.walk-b.walk||a.price-b.price);
   ranked=[...withN.slice(0,5),...noN.slice(0,3)];
   if(!ranked.length){$('recs').innerHTML='<div class="empty">這個預算或飲食條件下沒有找到選項，試著提高預算或放寬步行時間。</div>';$('coachBtn').disabled=true;return}
-  $('coachBtn').disabled=!sample||!withN.length;
+  $('coachBtn').disabled=false;
   $('recs').innerHTML=ranked.map((c,i)=>{
     const hasN=c.k!=null&&c.p!=null;const loc=filt.loc?` ${filt.loc}`:'';
     const why=hasN?`熱量約 ${c.k} kcal（下一餐建議約 ${kWant}）・蛋白質約 ${c.p} g（建議約 ${r0(pWant)}）`:'這家店沒有營養資料，只依預算與距離推薦，不自行估算營養數值。';
@@ -487,27 +712,87 @@ function renderNext(){
 }
 [['fBudget','b'],['fWalk','w'],['fLoc','loc']].forEach(([id,k])=>$(id).addEventListener('input',e=>{filt[k]=k==='loc'?e.target.value:(+e.target.value||0);$('coach').hidden=true;renderNext()}));
 $('coachBtn').addEventListener('click',async()=>{
-  const top=ranked.filter(c=>c.k!=null&&c.p!=null).slice(0,3);if(!sample||!top.length)return;
-  const box=$('coach');box.hidden=false;box.textContent='教練思考中…';$('coachBtn').disabled=true;
+  const top=ranked.slice(0,3);if(!top.length)return;
+  const revision=++coachRevision,first=top[0],box=$('coach');
+  const base=[`${first.name}目前排第一。價格 NT$${first.price}，符合 NT$${filt.b} 的預算。`];
+  if(first.walk!=null)base.push(`已登錄步行 ${first.walk} 分鐘，符合你設定的 ${filt.w} 分鐘上限。`);
+  if(first.k!=null&&first.p!=null)base.push(`這道約 ${first.k} kcal、蛋白質 ${first.p} g；下一餐目標約 ${gap.kWant} kcal、蛋白質 ${r0(gap.pWant)} g。`);
+  else base.push('這道目前依步行時間與價格排序。');
+  box.hidden=false;box.textContent=base.join('\n');
+  if(!sample&&!services.ai)return;
+  $('coachBtn').disabled=true;
   const data={今日剩餘熱量:gap.remK,今日剩餘蛋白質:gap.remP,下一餐建議熱量:gap.kWant,下一餐建議蛋白質:r0(gap.pWant),預算:filt.b,候選:top.map(c=>({名稱:c.name,價格:c.price,熱量:c.k,蛋白質:c.p,步行分鐘:c.walk??null}))};
   const prompt=`你是溫和、務實的飲食教練。根據下面的資料，用繁體中文寫 3 到 5 句話：說明為什麼第一個候選最適合這位使用者的下一餐，和第二、三名相比差在哪裡，再給一個點餐小技巧（例如飯減量、加一份青菜、醬汁分開）。
 只能引用資料裡的數字，不要新增或改動任何營養數字；資料沒有的就不要說。這是一般飲食資訊，不是醫療建議，不要診斷。不要用條列或標題。
 資料：${JSON.stringify(data)}`;
-  try{const r=await sample(prompt,{modelTier:'quick',onText:({text})=>{box.textContent=text}});box.textContent=r.text}
-  catch(e){box.textContent=e?.code==='rate_limited'?'AI 使用太頻繁，請稍後再試。':'教練暫時無法回覆，請再試一次。'}
-  finally{$('coachBtn').disabled=false}
+  try{
+    const result=sample?await sample(prompt,{modelTier:'quick'}):await api('coach',{data});
+    if(revision===coachRevision&&result.text)box.textContent+='\n\nAI 教練：'+result.text;
+  }catch{if(revision===coachRevision)box.textContent+='\n\nAI 教練暫時無法補充說明。'}
+  finally{if(revision===coachRevision)$('coachBtn').disabled=false}
 });
 
 /* ---------- shops ---------- */
+let placeHits=[],placeSearchVersion=0,onlineShop=false;
+const placeMarkup=(place,index,source)=>`<li><span><b>${esc(place.name)}</b>${place.category?'・'+esc(place.category):''}<br><small>${esc(place.address)}</small></span>
+  <span class="shop-links"><a class="go" href="${mapUrl(place.name+' '+place.address)}" target="_blank" rel="noopener">地圖</a>
+  ${canShop?`<button class="btn alt sm" type="button" data-place="${index}" data-source="${source}">選擇</button>`:''}</span></li>`;
+function renderDirectory(){
+  const query=normalizeSearch($('placeQuery').value);
+  const records=RESTAURANTS.map((p,index)=>({p,index})).filter(({p})=>normalizeSearch(p.name+p.address+p.category).includes(query));
+  $('directoryCount').textContent=query?records.length+'／'+RESTAURANTS.length+' 間':RESTAURANTS.length+' 間';
+  $('directory').innerHTML=records.map(({p,index})=>placeMarkup(p,index,'directory')).join('')||
+    '<li>預載清單找不到這家店，可搜尋地圖或手動輸入。</li>';
+}
+function renderPlaceHits(){
+  $('placeHits').innerHTML=placeHits.map((p,index)=>placeMarkup(p,index,'online')).join('');
+  $('placeHits').hidden=!placeHits.length;$('placeCredit').hidden=!placeHits.length&&!shops.some(s=>s.addressProvider==='geoapify');
+}
+$('placeQuery').addEventListener('input',()=>{
+  placeSearchVersion++;placeHits=[];$('placeStatus').textContent='';renderDirectory();renderPlaceHits();
+});
+$('placeForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const query=$('placeQuery').value.trim(),status=$('placeStatus');
+  if(query.length<2){status.textContent='請輸入至少兩個字再搜尋。';return}
+  const version=++placeSearchVersion;
+  await serviceCheck;
+  if(version!==placeSearchVersion)return;
+  if(!services.places){
+    status.innerHTML=`可直接選取上方搜尋到的預載店家，或<a class="go" href="${mapUrl(query+' 台科大 台北')}" target="_blank" rel="noopener">開啟 Google 地圖搜尋</a>。`;
+    return;
+  }
+  status.textContent='搜尋中…';placeHits=[];renderPlaceHits();
+  try{
+    const result=await api('places',{query});
+    if(version!==placeSearchVersion)return;
+    placeHits=Array.isArray(result.places)?result.places:[];
+    renderPlaceHits();
+    status.textContent=placeHits.length?`地圖搜尋找到 ${placeHits.length} 筆，請確認分店。`:'附近沒有找到更多店家，可試完整店名或直接手動輸入。';
+  }catch{if(version===placeSearchVersion)status.textContent='地圖搜尋暫時連不上，可使用預載清單或手動輸入。'}
+});
+$('shopBox').addEventListener('click',e=>{
+  const button=e.target.closest('[data-place]');if(!button||!canShop)return;
+  onlineShop=button.dataset.source==='online';
+  const place=(onlineShop?placeHits:RESTAURANTS)[Number(button.dataset.place)];
+  if(!place)return;
+  $('sName').value=place.name.slice(0,40);$('sAddr').value=place.address.slice(0,80);
+  $('sDish').focus();$('shopStatus').textContent='已帶入店名和地址，請填寫要登錄的餐點。';
+});
 function renderShops(){
   $('shops').innerHTML=shops.length?shops.map(s=>`<li><span><b>${esc(s.name)}</b>｜${esc(s.dish)}・NT$${esc(s.price)}・步行 ${esc(s.walk)} 分${s.k?`・${esc(s.k)} kcal`:''}${s.p?`・蛋白質 ${esc(s.p)} g`:''}</span>${canShop?`<button class="btn alt sm" type="button" data-sdel="${esc(s._id)}">刪除</button>`:''}</li>`).join(''):'<li style="border:0;color:var(--mute)">還沒有登錄店家。</li>';
   $('shopForm').hidden=!canShop;
+  renderDirectory();renderPlaceHits();
 }
 $('shopForm').addEventListener('submit',async e=>{e.preventDefault();
   const v=id=>$(id).value.trim(),n=id=>$(id).value===''?null:+$(id).value;
   const s={_id:'s-'+Date.now(),name:v('sName').slice(0,40),dish:v('sDish').slice(0,40),price:n('sPrice'),walk:n('sWalk'),k:n('sK'),p:n('sP'),addr:v('sAddr').slice(0,80),diet:$('sDiet').value,meat:$('sMeat').value};
+  if(onlineShop)s.addressProvider='geoapify';
   if(!s.name||!s.dish||s.price==null||s.walk==null)return;
-  try{await putShop(s);e.target.reset();$('shopStatus').textContent='已加入。'}catch(err){$('shopStatus').textContent='加入失敗，你可能沒有編輯這份清單的權限。'}});
+  const submit=e.submitter;if(submit)submit.disabled=true;
+  try{await putShop(s);e.target.reset();onlineShop=false;$('shopStatus').textContent='已加入。'}catch{$('shopStatus').textContent='加入失敗，請再試一次。'}
+  finally{if(submit)submit.disabled=false}
+});
 $('shops').addEventListener('click',async e=>{const b=e.target.closest('[data-sdel]');if(!b)return;
   if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='確定刪除？';return}
   try{await delShop(b.dataset.sdel)}catch{b.textContent='刪除失敗'}});
