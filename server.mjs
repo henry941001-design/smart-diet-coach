@@ -89,9 +89,12 @@ async function provider(url, options, problem) {
     response = await fetch(url, {...options, signal: AbortSignal.timeout(22000)});
     if (response.status === 429) throw new RequestError(429, '使用次數暫時達到上限，請稍後再試。');
     if (response.ok) return await response.json();
-    console.warn('Provider request failed', response.status);
+    let detail = '';
+    try { detail = (await response.text()).slice(0, 300); } catch {}
+    console.warn('Provider request failed', response.status, detail);
   } catch (error) {
     if (error instanceof RequestError) throw error;
+    console.warn('Provider request error:', error?.cause?.code || error?.name || '', error?.message || error);
   }
   throw new RequestError(502, problem);
 }
@@ -109,7 +112,10 @@ async function gemini(instructions, parts, generationConfig) {
     })
   }, problem);
   const candidate = output.candidates?.[0];
-  if (candidate?.finishReason && candidate.finishReason !== 'STOP') throw new RequestError(502, problem);
+  if (candidate?.finishReason && candidate.finishReason !== 'STOP') {
+    console.warn('Gemini stopped early:', candidate.finishReason);
+    throw new RequestError(502, problem);
+  }
   const text = candidate?.content?.parts?.filter(part => !part.thought && typeof part.text === 'string')
     .map(part => part.text).join('').trim();
   if (!text) throw new RequestError(502, problem);
@@ -207,4 +213,8 @@ const server = createServer(async (req, res) => {
   }
 });
 
+if (aiKey && !/^[\x21-\x7e]{30,}$/.test(aiKey)) {
+  console.warn('警告：Gemini 金鑰格式看起來不對（長度 ' + aiKey.length + ' 個字元，或含有看不見的字元）。');
+  console.warn('請重新啟動，貼上金鑰時用滑鼠右鍵貼上，不要用 Ctrl+V。');
+}
 server.listen(port,host,()=>console.log(`智能飲控 → http://${host}:${server.address().port}`));
