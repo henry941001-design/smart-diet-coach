@@ -6,6 +6,16 @@ const port = Number(process.env.PORT || 8080);
 const aiKey = process.env.GEMINI_API_KEY?.trim();
 const placesKey = process.env.GEOAPIFY_API_KEY?.trim();
 const model = process.env.GEMINI_MODEL || 'gemini-3.1-flash-lite';
+// 只接受用這些主機名稱連進來，擋掉 DNS rebinding（其他網站借用本機伺服器與金鑰）。
+// 若改用 DIET_HOST 開放區網，請在 DIET_ALLOWED_HOSTS 列出允許的名稱，例如 192.168.1.20。
+const allowedNames = new Set(['127.0.0.1', 'localhost', '[::1]', host.toLowerCase(),
+  ...(process.env.DIET_ALLOWED_HOSTS || '').split(',').map(name => name.trim().toLowerCase()).filter(Boolean)]);
+function allowedHost(header) {
+  const value = String(header || '').toLowerCase();
+  const match = value.match(/^(\[[^\]]+\]|[^:]+)(?::(\d+))?$/);
+  if (!match) return false;
+  return allowedNames.has(match[1]) && (!match[2] || Number(match[2]) === server.address().port);
+}
 
 const files = new Map([
   ['/', ['index.html', 'text/html']],
@@ -173,6 +183,7 @@ function limitRequests(path) {
 
 const server = createServer(async (req, res) => {
   try {
+    if (!allowedHost(req.headers.host)) throw new RequestError(403, '請用 http://127.0.0.1 開啟本程式。');
     const path = new URL(req.url, 'http://localhost').pathname;
     if (req.method === 'GET' && path === '/api/config') return json(res, 200, {ai: !!aiKey, places: !!placesKey});
     if (req.method === 'POST' && routes.has(path)) {
@@ -192,7 +203,7 @@ const server = createServer(async (req, res) => {
     return res.end(req.method === 'HEAD' ? undefined : bytes);
   } catch (error) {
     if (!(error instanceof RequestError)) console.error(error);
-    if (!res.headersSent) json(res, error.status || 500, error.status ? error.message : '伺服器暫時無法回覆。');
+    if (!res.headersSent) json(res, error.status || 500, {error: error.status ? error.message : '伺服器暫時無法回覆。'});
   }
 });
 

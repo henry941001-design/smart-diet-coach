@@ -67,7 +67,7 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid 
 .ith{display:flex;justify-content:space-between;gap:8px;align-items:center}
 .ith b{font-size:16px}
 .flag{font-size:13px;color:var(--c);font-weight:500}
-.itc{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:8px}
+.itc{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:8px;align-items:end}
 .grams{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .grams button{border:0;background:var(--panel);min-width:42px;min-height:42px;cursor:pointer;font-size:18px}
 .grams input{border:0;border-radius:0;text-align:center;min-width:0;padding:8px 4px}
@@ -331,8 +331,9 @@ let db=null,uid=null,sample=null,canShop=true,gotPf=false;
 let services={ai:false,places:false},serviceCheck=Promise.resolve();
 async function api(path,body){
   const res=await fetch('./api/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(30000)});
-  const data=await res.json();
-  if(!res.ok)throw new Error(data.error||'暫時無法連線');
+  let data=null;try{data=await res.json()}catch{}
+  if(!res.ok)throw new Error((typeof data?.error==='string'&&data.error)||'暫時無法連線，請確認伺服器仍在執行。');
+  if(!data||typeof data!=='object')throw new Error('伺服器回應格式有誤，請再試一次。');
   return data;
 }
 
@@ -409,7 +410,7 @@ for(const id of ['mealDate','historyDate']){
 }
 $('mealDate').addEventListener('change',()=>{manualMealDate=true;renderTotal()});
 const foodEntries=Object.entries(FOODS).map(([id,f])=>({
-  id,name:f[0],keys:[f[0],...f[0].split('／'),...(FOOD_ALIASES[id]||[])].map(normalizeSearch)
+  id,name:f[0],keys:[f[0],...f[0].split('／'),f[0].replace(/（[^）]*）/g,''),...(FOOD_ALIASES[id]||[])].map(normalizeSearch)
 }));
 const exactFood=name=>foodEntries.find(f=>f.keys.includes(normalizeSearch(name)))?.id||'';
 function foodOptions(selected,query=''){
@@ -503,11 +504,30 @@ drop.addEventListener('drop',e=>{e.preventDefault();const f=e.dataTransfer.files
 
 const recognitionList=foodEntries.map(({id,name})=>
   `${id}:${name}${FOOD_ALIASES[id]?.length?'（'+FOOD_ALIASES[id].join('、')+'）':''}${unitOf(id)==='ml'?' [ml]':''}`).join('\n');
+/* 常見計數單位的約略重量（g 或 ml），查表時換算後會標成「請確認」 */
+const COUNT_UNITS={
+  egg:{顆:55,個:55},friedegg:{顆:50,個:50},omelette:{份:60,個:60},
+  rice:{碗:200},brownrice:{碗:200},congee:{碗:250},noodle:{碗:250},
+  toast:{片:35},cheese:{片:20},mantou:{個:100,顆:100},danbing:{份:150,個:150},
+  dumpling:{顆:25,個:25},potsticker:{顆:30,個:30},tempurashrimp:{隻:30,尾:30,條:30},
+  banana:{根:100,條:100},apple:{顆:200,個:200},guava:{顆:200,個:200},
+  soymilk:{杯:400,瓶:400},milk:{杯:240,瓶:290},milktea:{杯:500},blacktea:{杯:500,瓶:600},latte:{杯:360},
+  miso:{碗:200},soup:{碗:300},
+  groundporkrice:{碗:250},donburi:{碗:450,份:450},beefnoodle:{碗:700},ramen:{碗:650},
+  driednoodle:{碗:250,份:250},coldnoodle:{份:300,盒:300},curryrice:{份:450,盤:450},
+  chickenbento:{份:550,個:550,盒:550},friedchickenbento:{份:600,個:600,盒:600}
+};
+const CN_NUM={半:.5,一:1,二:2,兩:2,三:3,四:4,五:5,六:6,七:7,八:8,九:9,十:10};
 function matchDescription(text){
   return text.normalize('NFKC').split(/[、,，;；+＋\n]+/).map(s=>s.trim()).filter(Boolean).slice(0,12).map(part=>{
     const quantity=part.match(/(\d+(?:\.\d+)?)\s*(毫升|ml|公克|克|g)(?![a-z])/i);
-    const name=(quantity?part.replace(quantity[0],''):part).trim();
+    const count=quantity?null:part.match(/(\d+(?:\.\d+)?|[半一二兩三四五六七八九十])\s*(顆|個|碗|杯|瓶|片|份|盒|盤|隻|尾|條|根)/);
+    const name=(quantity?part.replace(quantity[0],''):count?part.replace(count[0],''):part).trim();
     const id=exactFood(name);
+    if(count){
+      const n=CN_NUM[count[1]]??+count[1],per=COUNT_UNITS[id]?.[count[2]];
+      return {id:id||'unknown',name:name.slice(0,40),grams:per&&n>0?Math.min(3000,r0(per*n)):0,confidence:0,counted:!!per};
+    }
     const unit=quantity&&(/毫升|ml/i.test(quantity[2])?'ml':'g');
     const grams=id&&unit===unitOf(id)?+quantity[1]:0;
     return {id:id||'unknown',name:name.slice(0,40),grams,confidence:0};
@@ -521,7 +541,7 @@ function recognizedItems(response){
     const suggested=typeof x.id==='string'&&Object.hasOwn(FOODS,x.id)?x.id:'';
     const id=exact||suggested;
     const grams=+x.grams>0&&+x.grams<=3000?+x.grams:0;
-    return {id,name:name||FOODS[id]?.[0]||'',grams,approximate:!!id&&!!name&&!exact,
+    return {id,name:name||FOODS[id]?.[0]||'',grams,approximate:!!id&&((!!name&&!exact)||!!x.counted),
       conf:Math.min(1,Math.max(0,+x.confidence||0))};
   }).filter(x=>x.name||x.id);
 }
@@ -625,13 +645,13 @@ function renderPeriod(){
   if(!days.length){
     $('periodStats').innerHTML='<p class="empty" style="grid-column:1/-1">這段期間還沒有飲食紀錄。</p>';
   }else{
-    const kDays=days.filter(d=>d.k<=+profile.k).length;
+    const kDays=days.filter(d=>d.k>=+profile.k*.8&&d.k<=+profile.k*1.1).length;
     const pDays=days.filter(d=>d.p>=+profile.p).length;
     const average=key=>r0(days.reduce((total,d)=>total+d[key],0)/days.length);
     $('periodStats').innerHTML=stat('有紀錄天數',days.length+' 天')+stat('平均熱量',average('k')+' kcal')+
       stat('平均蛋白質',average('p')+' g')+stat('熱量／蛋白質達標',kDays+'／'+pDays+' 天');
   }
-  $('periodNote').textContent=`以有紀錄的天數計算。依目前每日目標判定，熱量至多 ${profile.k} kcal，蛋白質至少 ${profile.p} g。`;
+  $('periodNote').textContent=`以有紀錄的天數計算。依目前每日目標判定：熱量落在 ${r0(profile.k*.8)}～${r0(profile.k*1.1)} kcal（目標的 80%～110%）才算達標，吃太少也不算；蛋白質至少 ${profile.p} g。只記了部分餐點的日子，熱量通常會偏低。`;
 }
 function renderToday(){
   for(const button of $('reportNav').querySelectorAll('button'))button.setAttribute('aria-pressed',String(button.dataset.period===period));
@@ -677,9 +697,9 @@ function allowed(t){if(profile.diet==='vegan'&&['meat','fish','egg','dairy','bee
   if(profile.diet==='lacto'&&['meat','fish','beef','pork'].some(x=>t.has(x)))return false;
   if(profile.noBeef&&t.has('beef'))return false;if(profile.noPork&&t.has('pork'))return false;return true}
 const mapUrl=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
-let ranked=[],gap=null,coachRevision=0;
+let ranked=[],gap=null,coachRevision=0,coachKey='';
+function resetCoach(key){if(key===coachKey)return;coachKey=key;coachRevision++;$('coach').hidden=true}
 function renderNext(){
-  coachRevision++;$('coach').hidden=true;
   if(!filt)filt={b:+profile.b||150,w:+profile.walk||10,loc:profile.loc||''};
   if(document.activeElement!==$('fBudget'))$('fBudget').value=filt.b;
   if(document.activeElement!==$('fWalk'))$('fWalk').value=filt.w;
@@ -699,6 +719,7 @@ function renderNext(){
   const withN=fit.filter(c=>c.k!=null&&c.p!=null).sort((a,b)=>score(b)-score(a));
   const noN=fit.filter(c=>c.k==null||c.p==null).sort((a,b)=>a.walk-b.walk||a.price-b.price);
   ranked=[...withN.slice(0,5),...noN.slice(0,3)];
+  resetCoach(JSON.stringify([gap,filt,ranked.slice(0,3).map(c=>[c.name,c.price,c.k,c.p,c.walk])]));
   if(!ranked.length){$('recs').innerHTML='<div class="empty">這個預算或飲食條件下沒有找到選項，試著提高預算或放寬步行時間。</div>';$('coachBtn').disabled=true;return}
   $('coachBtn').disabled=false;
   $('recs').innerHTML=ranked.map((c,i)=>{
@@ -710,7 +731,7 @@ function renderNext(){
       <div class="why">${esc(meta)}</div><div class="why">${esc(why)}</div>${c.detail?`<div class="nut">以 ${esc(c.detail)} 估算</div>`:''}
       <a class="go" href="${url}" target="_blank" rel="noopener">${c.kind==='s'?'導航到這家店':'在地圖找附近的'+esc(c.q)} →</a></div>`}).join('');
 }
-[['fBudget','b'],['fWalk','w'],['fLoc','loc']].forEach(([id,k])=>$(id).addEventListener('input',e=>{filt[k]=k==='loc'?e.target.value:(+e.target.value||0);$('coach').hidden=true;renderNext()}));
+[['fBudget','b'],['fWalk','w'],['fLoc','loc']].forEach(([id,k])=>$(id).addEventListener('input',e=>{filt[k]=k==='loc'?e.target.value:(+e.target.value||0);renderNext()}));
 $('coachBtn').addEventListener('click',async()=>{
   const top=ranked.slice(0,3);if(!top.length)return;
   const revision=++coachRevision,first=top[0],box=$('coach');
