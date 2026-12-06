@@ -1,5 +1,15 @@
 $ErrorActionPreference = 'Stop'
-$node = (Get-Command node.exe -ErrorAction Stop).Source
+$nodeCommand = Get-Command node.exe -ErrorAction SilentlyContinue
+if (-not $nodeCommand) {
+    Write-Host 'Node.js was not found. Install Node.js 22 or later from https://nodejs.org'
+    exit 1
+}
+$node = $nodeCommand.Source
+$nodeMajor = [int](& $node -p "process.versions.node.split('.')[0]")
+if ($nodeMajor -lt 22) {
+    Write-Host "Node.js $nodeMajor is too old. Install Node.js 22 or later from https://nodejs.org"
+    exit 1
+}
 $server = Join-Path $PSScriptRoot 'server.mjs'
 $envFile = Join-Path $PSScriptRoot '.env'
 $nodeOptions = @()

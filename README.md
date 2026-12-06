@@ -9,7 +9,7 @@
 | 路徑 | 說明 |
 | --- | --- |
 | `index.html` | 記餐、日期查詢、週報、月報、推薦下一餐與目標設定 |
-| `catalog.js` | 台科大周邊 30 間餐廳及台灣常見食物別名 |
+| `catalog.js` | 台科大、臺大與公館周邊 30 間餐廳及台灣常見食物別名 |
 | `server.mjs` | 提供網頁，以及選用的 Gemini 辨識、AI 教練和 Geoapify 店家搜尋 |
 | `intro/` | 專案介紹網站（依簡報講稿整理），含 Demo 示意 |
 
@@ -24,11 +24,13 @@
 
 ## 在 Windows 開啟照片辨識與線上店家搜尋
 
-安裝 Node.js 22 以上。在 Windows 可雙擊 `Start-Diet.cmd`，或在含有 `server.mjs` 的資料夾開啟 PowerShell，執行下列指令。可從 [Google AI Studio API Keys](https://aistudio.google.com/api-keys) 建立 Gemini 金鑰，並在啟動提示中貼上。要固定儲存在本機時，可在不分享的 `.env` 設定 `GEMINI_API_KEY`。
+安裝 Node.js 22 以上。在 Windows 可雙擊 `Start-Diet.cmd`，或在含有 `server.mjs` 的資料夾開啟 PowerShell，執行下列指令（Windows 預設會擋下直接執行 `.ps1`，所以要加上 `-ExecutionPolicy Bypass`）。兩種方式都會依序詢問 Gemini 與 Geoapify 金鑰，不用的按 Enter 跳過。可從 [Google AI Studio API Keys](https://aistudio.google.com/api-keys) 建立 Gemini 金鑰，並在啟動提示中貼上。要固定儲存在本機時，可在不分享的 `.env` 設定 `GEMINI_API_KEY`。
 
 ~~~powershell
-.\start-live.ps1
+powershell -ExecutionPolicy Bypass -File .\start-live.ps1
 ~~~
+
+伺服器只接受從 `127.0.0.1` 或 `localhost` 開啟。若要讓同一區網的手機連線，需同時設定 `DIET_HOST=0.0.0.0` 和 `DIET_ALLOWED_HOSTS=你的電腦 IP`，並留意金鑰額度會被區網內的人使用。
 
 瀏覽器開啟 <http://127.0.0.1:8080>。照片或文字會在按下「AI 辨識」後送至 Gemini，線上店家查詢會在按下「搜尋地圖」後送至 Geoapify。兩組金鑰可獨立設定。Gemini 預設使用 `gemini-3.1-flash-lite`。未設定 Gemini 時，輸入例如「炸蝦天婦羅 120g，無糖豆漿 300ml」可用內建文字查表。未設定 Geoapify 時，可搜尋 30 間預載店家，再用 Google 地圖連結查詢其他店家。按 `Ctrl+C` 可關閉程式。
 
@@ -40,7 +42,8 @@
 - 炸蝦天婦羅、丼飯或便當等新增品項採一般做法估算。食材、醬汁和油量會隨餐點變化，可在記錄時調整品項、份量或輸入店家營養標示。
 - 套餐 `TEMPLATES` 的價格為台灣常見價位估計。
 - 預載店家依據 [COSCUP 台科大餐飲指南](https://coscup.org/NTUST-Foodlist/)、[臺大餐飲資訊](https://meals.ntu.edu.tw/restaurant/index)及公館各店公開資料整理。校園地址以校內地標區分。店家選單可直接開啟地圖，餐點、價格和步行時間在登錄時填寫，營養資料可選填。營業時間及價格依店家公告為準。
-- 週報以星期一開始，月報依月曆。平均和達標天數以有紀錄的日子及目前的每日目標計算。
+- 週報以星期一開始，月報依月曆。平均和達標天數以有紀錄的日子及目前的每日目標計算；熱量落在目標的 80%～110% 才算達標。
+- 文字查表可輸入公克、毫升，或「2顆滷蛋」「一碗白飯」這類常見計數單位；計數單位以一般份量換算，記錄前請確認。
 - 本服務為一般飲食資訊，不取代醫療專業。
 
 ## 一起開發
