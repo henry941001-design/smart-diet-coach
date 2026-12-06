@@ -1,6 +1,11 @@
 $ErrorActionPreference = 'Stop'
 $nodeCommand = Get-Command node.exe -ErrorAction SilentlyContinue
 if (-not $nodeCommand) {
+    # Node.js is installed here by default, but PATH may not be refreshed until the next sign-in.
+    $defaultNode = Join-Path $env:ProgramFiles 'nodejs\node.exe'
+    if (Test-Path -LiteralPath $defaultNode -PathType Leaf) { $nodeCommand = Get-Command $defaultNode }
+}
+if (-not $nodeCommand) {
     Write-Host 'Node.js was not found. Install Node.js 22 or later from https://nodejs.org'
     exit 1
 }
