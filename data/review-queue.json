@@ -218,8 +218,10 @@
       "name": "大狗麵線",
       "address": "臺北市中正區羅斯福路4段76-2號1樓",
       "sourceId": "taipei-food-hygiene-2024",
-      "status": "needs_verification",
-      "next": "核對分店仍營業、實體門牌、現場菜單"
+      "status": "catalogued_menu_incomplete",
+      "next": "分店外送頁顯示大小份，店內價與份量待確認。",
+      "catalogId": "big-dog-vermicelli-gongguan",
+      "checkedOn": "2026-12-07"
     },
     {
       "name": "喫尤平價鐵板燒",
@@ -255,8 +257,10 @@
       "name": "巴蜀現撈",
       "address": "臺北市中正區羅斯福路4段70-1號1樓",
       "sourceId": "taipei-food-hygiene-2024",
-      "status": "needs_verification",
-      "next": "核對分店仍營業、實體門牌、現場菜單"
+      "status": "catalogued_menu_incomplete",
+      "next": "2026 年店家報導確認兩種店名是同址。外送菜單品項先留空價格，待核對現場計價與份量。",
+      "catalogId": "bashu-braised-gongguan",
+      "checkedOn": "2026-12-07"
     },
     {
       "name": "米澤製麵",
@@ -294,8 +298,10 @@
       "name": "新卡莎素食西餐廳",
       "address": "臺北市中正區羅斯福路4段52巷1號1樓",
       "sourceId": "taipei-food-hygiene-2024",
-      "status": "needs_verification",
-      "next": "核對分店仍營業、實體門牌、現場菜單"
+      "status": "catalogued_menu_incomplete",
+      "next": "與 115 年食藥署素食餐飲稽查地址比對。菜名有仿葷用詞，未據此標為含肉，仍需核對各餐的蛋奶與五辛。",
+      "catalogId": "new-casa-gongguan",
+      "checkedOn": "2026-12-07"
     },
     {
       "name": "發發公館牧場(陌生人商行)",
@@ -308,15 +314,19 @@
       "name": "公館清蒸肉圓",
       "address": "臺北市中正區汀州路3段150號1樓旁",
       "sourceId": "taipei-food-hygiene-2024",
-      "status": "needs_verification",
-      "next": "核對分店仍營業、實體門牌、現場菜單"
+      "status": "catalogued_menu_incomplete",
+      "next": "市府評核地址與店家報導一致，食記為歷史來源，現售價格與份量待確認。",
+      "catalogId": "steamed-meatball-gongguan",
+      "checkedOn": "2026-12-07"
     },
     {
       "name": "轉轉發現義大利麵",
       "address": "臺北市中正區汀州路3段140號",
       "sourceId": "taipei-food-hygiene-2024",
-      "status": "needs_verification",
-      "next": "核對分店仍營業、實體門牌、現場菜單"
+      "status": "catalogued_menu_incomplete",
+      "next": "確認分店店內價、套餐內容及飲料份量。外送價不視為店內價格。",
+      "catalogId": "zhuanzhuan-pasta-gongguan",
+      "checkedOn": "2026-12-07"
     },
     {
       "name": "蠻丁蛋蛋勾ㄇㄚ奶",
@@ -336,15 +346,19 @@
       "name": "胖老爹台大公館店",
       "address": "臺北市中正區汀州路3段167號1樓",
       "sourceId": "taipei-food-hygiene-2024",
-      "status": "needs_verification",
-      "next": "核對分店仍營業、實體門牌、現場菜單"
+      "status": "catalogued_menu_incomplete",
+      "next": "以台大公館分店外送頁確認品項，待核對現場價格與套餐的營養標示。",
+      "catalogId": "fat-daddy-gongguan",
+      "checkedOn": "2026-12-07"
     },
     {
       "name": "小飯館兒貳零貳餐坊",
       "address": "臺北市中正區汀州路3段202號",
       "sourceId": "taipei-food-hygiene-2024",
-      "status": "needs_verification",
-      "next": "核對分店仍營業、實體門牌、現場菜單"
+      "status": "catalogued_menu_incomplete",
+      "next": "同篇的石鍋拌飯、部隊火鍋及海鮮煎餅價互相矛盾，先留空。其餘採表列參考價，後續查核店內價與份量。",
+      "catalogId": "little-korean-kitchen-gongguan",
+      "checkedOn": "2026-12-07"
     },
     {
       "name": "有飲創意飲品有限公司",
@@ -357,8 +371,10 @@
       "name": "容城麻辣火鍋店",
       "address": "臺北市中正區汀州路3段231號1樓",
       "sourceId": "taipei-food-hygiene-2024",
-      "status": "needs_verification",
-      "next": "核對分店仍營業、實體門牌、現場菜單"
+      "status": "catalogued_menu_incomplete",
+      "next": "已核對外送頁門市與餐點。待查現場價、配料及營養。",
+      "catalogId": "rongcheng-hotpot-gongguan",
+      "checkedOn": "2026-12-07"
     },
     {
       "name": "嘉義雞肉飯",
@@ -371,8 +387,10 @@
       "name": "狗一下居酒食堂",
       "address": "臺北市中正區汀州路3段271號1樓",
       "sourceId": "taipei-food-hygiene-2024",
-      "status": "needs_verification",
-      "next": "核對分店仍營業、實體門牌、現場菜單"
+      "status": "catalogued_menu_incomplete",
+      "next": "價格取自公館店官方菜單。平日午餐與單點先供瀏覽，待有供應時段規則與營養資料後再評估是否納入推薦。",
+      "catalogId": "dog-izakaya-gongguan",
+      "checkedOn": "2026-12-07"
     },
     {
       "name": "柒食貳",
@@ -436,15 +454,19 @@
       "name": "何家甜品鋪(公館汀州)",
       "address": "臺北市中正區汀州路3段124號",
       "sourceId": "taipei-food-hygiene-2024",
-      "status": "needs_verification",
-      "next": "核對分店仍營業、實體門牌、現場菜單"
+      "status": "catalogued_menu_incomplete",
+      "next": "核對門市價、配料選項與杯碗容量。外送頁用來辨識品項。",
+      "catalogId": "he-dessert-gongguan",
+      "checkedOn": "2026-12-07"
     },
     {
       "name": "源士林粥品",
       "address": "臺北市中正區汀州路3段134號",
       "sourceId": "taipei-food-hygiene-2024",
-      "status": "needs_verification",
-      "next": "核對分店仍營業、實體門牌、現場菜單"
+      "status": "catalogued_menu_incomplete",
+      "next": "分店、地址已核對。彙整頁混有他店食記及舊價格，待核對汀州門市現行菜單與價格。",
+      "catalogId": "yuan-congee-tingzhou",
+      "checkedOn": "2026-12-07"
     },
     {
       "name": "龜記茗品",
@@ -495,8 +517,10 @@
       "name": "山嵐",
       "address": "臺北市中正區羅斯福路4段136巷1弄13號",
       "sourceId": "taipei-food-hygiene-2024",
-      "status": "needs_verification",
-      "next": "核對分店仍營業、實體門牌、現場菜單"
+      "status": "catalogued_menu_incomplete",
+      "next": "湯底口味另見 2026 年拉麵報導。門市價格、油量與麵條份量待確認。",
+      "catalogId": "yamaarashi-gongguan",
+      "checkedOn": "2026-12-07"
     },
     {
       "name": "水源婚宴會館",
@@ -516,8 +540,10 @@
       "name": "頂呱呱_公館店",
       "address": "臺北市中正區羅斯福路4段134號1樓",
       "sourceId": "taipei-food-hygiene-2024",
-      "status": "needs_verification",
-      "next": "核對分店仍營業、實體門牌、現場菜單"
+      "status": "catalogued_menu_incomplete",
+      "next": "核對公館分店實際供應與門市價格。熱量為品牌公布的整份套餐值，含指定飲品的組合依官方說明。",
+      "catalogId": "tkk-gongguan",
+      "checkedOn": "2026-12-07"
     },
     {
       "name": "甘蔗媽媽 台北公館店",
@@ -537,8 +563,10 @@
       "name": "小飯廳",
       "address": "臺北市大安區羅斯福路3段333巷6號1樓",
       "sourceId": "taipei-food-hygiene-2024",
-      "status": "needs_verification",
-      "next": "核對分店仍營業、實體門牌、現場菜單"
+      "status": "catalogued_menu_incomplete",
+      "next": "目前僅取得分店彙整與舊食記，待核對現售品項、完整菜單及價格。",
+      "catalogId": "xiao-fan-ting-gongguan",
+      "checkedOn": "2026-12-07"
     },
     {
       "name": "東石小館(韓熙思無人拉麵店)",
@@ -600,8 +628,10 @@
       "name": "鍋in",
       "address": "臺北市中正區汀州路3段196號",
       "sourceId": "taipei-food-hygiene-2024",
-      "status": "needs_verification",
-      "next": "核對分店仍營業、實體門牌、現場菜單"
+      "status": "catalogued_menu_incomplete",
+      "next": "分店外送品項已核對。待查內用價、鍋底與份量。",
+      "catalogId": "pot-in-gongguan",
+      "checkedOn": "2026-12-07"
     },
     {
       "name": "大埔鐵板燒 公館店",
