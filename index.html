@@ -118,15 +118,13 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid 
 .coach{margin-top:16px;background:var(--panel);border-radius:16px;padding:16px;white-space:pre-wrap;font-size:16px}
 details{margin-top:24px;border:1px solid var(--line);border-radius:16px;padding:4px 18px}
 summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:center}
-.shopform{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:8px 0 14px}
-.shopform .w2{grid-column:span 2}
 .shops{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:8px}
 .shops li{display:flex;justify-content:space-between;gap:10px;align-items:center;border-top:1px solid var(--line);padding-top:8px;font-size:15px}
 .goalsg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px;max-width:720px}
 .chk{display:flex;align-items:center;gap:10px;min-height:44px}
 .chk input{width:20px;height:20px;accent-color:var(--g)}
 .foot{font-size:13px;color:var(--mute);border-top:1px solid var(--line);margin-top:36px;padding-top:14px}
-@media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.shopform{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.filters,.goalsg{grid-template-columns:minmax(0,1fr)}.brand small{display:none}.itc{grid-template-columns:minmax(0,1fr)}.cust{grid-template-columns:repeat(2,minmax(0,1fr))}.tabs{margin-left:0;width:100%}}
 </style>
 </head>
@@ -195,42 +193,23 @@ summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:
   <h2>推薦下一餐</h2>
   <p class="lead" id="needLead"></p>
   <div class="filters">
-    <label class="field"><span>預算上限（元）</span><input type="number" id="fBudget" min="30" max="1000" step="10" inputmode="numeric"></label>
-    <label class="field"><span>步行時間上限（分鐘，限已登錄店家）</span><input type="number" id="fWalk" min="1" max="60" inputmode="numeric"></label>
-    <label class="field"><span>所在位置（導航搜尋用）</span><input type="text" id="fLoc" placeholder="例如：台科大、公館站"></label>
+    <label class="field"><span>預算上限（元）</span><input type="number" id="fBudget" min="1" max="2000" step="1" inputmode="numeric"></label>
+    <label class="field"><span>步行時間上限（分鐘）</span><input type="number" id="fWalk" min="1" max="60" inputmode="numeric"></label>
+    <div class="field"><span>步行時間估算</span><button class="btn alt" id="useLocation" type="button">使用目前位置</button></div>
   </div>
+  <p class="note" id="budgetStatus" role="status"></p>
+  <p class="note" id="locationStatus" role="status"></p>
   <div class="recs" id="recs"></div>
   <div class="row" style="margin-top:14px"><button class="btn" id="coachBtn" type="button">為什麼推薦這道？</button></div>
   <div class="coach" id="coach" role="status" hidden></div>
   <details id="shopBox" open>
     <summary>附近店家資料</summary>
     <div class="directory">
-      <h3>台科大周邊餐廳 <span class="badge" id="directoryCount"></span></h3>
-      <form class="row" id="placeForm" role="search">
-        <input class="grow" type="text" id="placeQuery" maxlength="80" placeholder="輸入店名、地址或料理類型" aria-label="搜尋附近店家">
-        <button class="btn alt" type="submit">搜尋地圖</button>
-      </form>
+      <label class="field"><span>搜尋店家、地址或餐點</span><input type="search" id="placeQuery" maxlength="80" placeholder="例如：公館、雞腿飯"></label>
       <p class="status" id="placeStatus" role="status"></p>
-      <ul class="shops" id="placeHits" aria-label="地圖搜尋結果" hidden></ul>
-      <p class="note" id="placeCredit" hidden>地圖搜尋由 <a href="https://www.geoapify.com/" target="_blank" rel="noopener">Geoapify</a> 提供，圖資 © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>。</p>
-      <ul class="shops" id="directory" aria-label="台科大周邊餐廳清單"></ul>
+      <ul class="shops" id="directory" aria-label="公館餐廳與菜單"></ul>
+      <p class="note">台科大部分菜單資料來自 <a href="https://github.com/COSCUP/NTUST-Foodlist" target="_blank" rel="noopener">COSCUP / 麗陽商場【台灣科技大學活動中心第一餐廳】</a>（<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>，已整理欄位）。價格以店家現場公告為準。</p>
     </div>
-    <h3>已登錄餐點</h3>
-    <p class="note">選店家可帶入店名和地址。登錄餐點、價格與步行時間後，才會列入下一餐推薦。</p>
-    <ul class="shops" id="shops"></ul>
-    <form class="shopform" id="shopForm">
-      <label class="field w2"><span>店名 *</span><input type="text" id="sName" required maxlength="40"></label>
-      <label class="field w2"><span>餐點 *</span><input type="text" id="sDish" required maxlength="40"></label>
-      <label class="field"><span>價格（元）*</span><input type="number" id="sPrice" required min="1" max="2000" inputmode="numeric"></label>
-      <label class="field"><span>步行（分鐘）*</span><input type="number" id="sWalk" required min="0" max="120" inputmode="numeric"></label>
-      <label class="field"><span>熱量 kcal（店家標示）</span><input type="number" id="sK" min="0" max="3000" inputmode="numeric"></label>
-      <label class="field"><span>蛋白質 g（店家標示）</span><input type="number" id="sP" min="0" max="300" inputmode="numeric"></label>
-      <label class="field w2"><span>地址或地標（導航用）</span><input type="text" id="sAddr" maxlength="80"></label>
-      <label class="field"><span>飲食類型</span><select id="sDiet"><option value="meat">葷食</option><option value="lacto">蛋奶素</option><option value="vegan">全素</option></select></label>
-      <label class="field"><span>含牛／豬</span><select id="sMeat"><option value="">都沒有</option><option value="beef">含牛肉</option><option value="pork">含豬肉</option></select></label>
-      <button class="btn" type="submit" style="align-self:end">加入店家</button>
-    </form>
-    <p class="status" id="shopStatus" role="status"></p>
   </details>
 </section>
 
@@ -326,8 +305,8 @@ const itemNut=it=>it.id==='custom'?{k:+it.ck||0,p:+it.cp||0,f:+it.cf||0,c:+it.cc
 const tags=comp=>{const t=new Set();Object.keys(comp).forEach(k=>(FOODS[k]?.[5]||[]).forEach(x=>t.add(x)));return t};
 const unitOf=id=>FOODS[id]?.[6]||'g';
 
-let profile={...DEF},meals=[],shops=[],items=[],imgBlob=null,src='manual',day=new Date();
-let db=null,uid=null,sample=null,canShop=true,gotPf=false;
+let profile={...DEF},meals=[],items=[],imgBlob=null,src='manual',day=new Date();
+let db=null,uid=null,sample=null,gotPf=false;
 let services={ai:false,places:false},serviceCheck=Promise.resolve();
 async function api(path,body){
   const res=await fetch('./api/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(30000)});
@@ -339,9 +318,10 @@ async function api(path,body){
 
 /* ---------- storage ---------- */
 const ls={get(k,d){try{return JSON.parse(localStorage.getItem('zk-'+k))??d}catch{return d}},set(k,v){localStorage.setItem('zk-'+k,JSON.stringify(v))}};
-function loadLocal(){profile={...DEF,...ls.get('profile',{})};meals=ls.get('meals',[]);shops=ls.get('shops',[]);renderAll()}
+function loadLocal(){profile={...DEF,...ls.get('profile',{})};meals=ls.get('meals',[]);renderAll()}
 async function boot(){
   loadLocal();
+  loadRestaurants();
   if(location.protocol!=='file:')serviceCheck=fetch('./api/config',{signal:AbortSignal.timeout(4000)})
     .then(res=>res.ok?res.json():null).then(config=>{if(config)services=config}).catch(()=>{});
   const use=window.claude?.use;if(!use)return;
@@ -349,7 +329,6 @@ async function boot(){
   try{
     const u=await use('user');db=await use('db');uid=u?await u.id():null;
     if(!db||!uid){db=null;return}
-    const w=u.can?await u.can('data.write'):null;if(w===false)canShop=false;
     const t=setTimeout(()=>{$('syncStatus').textContent='雲端紀錄暫時連不上，先顯示這台裝置上的資料。'},10000);
     db.collection('data/users/'+uid).onSnapshot(s=>{
       if(!s.metadata.fromCache)clearTimeout(t);
@@ -357,7 +336,6 @@ async function boot(){
       s.docs.forEach(d=>{const v=d.data();if(!v)return;if(d.id==='profile')pf=v;else if(v.type==='meal')ms.push({...v,_id:d.id})});
       if(pf){profile={...DEF,...pf};if(!gotPf){gotPf=true;filt=null}}meals=ms;$('syncStatus').textContent='';renderAll();
     },e=>{clearTimeout(t);$('syncStatus').textContent='雲端紀錄無法讀取，改存在這台裝置。';db=null;loadLocal()});
-    db.collection('shops').onSnapshot(s=>{shops=s.docs.map(d=>({...d.data(),_id:d.id})).filter(x=>x&&x.name);renderNext();renderShops()},()=>{});
   }catch{db=null}
 }
 async function putMeal(m){
@@ -371,14 +349,6 @@ async function delMeal(id){
 async function putProfile(p){
   if(db){await db.doc('data/users/'+uid+'/profile').set(p);return}
   ls.set('profile',p);profile=p;renderAll();
-}
-async function putShop(s){
-  if(db){await db.collection('shops').doc(s._id).set(strip(s));return}
-  const next=[...shops,s];ls.set('shops',next);shops=next;renderNext();renderShops();
-}
-async function delShop(id){
-  if(db){await db.collection('shops').doc(id).delete();return}
-  const next=shops.filter(x=>x._id!==id);ls.set('shops',next);shops=next;renderNext();renderShops();
 }
 const strip=o=>{const c={...o};delete c._id;return c};
 
@@ -692,18 +662,34 @@ $('prevPeriod').addEventListener('click',()=>stepPeriod(-1));
 $('nextPeriod').addEventListener('click',()=>stepPeriod(1));
 
 /* ---------- next meal ---------- */
-let filt=null;
+let filt=null,currentPosition=null;
 function allowed(t){if(profile.diet==='vegan'&&['meat','fish','egg','dairy','beef','pork'].some(x=>t.has(x)))return false;
   if(profile.diet==='lacto'&&['meat','fish','beef','pork'].some(x=>t.has(x)))return false;
+  if((profile.diet!=='none'||profile.noBeef||profile.noPork)&&t.has('unknown'))return false;
   if(profile.noBeef&&t.has('beef'))return false;if(profile.noPork&&t.has('pork'))return false;return true}
 const mapUrl=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+function navigationUrl(place){
+  const destination=place.name+' '+place.address.replace('｜',' ');
+  const params=new URLSearchParams({api:'1',destination,travelmode:'walking',dir_action:'navigate'});
+  return 'https://www.google.com/maps/dir/?'+params;
+}
+function estimatedWalk(place){
+  if(!currentPosition||!Number.isFinite(place.lat)||!Number.isFinite(place.lon))return null;
+  const radians=Math.PI/180;
+  const [lat,lon]=currentPosition;
+  const a=Math.sin((place.lat-lat)*radians/2)**2+
+    Math.cos(lat*radians)*Math.cos(place.lat*radians)*Math.sin((place.lon-lon)*radians/2)**2;
+  const distance=12742*Math.asin(Math.min(1,Math.sqrt(a)));
+  return Math.max(1,Math.ceil(distance*1.3/4.5*60));
+}
 let ranked=[],gap=null,coachRevision=0,coachKey='';
 function resetCoach(key){if(key===coachKey)return;coachKey=key;coachRevision++;$('coach').hidden=true}
 function renderNext(){
-  if(!filt)filt={b:+profile.b||150,w:+profile.walk||10,loc:profile.loc||''};
-  if(document.activeElement!==$('fBudget'))$('fBudget').value=filt.b;
-  if(document.activeElement!==$('fWalk'))$('fWalk').value=filt.w;
-  if(document.activeElement!==$('fLoc'))$('fLoc').value=filt.loc;
+  if(!filt)filt={b:+profile.b||150,w:+profile.walk||10};
+  if(document.activeElement!==$('fBudget'))$('fBudget').value=filt.b??'';
+  if(document.activeElement!==$('fWalk'))$('fWalk').value=filt.w??'';
+  const budget=filt.b;
+  $('budgetStatus').textContent=budget==null?'請輸入 1～2,000 元的整數預算。':'顯示 NT$'+budget+' 以內的餐點。';
   const e=eaten(dkey(new Date())),remK=r0(+profile.k-e.k),remP=r1(+profile.p-e.p);
   const kWant=r0(Math.max(300,Math.min(remK,(+profile.k||1800)*.4))),pWant=Math.min(45,Math.max(10,remP));
   gap={remK,remP,kWant,pWant};
@@ -711,34 +697,66 @@ function renderNext(){
   const cands=[];
   TEMPLATES.forEach(([n,price,q,comp])=>{if(!allowed(tags(comp)))return;const t=sum(Object.entries(comp).map(([k,g])=>nut(k,g)));
     cands.push({kind:'t',name:n,price,k:r0(t.k),p:r1(t.p),q,detail:Object.entries(comp).map(([k,g])=>`${FOODS[k][0]} ${g}${unitOf(k)}`).join('、')})});
-  shops.forEach(s=>{const t=new Set();if(s.diet==='meat')t.add('meat');if(s.diet==='lacto')t.add('egg');if(s.meat)t.add(s.meat);
-    if(!allowed(t))return;if(+s.walk>filt.w)return;
-    cands.push({kind:'s',name:`${s.name}｜${s.dish}`,price:+s.price,walk:+s.walk,k:s.k!=null&&s.k!==''?+s.k:null,p:s.p!=null&&s.p!==''?+s.p:null,q:`${s.name} ${s.addr||filt.loc}`.trim()})});
-  const fit=cands.filter(c=>c.price<=filt.b);
-  const score=c=>-Math.abs(c.p-pWant)/pWant-1.2*Math.max(0,c.k-kWant)/kWant-.4*Math.max(0,kWant*.6-c.k)/kWant-(c.walk?c.walk/60:0)+(c.kind==='s'?.05:0);
-  const withN=fit.filter(c=>c.k!=null&&c.p!=null).sort((a,b)=>score(b)-score(a));
-  const noN=fit.filter(c=>c.k==null||c.p==null).sort((a,b)=>a.walk-b.walk||a.price-b.price);
+  for(const place of restaurants){
+    const walk=estimatedWalk(place);
+    if(walk!=null&&filt.w!=null&&walk>filt.w)continue;
+    for(const dish of place.menu){
+      if(!dish.meal||dish.price==null||!allowed(new Set(dish.tags)))continue;
+      const n=dish.nutrition;
+      cands.push({kind:'s',name:place.name+'｜'+dish.name,price:dish.price,priceKind:dish.priceKind,k:n?.kcal??null,p:n?.protein??null,n,place,walk});
+    }
+  }
+  const fit=budget==null?[]:cands.filter(c=>c.price<=budget);
+  const score=c=>-Math.abs(c.p-pWant)/pWant-1.2*Math.max(0,c.k-kWant)/kWant-
+    .4*Math.max(0,kWant*.6-c.k)/kWant-.45*c.price/budget-(c.walk??0)/60+(c.kind==='s'?.12:0);
+  const withN=fit.filter(c=>c.k!=null&&c.p!=null).sort((a,b)=>score(b)-score(a)||a.price-b.price);
+  const noN=fit.filter(c=>c.k==null||c.p==null).sort((a,b)=>
+    Number(a.k==null)-Number(b.k==null)||a.price-b.price);
   ranked=[...withN.slice(0,5),...noN.slice(0,3)];
   resetCoach(JSON.stringify([gap,filt,ranked.slice(0,3).map(c=>[c.name,c.price,c.k,c.p,c.walk])]));
-  if(!ranked.length){$('recs').innerHTML='<div class="empty">這個預算或飲食條件下沒有找到選項，試著提高預算或放寬步行時間。</div>';$('coachBtn').disabled=true;return}
+  if(!ranked.length){$('recs').innerHTML=budget==null?'':'<div class="empty">預算內沒有符合目前飲食條件的餐點。</div>';$('coachBtn').disabled=true;return}
   $('coachBtn').disabled=false;
   $('recs').innerHTML=ranked.map((c,i)=>{
-    const hasN=c.k!=null&&c.p!=null;const loc=filt.loc?` ${filt.loc}`:'';
-    const why=hasN?`熱量約 ${c.k} kcal（下一餐建議約 ${kWant}）・蛋白質約 ${c.p} g（建議約 ${r0(pWant)}）`:'這家店沒有營養資料，只依預算與距離推薦，不自行估算營養數值。';
-    const meta=[`NT$${c.price}`,c.walk!=null?`步行 ${c.walk} 分鐘`:'常見價位'].join('・');
-    const url=mapUrl(c.kind==='s'?c.q:c.q+loc);
+    const hasN=c.k!=null&&c.p!=null;const loc=profile.loc?` ${profile.loc}`:'';
+    const why=c.n?dishNutrition(c.n):hasN?`熱量約 ${c.k} kcal（下一餐建議約 ${kWant}）・蛋白質約 ${c.p} g（建議約 ${r0(pWant)}）`:'營養資料待確認。';
+    const meta=[`NT$${c.price}`,c.kind==='t'?'常見價位':menuPriceLabel(c.priceKind),c.walk!=null?`估計步行 ${c.walk} 分鐘`:null].filter(Boolean).join('・');
+    const url=c.place?navigationUrl(c.place):mapUrl(c.q+loc);
     return `<div class="rec ${i===0&&hasN?'top':''}"><div class="rh"><div><b>${esc(c.name)}</b></div><span>${i===0&&hasN?'<span class="badge g">最符合</span> ':''}<span class="badge ${hasN?'':'c'}">${c.kind==='s'?'已登錄店家':'常見餐點'}</span></span></div>
       <div class="why">${esc(meta)}</div><div class="why">${esc(why)}</div>${c.detail?`<div class="nut">以 ${esc(c.detail)} 估算</div>`:''}
       <a class="go" href="${url}" target="_blank" rel="noopener">${c.kind==='s'?'導航到這家店':'在地圖找附近的'+esc(c.q)} →</a></div>`}).join('');
 }
-[['fBudget','b'],['fWalk','w'],['fLoc','loc']].forEach(([id,k])=>$(id).addEventListener('input',e=>{filt[k]=k==='loc'?e.target.value:(+e.target.value||0);renderNext()}));
+$('fBudget').addEventListener('input',e=>{
+  const value=e.target.valueAsNumber;
+  filt.b=Number.isInteger(value)&&value>=1&&value<=2000?value:null;
+  renderNext();
+});
+$('fWalk').addEventListener('input',e=>{
+  const value=e.target.valueAsNumber;
+  filt.w=Number.isInteger(value)&&value>=1&&value<=60?value:null;
+  renderNext();
+});
+$('useLocation').addEventListener('click',()=>{
+  const status=$('locationStatus');
+  if(!navigator.geolocation){status.textContent='這個瀏覽器無法提供目前位置。';return}
+  $('useLocation').disabled=true;
+  navigator.geolocation.getCurrentPosition(({coords})=>{
+    currentPosition=[coords.latitude,coords.longitude];
+    $('useLocation').disabled=false;
+    status.textContent='已套用步行估算。缺少店家座標的餐點仍會顯示，實際路線請以地圖為準。';
+    renderNext();
+  },()=>{
+    $('useLocation').disabled=false;
+    status.textContent='暫時無法取得位置。仍可從店家的步行導航連結開啟 Google 地圖。';
+  },{timeout:8000,maximumAge:60000});
+});
 $('coachBtn').addEventListener('click',async()=>{
   const top=ranked.slice(0,3);if(!top.length)return;
   const revision=++coachRevision,first=top[0],box=$('coach');
   const base=[`${first.name}目前排第一。價格 NT$${first.price}，符合 NT$${filt.b} 的預算。`];
-  if(first.walk!=null)base.push(`已登錄步行 ${first.walk} 分鐘，符合你設定的 ${filt.w} 分鐘上限。`);
+  if(first.walk!=null)base.push(`估計步行 ${first.walk} 分鐘，實際時間請以地圖路線為準。`);
   if(first.k!=null&&first.p!=null)base.push(`這道約 ${first.k} kcal、蛋白質 ${first.p} g；下一餐目標約 ${gap.kWant} kcal、蛋白質 ${r0(gap.pWant)} g。`);
-  else base.push('這道目前依步行時間與價格排序。');
+  else if(first.n)base.push(dishNutrition(first.n)+'。');
+  else base.push('這道目前依已知的價格排序，營養資料待確認。');
   box.hidden=false;box.textContent=base.join('\n');
   if(!sample&&!services.ai)return;
   $('coachBtn').disabled=true;
@@ -753,70 +771,38 @@ $('coachBtn').addEventListener('click',async()=>{
   finally{if(revision===coachRevision)$('coachBtn').disabled=false}
 });
 
-/* ---------- shops ---------- */
-let placeHits=[],placeSearchVersion=0,onlineShop=false;
-const placeMarkup=(place,index,source)=>`<li><span><b>${esc(place.name)}</b>${place.category?'・'+esc(place.category):''}<br><small>${esc(place.address)}</small></span>
-  <span class="shop-links"><a class="go" href="${mapUrl(place.name+' '+place.address)}" target="_blank" rel="noopener">地圖</a>
-  ${canShop?`<button class="btn alt sm" type="button" data-place="${index}" data-source="${source}">選擇</button>`:''}</span></li>`;
+/* ---------- restaurants ---------- */
+let restaurants=[],restaurantStatus='';
+const menuPriceLabel=kind=>kind==='chain'?'品牌參考價':'菜單參考價';
+function dishNutrition(n){
+  if(!n)return '營養資料待確認';
+  if(n.kind==='estimated')return '估計 '+n.low+'～'+n.high+' kcal，蛋白質約 '+n.protein+' g';
+  return n.kcal+' kcal，'+(n.protein==null?'蛋白質待確認':'蛋白質 '+n.protein+' g');
+}
+async function loadRestaurants(){
+  if(location.protocol==='file:'){restaurantStatus='使用專案啟動檔開啟，即可查閱公館餐廳與菜單。';renderDirectory();return}
+  restaurantStatus='正在載入店家資料…';renderDirectory();
+  try{
+    const response=await fetch('./api/catalog',{signal:AbortSignal.timeout(5000)});
+    if(!response.ok)throw new Error();
+    const payload=await response.json();
+    if(!Array.isArray(payload.restaurants))throw new Error();
+    restaurants=payload.restaurants;restaurantStatus='';
+  }catch{restaurantStatus='店家資料暫時無法載入，請重新整理。'}
+  renderDirectory();renderNext();
+}
 function renderDirectory(){
   const query=normalizeSearch($('placeQuery').value);
-  const records=RESTAURANTS.map((p,index)=>({p,index})).filter(({p})=>normalizeSearch(p.name+p.address+p.category).includes(query));
-  $('directoryCount').textContent=query?records.length+'／'+RESTAURANTS.length+' 間':RESTAURANTS.length+' 間';
-  $('directory').innerHTML=records.map(({p,index})=>placeMarkup(p,index,'directory')).join('')||
-    '<li>預載清單找不到這家店，可搜尋地圖或手動輸入。</li>';
+  $('placeStatus').textContent=restaurantStatus;
+  const records=restaurants.filter(place=>normalizeSearch([place.name,place.address,place.category,...place.menu.map(d=>d.name)].join(' ')).includes(query));
+  $('directory').innerHTML=records.map(place=>{
+    const menu=place.menu.map(dish=>'<li><span><b>'+esc(dish.name)+'</b>・'+
+      (dish.price==null?'價格待確認':'NT$'+dish.price+'（'+menuPriceLabel(dish.priceKind)+'）')+
+      '<br><small>'+esc(dishNutrition(dish.nutrition))+'</small></span></li>').join('');
+    return '<li><div><b>'+esc(place.name)+'</b>・'+esc(place.category)+'<br><small>'+esc(place.address)+'</small>'+(menu?'<details><summary>查看菜單</summary><ul class="shops">'+menu+'</ul></details>':'<br><small>菜單待確認</small>')+'</div><a class="go" href="'+esc(navigationUrl(place))+'" target="_blank" rel="noopener">步行導航 →</a></li>';
+  }).join('')||(!restaurantStatus&&query?'<li>找不到符合的店家或餐點。</li>':'');
 }
-function renderPlaceHits(){
-  $('placeHits').innerHTML=placeHits.map((p,index)=>placeMarkup(p,index,'online')).join('');
-  $('placeHits').hidden=!placeHits.length;$('placeCredit').hidden=!placeHits.length&&!shops.some(s=>s.addressProvider==='geoapify');
-}
-$('placeQuery').addEventListener('input',()=>{
-  placeSearchVersion++;placeHits=[];$('placeStatus').textContent='';renderDirectory();renderPlaceHits();
-});
-$('placeForm').addEventListener('submit',async e=>{
-  e.preventDefault();
-  const query=$('placeQuery').value.trim(),status=$('placeStatus');
-  if(query.length<2){status.textContent='請輸入至少兩個字再搜尋。';return}
-  const version=++placeSearchVersion;
-  await serviceCheck;
-  if(version!==placeSearchVersion)return;
-  if(!services.places){
-    status.innerHTML=`可直接選取上方搜尋到的預載店家，或<a class="go" href="${mapUrl(query+' 台科大 台北')}" target="_blank" rel="noopener">開啟 Google 地圖搜尋</a>。`;
-    return;
-  }
-  status.textContent='搜尋中…';placeHits=[];renderPlaceHits();
-  try{
-    const result=await api('places',{query});
-    if(version!==placeSearchVersion)return;
-    placeHits=Array.isArray(result.places)?result.places:[];
-    renderPlaceHits();
-    status.textContent=placeHits.length?`地圖搜尋找到 ${placeHits.length} 筆，請確認分店。`:'附近沒有找到更多店家，可試完整店名或直接手動輸入。';
-  }catch{if(version===placeSearchVersion)status.textContent='地圖搜尋暫時連不上，可使用預載清單或手動輸入。'}
-});
-$('shopBox').addEventListener('click',e=>{
-  const button=e.target.closest('[data-place]');if(!button||!canShop)return;
-  onlineShop=button.dataset.source==='online';
-  const place=(onlineShop?placeHits:RESTAURANTS)[Number(button.dataset.place)];
-  if(!place)return;
-  $('sName').value=place.name.slice(0,40);$('sAddr').value=place.address.slice(0,80);
-  $('sDish').focus();$('shopStatus').textContent='已帶入店名和地址，請填寫要登錄的餐點。';
-});
-function renderShops(){
-  $('shops').innerHTML=shops.length?shops.map(s=>`<li><span><b>${esc(s.name)}</b>｜${esc(s.dish)}・NT$${esc(s.price)}・步行 ${esc(s.walk)} 分${s.k?`・${esc(s.k)} kcal`:''}${s.p?`・蛋白質 ${esc(s.p)} g`:''}</span>${canShop?`<button class="btn alt sm" type="button" data-sdel="${esc(s._id)}">刪除</button>`:''}</li>`).join(''):'<li style="border:0;color:var(--mute)">還沒有登錄店家。</li>';
-  $('shopForm').hidden=!canShop;
-  renderDirectory();renderPlaceHits();
-}
-$('shopForm').addEventListener('submit',async e=>{e.preventDefault();
-  const v=id=>$(id).value.trim(),n=id=>$(id).value===''?null:+$(id).value;
-  const s={_id:'s-'+Date.now(),name:v('sName').slice(0,40),dish:v('sDish').slice(0,40),price:n('sPrice'),walk:n('sWalk'),k:n('sK'),p:n('sP'),addr:v('sAddr').slice(0,80),diet:$('sDiet').value,meat:$('sMeat').value};
-  if(onlineShop)s.addressProvider='geoapify';
-  if(!s.name||!s.dish||s.price==null||s.walk==null)return;
-  const submit=e.submitter;if(submit)submit.disabled=true;
-  try{await putShop(s);e.target.reset();onlineShop=false;$('shopStatus').textContent='已加入。'}catch{$('shopStatus').textContent='加入失敗，請再試一次。'}
-  finally{if(submit)submit.disabled=false}
-});
-$('shops').addEventListener('click',async e=>{const b=e.target.closest('[data-sdel]');if(!b)return;
-  if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='確定刪除？';return}
-  try{await delShop(b.dataset.sdel)}catch{b.textContent='刪除失敗'}});
+$('placeQuery').addEventListener('input',renderDirectory);
 
 /* ---------- goals ---------- */
 function renderGoals(){const p=profile;$('gK').value=p.k;$('gP').value=p.p;$('gW').value=p.w||'';$('gB').value=p.b;$('gWalk').value=p.walk;$('gLoc').value=p.loc||'';$('gDiet').value=p.diet||'none';$('gNoBeef').checked=!!p.noBeef;$('gNoPork').checked=!!p.noPork}
@@ -825,7 +811,7 @@ $('goalForm').addEventListener('submit',async e=>{e.preventDefault();
   const p={k:+$('gK').value,p:+$('gP').value,w:$('gW').value,b:+$('gB').value,walk:+$('gWalk').value,loc:$('gLoc').value.trim().slice(0,40),diet:$('gDiet').value,noBeef:$('gNoBeef').checked,noPork:$('gNoPork').checked};
   try{await putProfile(p);profile={...DEF,...p};filt=null;$('goalStatus').textContent='已儲存。';renderAll()}catch{$('goalStatus').textContent='儲存失敗，請再試一次。'}});
 
-function renderAll(){renderToday();renderNext();renderShops();if(!document.activeElement||!$('goalForm').contains(document.activeElement))renderGoals()}
+function renderAll(){renderToday();renderNext();renderDirectory();if(!document.activeElement||!$('goalForm').contains(document.activeElement))renderGoals()}
 renderItems();route();boot();
 }
 </script>

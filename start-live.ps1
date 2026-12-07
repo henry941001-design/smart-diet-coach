@@ -1,13 +1,13 @@
 $ErrorActionPreference = 'Stop'
 $nodeCommand = Get-Command node.exe -ErrorAction SilentlyContinue
 if (-not $nodeCommand) {
-    Write-Host 'Node.js was not found. Install Node.js 22 or later from https://nodejs.org'
+    Write-Host 'Node.js was not found. Install Node.js 22.13 or later from https://nodejs.org'
     exit 1
 }
 $node = $nodeCommand.Source
-$nodeMajor = [int](& $node -p "process.versions.node.split('.')[0]")
-if ($nodeMajor -lt 22) {
-    Write-Host "Node.js $nodeMajor is too old. Install Node.js 22 or later from https://nodejs.org"
+$nodeVersion = [version](& $node -p "process.versions.node")
+if ($nodeVersion -lt [version]'22.13.0') {
+    Write-Host "Node.js $nodeVersion is too old. Install Node.js 22.13 or later from https://nodejs.org"
     exit 1
 }
 $server = Join-Path $PSScriptRoot 'server.mjs'
@@ -35,7 +35,6 @@ function Read-SessionKey([string]$Label, [string]$Name) {
 $addedKeys = @()
 try {
     Read-SessionKey 'Gemini API key' 'GEMINI_API_KEY'
-    Read-SessionKey 'Geoapify API key' 'GEOAPIFY_API_KEY'
     Write-Host 'Starting Smart Diet Coach at http://127.0.0.1:8080/'
     & $node @nodeOptions $server
 } finally {

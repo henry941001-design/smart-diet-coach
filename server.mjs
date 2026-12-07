@@ -1,11 +1,13 @@
 import {createServer} from 'node:http';
 import {readFile} from 'node:fs/promises';
+import {listRestaurants, openRestaurantDatabase} from './restaurant-db.mjs';
 
 const host = process.env.DIET_HOST || '127.0.0.1';
 const port = Number(process.env.PORT || 8080);
 const aiKey = process.env.GEMINI_API_KEY?.trim();
 const placesKey = process.env.GEOAPIFY_API_KEY?.trim();
 const model = process.env.GEMINI_MODEL || 'gemini-3.1-flash-lite';
+const restaurantDb = openRestaurantDatabase();
 // 只接受用這些主機名稱連進來，擋掉 DNS rebinding（其他網站借用本機伺服器與金鑰）。
 // 若改用 DIET_HOST 開放區網，請在 DIET_ALLOWED_HOSTS 列出允許的名稱，例如 192.168.1.20。
 const allowedNames = new Set(['127.0.0.1', 'localhost', '[::1]', host.toLowerCase(),
@@ -186,6 +188,9 @@ const server = createServer(async (req, res) => {
     if (!allowedHost(req.headers.host)) throw new RequestError(403, '請用 http://127.0.0.1 開啟本程式。');
     const path = new URL(req.url, 'http://localhost').pathname;
     if (req.method === 'GET' && path === '/api/config') return json(res, 200, {ai: !!aiKey, places: !!placesKey});
+    if (req.method === 'GET' && path === '/api/catalog') {
+      return json(res, 200, {restaurants: listRestaurants(restaurantDb)});
+    }
     if (req.method === 'POST' && routes.has(path)) {
       if (req.headers['sec-fetch-site'] === 'cross-site') throw new RequestError(403, '請從本應用程式發送。');
       const route = routes.get(path);
