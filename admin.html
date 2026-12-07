@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>智能飲控｜餐廳管理</title>
+<style>
+:root{font:16px/1.5 system-ui,sans-serif;color:#182b22;background:#f5f7f5}
+body{margin:0} header{background:#183c2e;color:white;padding:14px max(20px,calc((100vw - 1080px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}
+header h1{font-size:1.2rem;margin:0;white-space:nowrap} main{max-width:1080px;margin:28px auto;padding:0 16px}
+.card{padding:20px;border:1px solid #cedbd3;border-radius:12px;background:white;min-width:0}
+#signIn{max-width:380px;margin:7vh auto} h2,h3{margin:0 0 14px}
+label{display:grid;gap:4px;min-width:0;margin:0 0 9px;font-size:.92rem}
+input,select,button{font:inherit;box-sizing:border-box;border:1px solid #9cac9f;border-radius:7px;padding:8px 10px;color:inherit;background:#fff;min-width:0}
+button{cursor:pointer;font-weight:600} button.primary{background:#216447;color:white;border-color:#216447}
+button.danger{color:#9e2827} button:disabled{opacity:.6;cursor:wait}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.grow{flex:1}
+.workspace{display:grid;grid-template-columns:minmax(220px,1fr) minmax(0,3fr);gap:14px}
+.editor-grid,.dish-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+.full{grid-column:1/-1} #places{width:100%;margin:9px 0}
+.dish{min-width:0;margin:10px 0;border:1px solid #d6ded8;border-radius:9px;padding:10px 12px}
+.dish summary{cursor:pointer;font-weight:600}.dish-grid{margin-top:10px}
+label.toggle{display:flex;align-items:center;gap:6px}.muted{font-size:.9rem;color:#50645a}.status{min-height:1.5em}
+dialog{width:min(380px,calc(100% - 60px));border:1px solid #cedbd3;border-radius:12px;padding:22px}
+dialog::backdrop{background:#132c23aa}.sticky{position:sticky;bottom:0;background:white;padding:12px 0;z-index:1}
+[hidden]{display:none!important}
+@media (max-width:680px){.workspace{grid-template-columns:1fr}.editor-grid,.dish-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><h1>智能飲控｜餐廳管理</h1><button type="button" id="logout" hidden>管理者登出</button></header>
+<main>
+  <section class="card" id="signIn">
+    <h2>管理者登入</h2>
+    <form id="loginForm">
+      <label>管理者帳號<input id="username" autocomplete="username" required autocapitalize="none" spellcheck="false" maxlength="32"></label>
+      <label>密碼<input id="password" type="password" autocomplete="current-password" required minlength="12" maxlength="128"></label>
+      <button type="submit" class="primary" id="loginButton">登入</button>
+      <p class="status" id="loginStatus" role="status"></p>
+    </form>
+  </section>
+  <div class="workspace" id="workspace" hidden>
+    <aside class="card">
+      <h2>餐廳清單</h2>
+      <label>篩選店家<input type="search" id="search" placeholder="搜尋店名或地址"></label>
+      <label for="places" class="muted">選擇要編輯的店家</label>
+      <select id="places" size="10"></select>
+      <div class="row"><button type="button" id="newPlace">新增店家</button><button type="button" id="refresh">重新載入</button></div>
+    </aside>
+    <section class="card">
+      <form id="edit" hidden>
+        <h2 id="editorTitle">店家資料</h2>
+        <div class="editor-grid">
+          <label>店名<input id="name" required maxlength="150"></label>
+          <label>分類<input id="category" required maxlength="100"></label>
+          <label class="full">地址<input id="address" required maxlength="250"></label>
+          <label class="full">營業資訊來源<input id="source" type="url" required maxlength="1000" placeholder="https://"></label>
+          <label>緯度（選填）<input id="lat" type="number" step="any" min="-90" max="90"></label>
+          <label>經度（選填）<input id="lon" type="number" step="any" min="-180" max="180"></label>
+        </div>
+        <div class="row"><h3 class="grow">菜單</h3><button type="button" id="addDish">新增餐點</button></div>
+        <div id="menu"></div>
+        <div class="row sticky">
+          <button id="save" class="primary" type="submit">儲存並更新網站</button>
+          <button id="remove" class="danger" type="button" hidden>下架店家</button>
+        </div>
+      </form>
+      <p id="editorStatus" class="status" role="status">請選擇店家，或新增一間店。</p>
+    </section>
+  </div>
+  <dialog id="removeDialog">
+    <form method="dialog">
+      <h2>確認下架</h2>
+      <p id="removeName"></p>
+      <div class="row"><button value="cancel" autofocus>取消</button><button value="confirm" class="danger">下架</button></div>
+    </form>
+  </dialog>
+</main>
+<template id="dishTemplate">
+  <details class="dish">
+    <summary>新餐點</summary>
+    <div class="dish-grid">
+      <label>品名<input data-field="name" required maxlength="150"></label>
+      <label>價格（NT$，可留空）<input data-field="price" type="number" min="1" step="1"></label>
+      <label>價格類型<select data-field="priceKind"><option value="reference">菜單參考價</option><option value="chain">品牌參考價</option></select></label>
+      <label class="toggle"><input type="checkbox" data-field="meal">是主餐，可加入預算推薦</label>
+      <label class="full">菜單來源（留空沿用店家來源）<input data-field="source" type="url" maxlength="1000"></label>
+      <label>公布熱量（kcal）<input data-field="kcal" type="number" min="0" step="any"></label>
+      <label>公布蛋白質（g）<input data-field="protein" type="number" min="0" step="any"></label>
+      <p class="muted full" data-note hidden>這道餐點已有食材估算。填入公布熱量後改採公布值。</p>
+      <div class="full"><button type="button" class="danger" data-remove>移除這項餐點</button></div>
+    </div>
+  </details>
+</template>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const placeFields=['name','category','address','source','lat','lon'];
+const numberOrNull=input=>input.value===''?null:input.valueAsNumber;
+let entries=[],selected=null,working=false,dirty=false;
+
+async function request(path,body){
+  const args=body===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)};
+  const response=await fetch('./'+path,{...args,cache:'no-store',signal:AbortSignal.timeout(10000)});
+  const data=await response.json();
+  if(!response.ok){
+    if(response.status===401&&path==='catalog')showLogin('登入已失效，請重新登入。');
+    throw new Error(data.error||'請稍後再試。');
+  }
+  return data;
+}
+
+function showLogin(message=''){
+  $('signIn').hidden=false;$('workspace').hidden=true;$('logout').hidden=true;
+  $('loginStatus').textContent=message;$('password').value='';
+  entries=[];selected=null;dirty=false;
+  $('edit').reset();$('edit').hidden=true;$('menu').replaceChildren();$('places').replaceChildren();
+}
+
+async function loadCatalogue(){
+  const data=await request('catalog');
+  entries=data.restaurants;
+  drawOptions();
+}
+async function showWorkspace(){
+  $('signIn').hidden=true;$('workspace').hidden=false;$('logout').hidden=false;
+  $('password').value='';
+  await loadCatalogue();
+}
+
+function drawOptions(){
+  const query=$('search').value.toLowerCase().trim();
+  const options=entries.filter(({place})=>!query||[place.name,place.address].some(text=>text.toLowerCase().includes(query)))
+    .map(({place})=>new Option(place.name,place.id,false,place.id===selected?.place.id));
+  $('places').replaceChildren(...options);
+}
+
+function addDish(value={},open=false){
+  const row=$('dishTemplate').content.firstElementChild.cloneNode(true);
+  const field=key=>row.querySelector('[data-field="'+key+'"]');
+  for(const key of ['name','price','source'])field(key).value=value[key]??'';
+  field('priceKind').value=value.priceKind??'reference';
+  field('meal').checked=Boolean(value.meal);
+  field('kcal').value=value.published?.kcal??'';
+  field('protein').value=value.published?.protein??'';
+  row.querySelector('[data-note]').hidden=!value.ingredients;
+  const heading=row.querySelector('summary');
+  heading.textContent=value.name||'新餐點';
+  field('name').addEventListener('input',()=>{heading.textContent=field('name').value||'新餐點'});
+  row.querySelector('[data-remove]').addEventListener('click',()=>{row.remove();dirty=true});
+  row.readDish=()=>{
+    const {ingredients,published,...old}=value;
+    const kcal=numberOrNull(field('kcal')),protein=numberOrNull(field('protein'));
+    if(kcal===null&&protein!==null)throw new Error('填寫蛋白質前，請先填寫公布熱量。');
+    return {...old,name:field('name').value.trim(),price:numberOrNull(field('price')),
+      priceKind:field('priceKind').value,meal:field('meal').checked,
+      source:field('source').value.trim()||$('source').value.trim(),
+      ...(kcal===null?(ingredients?{ingredients}:{}):{published:{kcal,protein}})};
+  };
+  row.open=open;$('menu').append(row);
+}
+
+function selectPlace(entry){
+  selected=entry;dirty=false;
+  $('edit').hidden=false;$('remove').hidden=!entry;
+  $('editorTitle').textContent=entry?'編輯店家':'新增店家';
+  const place=entry?.place??{};
+  for(const field of placeFields)$(field).value=place[field]??'';
+  $('menu').replaceChildren();
+  for(const dish of place.menu??[])addDish(dish);
+  $('editorStatus').textContent='';
+  drawOptions();
+}
+
+function canDiscard(){return !dirty||confirm('放棄尚未儲存的變更？')}
+
+async function commit(place){
+  if(working)return;
+  working=true;$('edit').inert=true;
+  const message=place?'已儲存，可以重新整理使用者頁面確認。':'已下架，使用者頁面重新整理後會移除這間店。';
+  try{
+    const data=await request('catalog',{id:selected?.place.id,expected:selected?.revision,place});
+    const key=selected?.place.id;
+    entries=entries.filter(entry=>entry.place.id!==key);
+    if(place){
+      entries.push(data);
+      entries.sort((a,b)=>a.place.name.localeCompare(b.place.name,'zh-Hant'));
+      selectPlace(data);
+    }else{
+      selected=null;dirty=false;$('edit').hidden=true;drawOptions();
+    }
+    $('editorStatus').textContent=message;
+  }catch(error){$('editorStatus').textContent=error.message}
+  finally{working=false;$('edit').inert=false}
+}
+
+$('loginForm').addEventListener('submit',async event=>{
+  event.preventDefault();$('loginButton').disabled=true;
+  try{
+    await request('account/login',{username:$('username').value,password:$('password').value});
+    await showWorkspace();
+  }catch(error){showLogin(error.message)}
+  finally{$('loginButton').disabled=false}
+});
+$('logout').addEventListener('click',async()=>{
+  if(working||!canDiscard())return;
+  try{await request('account/logout',{});showLogin()}
+  catch(error){$('editorStatus').textContent=error.message}
+});
+$('search').addEventListener('input',drawOptions);
+$('places').addEventListener('change',()=>{
+  if(working||!canDiscard()){drawOptions();return}
+  const candidate=entries.find(entry=>entry.place.id===$('places').value);
+  if(candidate)selectPlace(candidate);
+});
+$('newPlace').addEventListener('click',()=>{if(!working&&canDiscard()){selectPlace(null);$('name').focus()}});
+$('refresh').addEventListener('click',async()=>{
+  if(working||!canDiscard())return;
+  try{
+    await loadCatalogue();
+    const entry=entries.find(row=>row.place.id===selected?.place.id);
+    if(entry)selectPlace(entry);else{selected=null;dirty=false;$('edit').hidden=true;drawOptions()}
+    if(!$('workspace').hidden)$('editorStatus').textContent='已重新載入。';
+  }catch(error){$('editorStatus').textContent=error.message}
+});
+$('edit').addEventListener('input',()=>{dirty=true});
+$('addDish').addEventListener('click',()=>{addDish({},true);dirty=true});
+$('edit').addEventListener('invalid',event=>{const detail=event.target.closest('details');if(detail)detail.open=true},true);
+$('edit').addEventListener('submit',event=>{
+  event.preventDefault();
+  try{
+    const place=Object.fromEntries(placeFields.map(key=>[key,['lat','lon'].includes(key)?numberOrNull($(key)):$(key).value.trim()]));
+    place.menu=Array.from($('menu').children,row=>row.readDish());
+    commit(place);
+  }catch(error){$('editorStatus').textContent=error.message}
+});
+$('remove').addEventListener('click',()=>{
+  if(!selected||working)return;
+  $('removeName').textContent=selected.place.name+' 將從餐廳清單及推薦中移除。';
+  $('removeDialog').returnValue='cancel';$('removeDialog').showModal();
+});
+$('removeDialog').addEventListener('close',()=>{if($('removeDialog').returnValue==='confirm')commit(null)});
+request('account/session').then(data=>data.username&&showWorkspace()).catch(error=>showLogin(error.message));
+</script>
+</body>
+</html>

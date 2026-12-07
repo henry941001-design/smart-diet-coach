@@ -3,6 +3,7 @@ import {readFileSync} from 'node:fs';
 
 const seed = new URL('./data/restaurants.json', import.meta.url);
 const dietaryTags = new Set(['meat', 'fish', 'egg', 'dairy', 'beef', 'pork', 'unknown']);
+export const readRestaurantSeed = () => JSON.parse(readFileSync(seed, 'utf8'));
 
 function requiredText(value, field) {
   if (typeof value !== 'string' || !value.trim()) throw new Error(`Missing ${field}`);
@@ -50,7 +51,7 @@ export function estimateNutrition(components, ingredients) {
   };
 }
 
-export function openRestaurantDatabase(data = JSON.parse(readFileSync(seed, 'utf8'))) {
+export function openRestaurantDatabase(data = readRestaurantSeed()) {
   const db = new DatabaseSync(':memory:');
   db.exec(`
     PRAGMA foreign_keys = ON;

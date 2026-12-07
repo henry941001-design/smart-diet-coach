@@ -18,6 +18,10 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
+dialog.account{width:min(380px,calc(100% - 32px));border:1px solid #d5ded8;border-radius:16px;padding:22px;color:inherit}
+dialog.account::backdrop{background:#10231eb3}
+.account label{display:block;margin:12px 0}
+.account input{width:100%;margin-top:4px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
 h1,h2,h3{margin:0;line-height:1.2;letter-spacing:-.01em}
 h2{font-size:clamp(24px,3.4vw,32px);font-weight:900}
@@ -134,7 +138,22 @@ summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:
   <nav class="tabs" aria-label="主要功能">
     <a href="#record" data-v="record">記錄這一餐</a><a href="#today" data-v="today">今日</a><a href="#next" data-v="next">下一餐</a><a href="#goals" data-v="goals">目標</a>
   </nav>
+  <button type="button" id="accountOpen" hidden>使用者登入</button>
 </div></header>
+
+<dialog class="account" id="accountDialog" aria-labelledby="accountTitle">
+  <h2 id="accountTitle">使用者登入</h2>
+  <form id="accountForm">
+    <label>帳號<input id="accountName" autocomplete="username" minlength="3" maxlength="32" required autocapitalize="none" spellcheck="false"></label>
+    <label>密碼<input id="accountPassword" type="password" autocomplete="current-password" minlength="12" maxlength="128" required></label>
+    <p id="accountStatus" class="status" role="status"></p>
+    <div class="row">
+      <button type="submit" id="accountLogin" class="primary" value="login">登入</button>
+      <button type="button" id="accountMode">建立帳號</button>
+      <button type="button" id="accountClose">關閉</button>
+    </div>
+  </form>
+</dialog>
 
 <main>
 <section class="view" id="v-record">
@@ -307,6 +326,7 @@ const unitOf=id=>FOODS[id]?.[6]||'g';
 
 let profile={...DEF},meals=[],items=[],imgBlob=null,src='manual',day=new Date();
 let db=null,uid=null,sample=null,gotPf=false;
+let accountUser=null,accountMode='login';
 let services={ai:false,places:false},serviceCheck=Promise.resolve();
 async function api(path,body){
   const res=await fetch('./api/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(30000)});
@@ -319,11 +339,75 @@ async function api(path,body){
 /* ---------- storage ---------- */
 const ls={get(k,d){try{return JSON.parse(localStorage.getItem('zk-'+k))??d}catch{return d}},set(k,v){localStorage.setItem('zk-'+k,JSON.stringify(v))}};
 function loadLocal(){profile={...DEF,...ls.get('profile',{})};meals=ls.get('meals',[]);renderAll()}
+async function accountRequest(action,body){
+  const headers={'Content-Type':'application/json'};
+  if(accountUser)headers['X-Diet-Account']=accountUser;
+  const res=await fetch('./api/account/'+action,{
+    ...(body===undefined?{}:{method:'POST',headers,body:JSON.stringify(body)}),
+    cache:'no-store',signal:AbortSignal.timeout(10000)
+  });
+  const data=await res.json();
+  if(!res.ok)throw new Error(data.error||'帳號服務暫時無法連線。');
+  return data;
+}
+function updateAccountMode(mode){
+  accountMode=mode;
+  const creating=mode==='register';
+  $('accountTitle').textContent=creating?'建立使用者帳號':'使用者登入';
+  $('accountLogin').textContent=creating?'註冊並登入':'登入';
+  $('accountMode').textContent=creating?'返回登入':'建立帳號';
+  $('accountPassword').autocomplete=creating?'new-password':'current-password';
+  $('accountStatus').textContent='';
+}
+$('accountOpen').addEventListener('click',async()=>{
+  if(!accountUser){
+    updateAccountMode('login');$('accountForm').reset();$('accountDialog').showModal();return;
+  }
+  $('accountOpen').disabled=true;
+  try{await accountRequest('logout',{});location.reload()}
+  catch(e){$('accountOpen').disabled=false;$('accountOpen').textContent='登出失敗，請重試'}
+});
+$('accountClose').addEventListener('click',()=>$('accountDialog').close());
+$('accountMode').addEventListener('click',()=>updateAccountMode(accountMode==='login'?'register':'login'));
+$('accountForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  $('accountLogin').disabled=true;$('accountMode').disabled=true;
+  $('accountStatus').textContent='處理中…';
+  try{
+    await accountRequest(accountMode,{username:$('accountName').value,password:$('accountPassword').value});
+    location.reload();
+  }catch(error){
+    $('accountStatus').textContent=error instanceof SyntaxError?'帳號服務暫時無法連線。':error.message;
+    $('accountLogin').disabled=false;$('accountMode').disabled=false;
+  }
+});
 async function boot(){
-  loadLocal();
   loadRestaurants();
-  if(location.protocol!=='file:')serviceCheck=fetch('./api/config',{signal:AbortSignal.timeout(4000)})
-    .then(res=>res.ok?res.json():null).then(config=>{if(config)services=config}).catch(()=>{});
+  if(location.protocol!=='file:'){
+    document.querySelector('main').inert=true;
+    try{
+      serviceCheck=fetch('./api/config',{signal:AbortSignal.timeout(4000)})
+        .then(res=>res.ok?res.json():null).then(config=>{if(config)services=config}).catch(()=>{});
+      await serviceCheck;
+      if(services.account){
+        const data=await accountRequest('session');
+        $('accountOpen').hidden=false;
+        if(data.username){
+          accountUser=data.username;
+          profile={...DEF,...data.profile};meals=data.meals;
+          filt=null;
+          $('accountOpen').textContent=data.username+' · 登出';
+          $('syncStatus').textContent='紀錄儲存在這個帳號。';
+          renderAll();
+          return;
+        }
+      }
+    }catch{
+      $('syncStatus').textContent='帳號無法讀取，請重新整理。';
+      return;
+    }finally{document.querySelector('main').inert=false}
+  }
+  loadLocal();
   const use=window.claude?.use;if(!use)return;
   try{sample=await use('sample')}catch{sample=null}
   try{
@@ -340,15 +424,19 @@ async function boot(){
 }
 async function putMeal(m){
   if(db){await db.collection('data/users/'+uid).doc(m._id).set(strip(m));return}
-  const next=[...meals.filter(x=>x._id!==m._id),m];ls.set('meals',next);meals=next;renderAll();
+  if(accountUser)await accountRequest('save-meal',m);
+  const next=[...meals.filter(x=>x._id!==m._id),m];if(!accountUser)ls.set('meals',next);meals=next;renderAll();
 }
 async function delMeal(id){
   if(db){await db.collection('data/users/'+uid).doc(id).delete();return}
-  const next=meals.filter(x=>x._id!==id);ls.set('meals',next);meals=next;renderAll();
+  if(accountUser)await accountRequest('delete-meal',{_id:id});
+  const next=meals.filter(x=>x._id!==id);if(!accountUser)ls.set('meals',next);meals=next;renderAll();
 }
 async function putProfile(p){
   if(db){await db.doc('data/users/'+uid+'/profile').set(p);return}
-  ls.set('profile',p);profile=p;renderAll();
+  if(accountUser)await accountRequest('profile',p);
+  else ls.set('profile',p);
+  profile=p;renderAll();
 }
 const strip=o=>{const c={...o};delete c._id;return c};
 

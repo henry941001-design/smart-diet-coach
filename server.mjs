@@ -1,13 +1,17 @@
 import {createServer} from 'node:http';
 import {readFile} from 'node:fs/promises';
-import {listRestaurants, openRestaurantDatabase} from './restaurant-db.mjs';
+import {RequestError, accountStore, requireLocalAccountRequest} from './accounts.mjs';
+import {managedCatalog} from './managed-catalog.mjs';
 
 const host = process.env.DIET_HOST || '127.0.0.1';
 const port = Number(process.env.PORT || 8080);
 const aiKey = process.env.GEMINI_API_KEY?.trim();
 const placesKey = process.env.GEOAPIFY_API_KEY?.trim();
 const model = process.env.GEMINI_MODEL || 'gemini-3.1-flash-lite';
-const restaurantDb = openRestaurantDatabase();
+const catalog = managedCatalog();
+const users = accountStore('user');
+const managers = accountStore('manager');
+const adminPort = Number(process.env.DIET_ADMIN_PORT || 8081);
 // 只接受用這些主機名稱連進來，擋掉 DNS rebinding（其他網站借用本機伺服器與金鑰）。
 // 若改用 DIET_HOST 開放區網，請在 DIET_ALLOWED_HOSTS 列出允許的名稱，例如 192.168.1.20。
 const allowedNames = new Set(['127.0.0.1', 'localhost', '[::1]', host.toLowerCase(),
@@ -50,16 +54,68 @@ const schema = {
   }
 };
 
-class RequestError extends Error {
-  constructor(status, message) {
-    super(message);
-    this.status = status;
-  }
-}
-
 function json(res, status, body) {
   res.writeHead(status, {'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store'});
   res.end(JSON.stringify(body));
+}
+
+async function accountRoute(req, res, action, store, allowRegister) {
+  if (req.method === 'GET' && action === 'session') {
+    const session = store.session(req);
+    if (!session || !allowRegister) return {username:session?.username ?? null};
+    const username = session.username;
+    const db = store.db;
+    const profile = db.prepare('SELECT value FROM profile WHERE username = ?').get(username);
+    const meals = db.prepare('SELECT value FROM meal WHERE username = ?').all(username);
+    return {username, profile:profile ? JSON.parse(profile.value) : null,
+      meals:meals.map(row => JSON.parse(row.value))};
+  }
+  if (req.method === 'POST') {
+    if (action === 'logout') {
+      store.end(req, res);
+      return {username:null};
+    }
+    if (action === 'login') return store.login(req, res, await jsonBody(req, 2048));
+    if (allowRegister && action === 'register') {
+      const name = await store.create(await jsonBody(req, 2048));
+      return store.begin(req, res, name);
+    }
+    if (allowRegister && ['profile','save-meal','delete-meal'].includes(action)) {
+      const session = store.session(req);
+      if (!session) throw new RequestError(401, '請先登入使用者帳號。');
+      if (req.headers['x-diet-account'] !== session.username) {
+        throw new RequestError(409, '登入帳號已變更，重新整理後再操作。');
+      }
+      const input = await jsonBody(req, 48000);
+      const {username} = session;
+      if (action === 'profile') {
+        const {k,p,w,b,walk,loc,diet,noBeef,noPork} = input;
+        if (![k,p,b,walk].every(v => Number.isFinite(v) && v > 0) ||
+            ![w,loc,diet].every(v => typeof v === 'string' && v.length <= 100) ||
+            ![noBeef,noPork].every(v => typeof v === 'boolean')) {
+          throw new RequestError(400, '目標資料格式錯誤。');
+        }
+        store.db.prepare('INSERT OR REPLACE INTO profile VALUES (?, ?)').run(username,
+          JSON.stringify({k,p,w,b,walk,loc,diet,noBeef,noPork}));
+      } else {
+        if (typeof input._id !== 'string' || !/^[\w-]{1,100}$/.test(input._id)) {
+          throw new RequestError(400, '餐點紀錄格式錯誤。');
+        }
+        if (action === 'delete-meal') {
+          store.db.prepare('DELETE FROM meal WHERE username = ? AND id = ?').run(username, input._id);
+        } else {
+          if (!Array.isArray(input.items) || !input.items.length || input.items.length > 200 ||
+              input.items.some(item => !item || typeof item !== 'object' || Array.isArray(item)) ||
+              typeof input.date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(input.date)) {
+            throw new RequestError(400, '餐點紀錄格式錯誤。');
+          }
+          store.db.prepare('INSERT OR REPLACE INTO meal VALUES (?, ?, ?)').run(username, input._id, JSON.stringify(input));
+        }
+      }
+      return {ok:true};
+    }
+  }
+  throw new RequestError(404, '找不到頁面。');
 }
 
 async function jsonBody(req, limit) {
@@ -187,9 +243,17 @@ const server = createServer(async (req, res) => {
   try {
     if (!allowedHost(req.headers.host)) throw new RequestError(403, '請用 http://127.0.0.1 開啟本程式。');
     const path = new URL(req.url, 'http://localhost').pathname;
-    if (req.method === 'GET' && path === '/api/config') return json(res, 200, {ai: !!aiKey, places: !!placesKey});
+    if (req.method === 'GET' && path === '/api/config') {
+      let account = false;
+      try { requireLocalAccountRequest(req); account = true; } catch {}
+      return json(res, 200, {ai: !!aiKey, places: !!placesKey, account});
+    }
+    if (path.startsWith('/api/account/')) {
+      requireLocalAccountRequest(req);
+      return json(res, 200, await accountRoute(req, res, path.slice('/api/account/'.length), users, true));
+    }
     if (req.method === 'GET' && path === '/api/catalog') {
-      return json(res, 200, {restaurants: listRestaurants(restaurantDb)});
+      return json(res, 200, {restaurants: catalog.publicList()});
     }
     if (req.method === 'POST' && routes.has(path)) {
       if (req.headers['sec-fetch-site'] === 'cross-site') throw new RequestError(403, '請從本應用程式發送。');
@@ -213,3 +277,41 @@ const server = createServer(async (req, res) => {
 });
 
 server.listen(port,host,()=>console.log(`智能飲控 → http://${host}:${server.address().port}`));
+
+const adminServer = createServer(async (req, res) => {
+  try {
+    const path = new URL(req.url, 'http://localhost').pathname;
+    const host = req.headers.host?.toLowerCase();
+    const localPort = adminServer.address().port;
+    if (!['127.0.0.1','localhost'].some(name => host === `${name}:${localPort}`)) {
+      throw new RequestError(403, '請從本機開啟管理介面。');
+    }
+    if (req.method === 'GET' && (path === '/' || path === '/admin')) {
+      res.writeHead(308, {Location:'/admin/'});
+      return res.end();
+    }
+    if (req.method === 'GET' && path === '/admin/') {
+      const html = await readFile(new URL('./admin.html', import.meta.url));
+      res.writeHead(200, {'Content-Type':'text/html; charset=utf-8', 'Cache-Control':'no-store',
+        'Content-Security-Policy':"default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"});
+      return res.end(html);
+    }
+    requireLocalAccountRequest(req);
+    if (path.startsWith('/admin/account/')) {
+      return json(res, 200, await accountRoute(req, res, path.slice('/admin/account/'.length), managers, false));
+    }
+    if (path === '/admin/catalog') {
+      if (!managers.session(req)) throw new RequestError(401, '請登入管理者帳號。');
+      if (req.method === 'GET') return json(res, 200, {restaurants:catalog.privateList()});
+      if (req.method === 'POST') return json(res, 200, catalog.update(await jsonBody(req, 500000)));
+    }
+    throw new RequestError(404, '找不到頁面。');
+  } catch (error) {
+    if (!(error instanceof RequestError)) console.error(error);
+    if (!res.headersSent) json(res, error.status || 500, {error:error.status ? error.message : '管理服務暫時無法回覆。'});
+  }
+});
+adminServer.on('error', error => console.error('無法啟動本機管理介面', error.code));
+adminServer.listen(adminPort, '127.0.0.1', () => {
+  console.log(`餐廳管理 → http://127.0.0.1:${adminServer.address().port}/admin/`);
+});
