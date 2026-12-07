@@ -793,6 +793,18 @@
       "sourceId": "easycard-gongguan-night-market-2026",
       "status": "needs_verification",
       "next": "找實體攤位、核對營業與菜單"
+    },
+    {
+      "name": "A華加湯滷味 台科大一餐",
+      "address": "臺北市大安區基隆路四段43號｜台科大第一學生餐廳",
+      "catalogId": "ntust-a-hua-braised-snacks",
+      "aliases": [
+        "A華加湯滷味 台科大店"
+      ],
+      "status": "closed",
+      "checkedOn": "2026-12-07",
+      "sourceType": "user_report",
+      "next": "使用者回報已歇業，維持下架。若公開來源明確證實原店復業，再重新核對。"
     }
   ],
   "sources": [
