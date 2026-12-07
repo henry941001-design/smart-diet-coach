@@ -1,10 +1,20 @@
+param(
+    [switch]$NoBrowser,
+    [switch]$PromptForGeminiKey
+)
+
 $ErrorActionPreference = 'Stop'
 $nodeCommand = Get-Command node.exe -ErrorAction SilentlyContinue
-if (-not $nodeCommand) {
+$node = if ($nodeCommand) {
+    $nodeCommand.Source
+} else {
+    $installedNode = Join-Path $env:ProgramFiles 'nodejs\node.exe'
+    if (Test-Path -LiteralPath $installedNode -PathType Leaf) { $installedNode }
+}
+if (-not $node) {
     Write-Host 'Node.js was not found. Install Node.js 22.13 or later from https://nodejs.org'
     exit 1
 }
-$node = $nodeCommand.Source
 $nodeVersion = [version](& $node -p "process.versions.node")
 if ($nodeVersion -lt [version]'22.13.0') {
     Write-Host "Node.js $nodeVersion is too old. Install Node.js 22.13 or later from https://nodejs.org"
@@ -33,12 +43,16 @@ function Read-SessionKey([string]$Label, [string]$Name) {
 }
 
 $addedKeys = @()
+$serverArgs = @()
+if (-not $NoBrowser) { $serverArgs += '--open' }
+$exitCode = 1
 try {
-    Read-SessionKey 'Gemini API key' 'GEMINI_API_KEY'
-    Write-Host 'Starting Smart Diet Coach at http://127.0.0.1:8080/'
-    & $node @nodeOptions $server
+    if ($PromptForGeminiKey) { Read-SessionKey 'Gemini API key' 'GEMINI_API_KEY' }
+    & $node @nodeOptions $server @serverArgs
+    $exitCode = $LASTEXITCODE
 } finally {
     foreach ($name in $addedKeys) {
         [Environment]::SetEnvironmentVariable($name, $null, 'Process')
     }
 }
+exit $exitCode

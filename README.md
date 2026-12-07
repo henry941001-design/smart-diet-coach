@@ -26,7 +26,7 @@
 
 ## 在 Windows 開啟照片辨識與公館餐廳
 
-安裝 Node.js 22.13 以上。在 Windows 可雙擊 `Start-Diet.cmd`，或在含有 `server.mjs` 的資料夾開啟 PowerShell，執行下列指令（Windows 預設會擋下直接執行 `.ps1`，所以要加上 `-ExecutionPolicy Bypass`）。可從 [Google AI Studio API Keys](https://aistudio.google.com/api-keys) 建立 Gemini 金鑰，在啟動提示中貼上，或把 `GEMINI_API_KEY` 設在本機的 `.env`。
+安裝 Node.js 22.13 以上。在 Windows 雙擊 `Start-Diet.cmd`，待伺服器啟動後會自動用這台電腦的預設瀏覽器開啟使用者頁面。試用時請保持啟動視窗開啟。也可以在專案資料夾執行以下 PowerShell 指令。基本功能會直接啟動。可在本機的 `.env` 設定 `GEMINI_API_KEY`，或加上 `-PromptForGeminiKey` 在這次啟動時輸入。
 
 ~~~powershell
 powershell -ExecutionPolicy Bypass -File .\start-live.ps1
@@ -35,6 +35,8 @@ powershell -ExecutionPolicy Bypass -File .\start-live.ps1
 伺服器只接受從 `127.0.0.1` 或 `localhost` 開啟。若要讓同一區網的手機連線，需同時設定 `DIET_HOST=0.0.0.0` 和 `DIET_ALLOWED_HOSTS=你的電腦 IP`，並留意金鑰額度會被區網內的人使用。
 
 瀏覽器開啟 <http://127.0.0.1:8080>。照片或文字會在按下「AI 辨識」後送至 Gemini，預設模型為 `gemini-3.1-flash-lite`。未設定 Gemini 時仍可使用內建文字查表和公館餐廳資料。按 `Ctrl+C` 可關閉程式。
+
+`127.0.0.1` 只會連到啟動伺服器的那台電腦。請在同一台電腦使用 Chrome 或 Edge 開啟，並以啟動視窗顯示的連接埠為準。自動化測試可用 `Start-Diet.cmd -NoBrowser` 只啟動伺服器。
 
 訪客的自訂餐點和紀錄保存在瀏覽器。直接開檔、用 GitHub Pages、用本機伺服器屬於不同瀏覽器來源，訪客紀錄各自保存。原本的 Claude 介面仍可使用其提供的辨識與雲端儲存。介紹頁可從 <http://127.0.0.1:8080/intro/> 開啟。
 

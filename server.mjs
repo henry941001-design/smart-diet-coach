@@ -1,5 +1,6 @@
 import {createServer} from 'node:http';
 import {readFile} from 'node:fs/promises';
+import {execFile} from 'node:child_process';
 import {RequestError, accountStore, requireLocalAccountRequest} from './accounts.mjs';
 import {managedCatalog} from './managed-catalog.mjs';
 
@@ -276,8 +277,6 @@ const server = createServer(async (req, res) => {
   }
 });
 
-server.listen(port,host,()=>console.log(`智能飲控 → http://${host}:${server.address().port}`));
-
 const adminServer = createServer(async (req, res) => {
   try {
     const path = new URL(req.url, 'http://localhost').pathname;
@@ -311,7 +310,37 @@ const adminServer = createServer(async (req, res) => {
     if (!res.headersSent) json(res, error.status || 500, {error:error.status ? error.message : '管理服務暫時無法回覆。'});
   }
 });
-adminServer.on('error', error => console.error('無法啟動本機管理介面', error.code));
-adminServer.listen(adminPort, '127.0.0.1', () => {
-  console.log(`餐廳管理 → http://127.0.0.1:${adminServer.address().port}/admin/`);
+function listen(server, bindPort, address) {
+  return new Promise((resolve, reject) => {
+    server.once('error', reject);
+    server.listen(bindPort, address, () => {
+      server.removeListener('error', reject);
+      resolve(server.address());
+    });
+  });
+}
+
+async function start() {
+  const publicAddress = await listen(server, port, host);
+  const browserHost = ['0.0.0.0', '::'].includes(publicAddress.address) ? '127.0.0.1' : publicAddress.address;
+  const url = `http://${browserHost.includes(':') ? '[' + browserHost + ']' : browserHost}:${publicAddress.port}/`;
+  console.log(`智能飲控 → ${url}`);
+  try {
+    const adminAddress = await listen(adminServer, adminPort, '127.0.0.1');
+    console.log(`餐廳管理 → http://127.0.0.1:${adminAddress.port}/admin/`);
+  } catch (error) {
+    console.error(error.code === 'EADDRINUSE' ? `管理後台連接埠 ${adminPort} 已在使用，請改用 DIET_ADMIN_PORT。` :
+      '無法啟動本機管理介面：' + error.message);
+  }
+  if (process.platform === 'win32' && process.argv.includes('--open')) {
+    execFile('rundll32.exe', ['url.dll,FileProtocolHandler', url], {windowsHide:true}, error => {
+      if (error) console.error(`無法自動開啟瀏覽器，請在這台電腦開啟 ${url}`);
+    });
+  }
+}
+
+start().catch(error => {
+  console.error(error.code === 'EADDRINUSE' ? `連接埠 ${port} 已在使用。請關閉原先的伺服器，或設定 PORT 後重新啟動。` :
+    '智能飲控啟動失敗：' + error.message);
+  process.exitCode = 1;
 });
