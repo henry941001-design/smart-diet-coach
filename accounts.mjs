@@ -41,8 +41,8 @@ function credentials({username, password}) {
 export function accountStore(kind, directory) {
   const manager = kind === 'manager';
   const db = runtimeDatabase(manager ? 'managers.sqlite' : 'users.sqlite', directory);
-  const cookieName = manager ? 'diet_manager_session' : 'diet_user_session';
-  const cookiePath = manager ? '/admin/' : '/api/account/';
+  const cookieName = manager ? 'diet_manager_session' : 'diet_app_session';
+  const cookiePath = manager ? '/admin/' : '/api/';
   db.exec(`
     CREATE TABLE IF NOT EXISTS account (
       username TEXT PRIMARY KEY, salt BLOB NOT NULL, password_hash BLOB NOT NULL

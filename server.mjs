@@ -253,11 +253,16 @@ const server = createServer(async (req, res) => {
       requireLocalAccountRequest(req);
       return json(res, 200, await accountRoute(req, res, path.slice('/api/account/'.length), users, true));
     }
-    if (req.method === 'GET' && path === '/api/catalog') {
+    const catalogueRequest = req.method === 'GET' && path === '/api/catalog';
+    const providerRequest = req.method === 'POST' && routes.has(path);
+    if (catalogueRequest || providerRequest) {
+      requireLocalAccountRequest(req);
+      if (!users.session(req)) throw new RequestError(401, '請先登入使用者帳號。');
+    }
+    if (catalogueRequest) {
       return json(res, 200, {restaurants: catalog.publicList()});
     }
-    if (req.method === 'POST' && routes.has(path)) {
-      if (req.headers['sec-fetch-site'] === 'cross-site') throw new RequestError(403, '請從本應用程式發送。');
+    if (providerRequest) {
       const route = routes.get(path);
       if (!route.enabled) throw new RequestError(503, '這項連線服務尚未設定。');
       limitRequests(path);

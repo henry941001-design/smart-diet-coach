@@ -18,10 +18,28 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-dialog.account{width:min(380px,calc(100% - 32px));border:1px solid #d5ded8;border-radius:16px;padding:22px;color:inherit}
-dialog.account::backdrop{background:#10231eb3}
-.account label{display:block;margin:12px 0}
-.account input{width:100%;margin-top:4px}
+.auth-screen{min-height:100vh;min-height:100svh;display:grid;place-items:center;background:light-dark(#eef5ef,#0f1d16);padding:24px}
+.auth-panel{width:min(100%,900px);display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:0 16px 60px #173c2820}
+.auth-brand{display:flex;flex-direction:column;justify-content:space-between;gap:96px;padding:40px;background:#183d2b;color:#fff}
+.auth-brand strong{font-size:18px;letter-spacing:.02em}
+.auth-brand p{font-size:clamp(26px,4vw,42px);font-weight:900;line-height:1.3}
+.auth-content{padding:clamp(24px,5vw,56px)}
+.auth-content h1{font-size:clamp(28px,4vw,36px);font-weight:900}
+.auth-content .hint{color:var(--mute);margin:10px 0 20px}
+.auth-content label{display:block;margin:14px 0 6px;font-weight:700}
+.auth-content input{width:100%;min-height:46px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel)}
+.auth-content :focus-visible{outline:2px solid var(--g);outline-offset:2px}
+.auth-password{display:flex;gap:8px}
+.auth-password button,.auth-mode{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:0 12px;cursor:pointer;font-weight:700}
+.auth-password button{min-width:54px}
+.auth-submit{width:100%;margin-top:4px;min-height:46px;border:0;border-radius:10px;background:#1d6b44;color:#fff;font-weight:900;cursor:pointer}
+.auth-submit:disabled{opacity:.65;cursor:wait}
+.auth-status{margin:0;min-height:2em;color:var(--mute);font-size:.875rem;padding:4px 0}
+.auth-status.err{color:var(--err)}
+.auth-mode{margin-top:12px;min-height:42px;width:100%}
+#accountOpen{border:1px solid #ffffff7a;border-radius:9px;padding:6px 12px;color:#fff;background:#101f1640;font-weight:700;cursor:pointer}
+#accountOpen:focus-visible{outline:2px solid white;outline-offset:2px}
+@media(max-width:640px){.auth-screen{padding:14px}.auth-panel{grid-template-columns:1fr}.auth-brand{padding:24px;gap:10px}.auth-brand p{font-size:23px}}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
 h1,h2,h3{margin:0;line-height:1.2;letter-spacing:-.01em}
 h2{font-size:clamp(24px,3.4vw,32px);font-weight:900}
@@ -133,27 +151,40 @@ summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:
 </style>
 </head>
 <body>
+<main class="auth-screen" id="authScreen">
+  <div class="auth-panel">
+    <div class="auth-brand">
+      <strong>智能飲控</strong>
+      <p>記下這一餐，<br>選好下一餐。</p>
+    </div>
+    <section class="auth-content" aria-labelledby="accountTitle">
+      <h1 id="accountTitle">使用者登入</h1>
+      <p class="hint" id="accountHint">登入後查看飲食紀錄和下一餐推薦。</p>
+      <form id="accountForm">
+        <label for="accountName">帳號</label>
+        <input id="accountName" name="username" autocomplete="username" minlength="3" maxlength="32" required autocapitalize="none" spellcheck="false">
+        <label for="accountPassword">密碼</label>
+        <div class="auth-password">
+          <input id="accountPassword" name="password" type="password" autocomplete="current-password" minlength="12" maxlength="128" required>
+          <button type="button" id="accountReveal" aria-controls="accountPassword" aria-pressed="false">顯示</button>
+        </div>
+        <p id="accountStatus" class="auth-status" role="status" aria-live="polite">正在確認登入狀態…</p>
+        <button type="submit" id="accountLogin" class="auth-submit" disabled>登入</button>
+        <button type="button" id="accountMode" class="auth-mode" disabled>建立使用者帳號</button>
+      </form>
+      <noscript>請啟用 JavaScript，再登入智能飲控。</noscript>
+    </section>
+  </div>
+</main>
+
+<div id="appShell" hidden>
 <header><div class="hd">
   <div class="brand"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="#f07a1a"/><path d="M7 14c2-6 9-8 13-7-1 5-5 10-12 9" fill="#f3faf5"/></svg>智能飲控<small style="font-weight:500;opacity:.8">｜AI 飲食教練</small></div>
   <nav class="tabs" aria-label="主要功能">
     <a href="#record" data-v="record">記錄這一餐</a><a href="#today" data-v="today">今日</a><a href="#next" data-v="next">下一餐</a><a href="#goals" data-v="goals">目標</a>
   </nav>
-  <button type="button" id="accountOpen" hidden>使用者登入</button>
+  <button type="button" id="accountOpen">登出</button>
 </div></header>
-
-<dialog class="account" id="accountDialog" aria-labelledby="accountTitle">
-  <h2 id="accountTitle">使用者登入</h2>
-  <form id="accountForm">
-    <label>帳號<input id="accountName" autocomplete="username" minlength="3" maxlength="32" required autocapitalize="none" spellcheck="false"></label>
-    <label>密碼<input id="accountPassword" type="password" autocomplete="current-password" minlength="12" maxlength="128" required></label>
-    <p id="accountStatus" class="status" role="status"></p>
-    <div class="row">
-      <button type="submit" id="accountLogin" class="primary" value="login">登入</button>
-      <button type="button" id="accountMode">建立帳號</button>
-      <button type="button" id="accountClose">關閉</button>
-    </div>
-  </form>
-</dialog>
 
 <main>
 <section class="view" id="v-record">
@@ -252,6 +283,7 @@ summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:
 
 <p class="foot">智能飲控是一般飲食資訊服務，不取代醫療專業。營養表為常見食物的約略值（每 100 g 熟重），精確數值請以衛福部食品營養成分資料庫或店家標示為準；套餐價格為台灣常見價位估計。紀錄只存在你自己的帳號空間，別人看不到。</p>
 </main>
+</div>
 
 <script src="catalog.js"></script>
 <script>
@@ -325,11 +357,17 @@ const tags=comp=>{const t=new Set();Object.keys(comp).forEach(k=>(FOODS[k]?.[5]|
 const unitOf=id=>FOODS[id]?.[6]||'g';
 
 let profile={...DEF},meals=[],items=[],imgBlob=null,src='manual',day=new Date();
-let db=null,uid=null,sample=null,gotPf=false;
 let accountUser=null,accountMode='login';
 let services={ai:false,places:false},serviceCheck=Promise.resolve();
+function checkSessionResponse(response){
+  if(response.status===401&&accountUser){
+    $('appShell').hidden=true;
+    location.reload();
+  }
+}
 async function api(path,body){
   const res=await fetch('./api/'+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(30000)});
+  checkSessionResponse(res);
   let data=null;try{data=await res.json()}catch{}
   if(!res.ok)throw new Error((typeof data?.error==='string'&&data.error)||'暫時無法連線，請確認伺服器仍在執行。');
   if(!data||typeof data!=='object')throw new Error('伺服器回應格式有誤，請再試一次。');
@@ -337,8 +375,6 @@ async function api(path,body){
 }
 
 /* ---------- storage ---------- */
-const ls={get(k,d){try{return JSON.parse(localStorage.getItem('zk-'+k))??d}catch{return d}},set(k,v){localStorage.setItem('zk-'+k,JSON.stringify(v))}};
-function loadLocal(){profile={...DEF,...ls.get('profile',{})};meals=ls.get('meals',[]);renderAll()}
 async function accountRequest(action,body){
   const headers={'Content-Type':'application/json'};
   if(accountUser)headers['X-Diet-Account']=accountUser;
@@ -346,104 +382,94 @@ async function accountRequest(action,body){
     ...(body===undefined?{}:{method:'POST',headers,body:JSON.stringify(body)}),
     cache:'no-store',signal:AbortSignal.timeout(10000)
   });
+  checkSessionResponse(res);
   const data=await res.json();
   if(!res.ok)throw new Error(data.error||'帳號服務暫時無法連線。');
   return data;
+}
+function authStatus(message,error=false){
+  $('accountStatus').textContent=message;
+  $('accountStatus').classList.toggle('err',error);
+}
+function revealPassword(reveal){
+  $('accountPassword').type=reveal?'text':'password';
+  $('accountReveal').textContent=reveal?'隱藏':'顯示';
+  $('accountReveal').setAttribute('aria-pressed',String(reveal));
 }
 function updateAccountMode(mode){
   accountMode=mode;
   const creating=mode==='register';
   $('accountTitle').textContent=creating?'建立使用者帳號':'使用者登入';
   $('accountLogin').textContent=creating?'註冊並登入':'登入';
-  $('accountMode').textContent=creating?'返回登入':'建立帳號';
+  $('accountMode').textContent=creating?'返回登入':'建立使用者帳號';
+  $('accountHint').textContent=creating?'帳號使用 3 至 32 個英數字元，可加點、底線或連字號。密碼至少 12 個字元。':'登入後查看飲食紀錄和下一餐推薦。';
   $('accountPassword').autocomplete=creating?'new-password':'current-password';
-  $('accountStatus').textContent='';
+  $('accountPassword').value='';
+  revealPassword(false);
+  authStatus('');
+  $('accountName').focus();
 }
 $('accountOpen').addEventListener('click',async()=>{
-  if(!accountUser){
-    updateAccountMode('login');$('accountForm').reset();$('accountDialog').showModal();return;
-  }
   $('accountOpen').disabled=true;
   try{await accountRequest('logout',{});location.reload()}
   catch(e){$('accountOpen').disabled=false;$('accountOpen').textContent='登出失敗，請重試'}
 });
-$('accountClose').addEventListener('click',()=>$('accountDialog').close());
+$('accountReveal').addEventListener('click',()=>revealPassword($('accountPassword').type==='password'));
 $('accountMode').addEventListener('click',()=>updateAccountMode(accountMode==='login'?'register':'login'));
 $('accountForm').addEventListener('submit',async e=>{
   e.preventDefault();
+  if($('accountLogin').disabled)return;
   $('accountLogin').disabled=true;$('accountMode').disabled=true;
-  $('accountStatus').textContent='處理中…';
+  revealPassword(false);authStatus('處理中…');
   try{
     await accountRequest(accountMode,{username:$('accountName').value,password:$('accountPassword').value});
     location.reload();
   }catch(error){
-    $('accountStatus').textContent=error instanceof SyntaxError?'帳號服務暫時無法連線。':error.message;
+    authStatus(error instanceof SyntaxError||error instanceof TypeError?'帳號服務暫時無法連線，請確認伺服器仍在執行。':error.message,true);
     $('accountLogin').disabled=false;$('accountMode').disabled=false;
   }
 });
 async function boot(){
-  loadRestaurants();
-  if(location.protocol!=='file:'){
-    document.querySelector('main').inert=true;
-    try{
-      serviceCheck=fetch('./api/config',{signal:AbortSignal.timeout(4000)})
-        .then(res=>res.ok?res.json():null).then(config=>{if(config)services=config}).catch(()=>{});
-      await serviceCheck;
-      if(services.account){
-        const data=await accountRequest('session');
-        $('accountOpen').hidden=false;
-        if(data.username){
-          accountUser=data.username;
-          profile={...DEF,...data.profile};meals=data.meals;
-          filt=null;
-          $('accountOpen').textContent=data.username+' · 登出';
-          $('syncStatus').textContent='紀錄儲存在這個帳號。';
-          renderAll();
-          return;
-        }
-      }
-    }catch{
-      $('syncStatus').textContent='帳號無法讀取，請重新整理。';
-      return;
-    }finally{document.querySelector('main').inert=false}
+  if(location.protocol==='file:'){
+    authStatus('請雙擊專案內的 Start-Diet.cmd，從啟動後的本機網址登入。',true);
+    return;
   }
-  loadLocal();
-  const use=window.claude?.use;if(!use)return;
-  try{sample=await use('sample')}catch{sample=null}
   try{
-    const u=await use('user');db=await use('db');uid=u?await u.id():null;
-    if(!db||!uid){db=null;return}
-    const t=setTimeout(()=>{$('syncStatus').textContent='雲端紀錄暫時連不上，先顯示這台裝置上的資料。'},10000);
-    db.collection('data/users/'+uid).onSnapshot(s=>{
-      if(!s.metadata.fromCache)clearTimeout(t);
-      const ms=[];let pf=null;
-      s.docs.forEach(d=>{const v=d.data();if(!v)return;if(d.id==='profile')pf=v;else if(v.type==='meal')ms.push({...v,_id:d.id})});
-      if(pf){profile={...DEF,...pf};if(!gotPf){gotPf=true;filt=null}}meals=ms;$('syncStatus').textContent='';renderAll();
-    },e=>{clearTimeout(t);$('syncStatus').textContent='雲端紀錄無法讀取，改存在這台裝置。';db=null;loadLocal()});
-  }catch{db=null}
+    const data=await accountRequest('session');
+    if(!data.username){
+      $('accountLogin').disabled=false;$('accountMode').disabled=false;
+      authStatus('');$('accountName').focus();
+      return;
+    }
+    accountUser=data.username;
+    profile={...DEF,...data.profile};meals=data.meals;
+    $('accountOpen').textContent=data.username+' · 登出';
+    $('syncStatus').textContent='紀錄儲存在這個帳號。';
+    $('authScreen').hidden=true;$('appShell').hidden=false;
+    serviceCheck=fetch('./api/config',{signal:AbortSignal.timeout(4000)})
+      .then(res=>res.ok?res.json():null).then(config=>{if(config)services=config}).catch(()=>{});
+    renderItems();route();renderAll();loadRestaurants();
+  }catch(error){
+    authStatus(error instanceof SyntaxError||error instanceof TypeError?'帳號服務暫時無法連線，請確認伺服器仍在執行，然後重新整理。':error.message,true);
+  }
 }
 async function putMeal(m){
-  if(db){await db.collection('data/users/'+uid).doc(m._id).set(strip(m));return}
-  if(accountUser)await accountRequest('save-meal',m);
-  const next=[...meals.filter(x=>x._id!==m._id),m];if(!accountUser)ls.set('meals',next);meals=next;renderAll();
+  await accountRequest('save-meal',m);
+  meals=[...meals.filter(x=>x._id!==m._id),m];renderAll();
 }
 async function delMeal(id){
-  if(db){await db.collection('data/users/'+uid).doc(id).delete();return}
-  if(accountUser)await accountRequest('delete-meal',{_id:id});
-  const next=meals.filter(x=>x._id!==id);if(!accountUser)ls.set('meals',next);meals=next;renderAll();
+  await accountRequest('delete-meal',{_id:id});
+  meals=meals.filter(x=>x._id!==id);renderAll();
 }
 async function putProfile(p){
-  if(db){await db.doc('data/users/'+uid+'/profile').set(p);return}
-  if(accountUser)await accountRequest('profile',p);
-  else ls.set('profile',p);
+  await accountRequest('profile',p);
   profile=p;renderAll();
 }
-const strip=o=>{const c={...o};delete c._id;return c};
 
 /* ---------- routing ---------- */
 const VIEWS=['record','today','next','goals'];
 let currentView='';
-function route(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'record';
+function route(){if(!accountUser)return;const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'record';
   VIEWS.forEach(x=>{$('v-'+x).classList.toggle('on',x===v)});
   document.querySelectorAll('.tabs a').forEach(a=>{if(a.dataset.v===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   if(v!==currentView){
@@ -453,6 +479,7 @@ function route(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'rec
   }
   if(v==='next')renderNext();}
 window.addEventListener('hashchange',route);
+window.addEventListener('pageshow',event=>{if(event.persisted)location.reload()});
 
 /* ---------- record ---------- */
 const hr=new Date().getHours();$('slot').value=hr<10?'早餐':hr<15?'午餐':hr<21?'晚餐':'點心';
@@ -624,18 +651,7 @@ $('analyze').addEventListener('click',async()=>{
   try{
     await serviceCheck;
     let result;
-    if(sample){
-      let canSendPhoto=false;
-      if(photo){try{canSendPhoto=!!(await sample.limits())?.images}catch{}}
-      if(photo&&canSendPhoto)mode='photo';
-      if(!text&&mode!=='photo')throw new Error('目前無法傳送照片，請補充文字或手動加入。');
-      const prompt=`辨識這餐的食物，依清單選最接近的 id。找不到相近品項時用 unknown。常見組合餐優先拆成清楚可辨識的食材，避免重複計算。估可食熟重（g 或 ml），無法估計則填 0。confidence 介於 0 到 1。請勿提供營養數值。
-清單：
-${recognitionList}
-使用者描述：${JSON.stringify(text)}
-只回傳 JSON {"items":[{"id":"rice","name":"白飯","grams":120,"confidence":0.8}],"note":"最不確定之處"}`;
-      result=await sample.json(prompt,mode==='photo'?{images:[photo],modelTier:'default'}:{modelTier:'default'});
-    }else if(services.ai){
+    if(services.ai){
       mode=photo?'photo':'text';
       result=await api('recognize',{description:text,image:photo?await imageData(photo):null,foods:recognitionList});
     }else if(text){
@@ -846,14 +862,11 @@ $('coachBtn').addEventListener('click',async()=>{
   else if(first.n)base.push(dishNutrition(first.n)+'。');
   else base.push('這道目前依已知的價格排序，營養資料待確認。');
   box.hidden=false;box.textContent=base.join('\n');
-  if(!sample&&!services.ai)return;
+  if(!services.ai)return;
   $('coachBtn').disabled=true;
   const data={今日剩餘熱量:gap.remK,今日剩餘蛋白質:gap.remP,下一餐建議熱量:gap.kWant,下一餐建議蛋白質:r0(gap.pWant),預算:filt.b,候選:top.map(c=>({名稱:c.name,價格:c.price,熱量:c.k,蛋白質:c.p,步行分鐘:c.walk??null}))};
-  const prompt=`你是溫和、務實的飲食教練。根據下面的資料，用繁體中文寫 3 到 5 句話：說明為什麼第一個候選最適合這位使用者的下一餐，和第二、三名相比差在哪裡，再給一個點餐小技巧（例如飯減量、加一份青菜、醬汁分開）。
-只能引用資料裡的數字，不要新增或改動任何營養數字；資料沒有的就不要說。這是一般飲食資訊，不是醫療建議，不要診斷。不要用條列或標題。
-資料：${JSON.stringify(data)}`;
   try{
-    const result=sample?await sample(prompt,{modelTier:'quick'}):await api('coach',{data});
+    const result=await api('coach',{data});
     if(revision===coachRevision&&result.text)box.textContent+='\n\nAI 教練：'+result.text;
   }catch{if(revision===coachRevision)box.textContent+='\n\nAI 教練暫時無法補充說明。'}
   finally{if(revision===coachRevision)$('coachBtn').disabled=false}
@@ -868,10 +881,10 @@ function dishNutrition(n){
   return n.kcal+' kcal，'+(n.protein==null?'蛋白質待確認':'蛋白質 '+n.protein+' g');
 }
 async function loadRestaurants(){
-  if(location.protocol==='file:'){restaurantStatus='使用專案啟動檔開啟，即可查閱公館餐廳與菜單。';renderDirectory();return}
   restaurantStatus='正在載入店家資料…';renderDirectory();
   try{
     const response=await fetch('./api/catalog',{signal:AbortSignal.timeout(5000)});
+    checkSessionResponse(response);
     if(!response.ok)throw new Error();
     const payload=await response.json();
     if(!Array.isArray(payload.restaurants))throw new Error();
@@ -900,7 +913,7 @@ $('goalForm').addEventListener('submit',async e=>{e.preventDefault();
   try{await putProfile(p);profile={...DEF,...p};filt=null;$('goalStatus').textContent='已儲存。';renderAll()}catch{$('goalStatus').textContent='儲存失敗，請再試一次。'}});
 
 function renderAll(){renderToday();renderNext();renderDirectory();if(!document.activeElement||!$('goalForm').contains(document.activeElement))renderGoals()}
-renderItems();route();boot();
+boot();
 }
 </script>
 </body>
