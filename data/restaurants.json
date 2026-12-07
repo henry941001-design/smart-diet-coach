@@ -1,0 +1,1074 @@
+{
+  "scope": {
+    "center": "捷運公館站",
+    "lat": 25.0148,
+    "lon": 121.5342,
+    "radiusMeters": 1000
+  },
+  "ingredients": {
+    "rice": {
+      "name": "白飯（熟）",
+      "kcal": 183,
+      "protein": 3.1,
+      "sample": "A0550601",
+      "source": "https://healthtw.org/nutrition/A0550601"
+    },
+    "soyMilk": {
+      "name": "豆漿（無糖）",
+      "kcal": 35,
+      "protein": 3.6,
+      "sample": "H1150201",
+      "source": "https://healthtw.org/nutrition/H1150201"
+    },
+    "chickenBreast": {
+      "name": "熟去皮雞胸肉（以烤熟雞胸肉作為近似值）",
+      "kcal": 165,
+      "protein": 31.02,
+      "sample": "USDA 171477",
+      "source": "https://www.ars.usda.gov/ARSUserFiles/80400525/Data/SR27/reports/sr27fg05.pdf#page=118"
+    },
+    "greens": {
+      "name": "燙煮瀝乾小白菜（葉菜類近似值）",
+      "kcal": 12,
+      "protein": 1.56,
+      "sample": "USDA 170391",
+      "source": "https://www.ars.usda.gov/ARSUserFiles/80400535/Data/SR/SR28/reports/sr28fg11.pdf#page=351"
+    },
+    "cookingOil": {
+      "name": "烹調油（以 100 g 脂肪 × 9 大卡/g 換算）",
+      "kcal": 900,
+      "protein": 0,
+      "sample": "食藥署脂肪換算係數",
+      "source": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f639057139719594572&type=2#page=99"
+    },
+    "roastedChickenThigh": {
+      "name": "帶皮雞腿，去骨可食部，烤熟作為近似值",
+      "kcal": 232,
+      "protein": 23.26,
+      "sample": "USDA FDC 173625（SR Legacy）",
+      "source": "https://fdc.nal.usda.gov/food-details/173625/nutrients",
+      "reference": "https://www.ars.usda.gov/ARSUserFiles/80400535/Data/SR/SR28/reports/sr28fg05.pdf#page=358"
+    },
+    "sugar": {
+      "name": "醬汁中估計使用的糖，以 100 g 碳水化合物 × 4 大卡/g 換算",
+      "kcal": 400,
+      "protein": 0,
+      "sample": "食藥署碳水化合物換算係數",
+      "source": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f639057139719594572&type=2#page=99"
+    }
+  },
+  "restaurants": [
+    {
+      "id": "ntust-steamed-bun-shop",
+      "name": "包子商行 台科大一餐",
+      "address": "臺北市大安區基隆路四段43號｜台科大第一學生餐廳",
+      "category": "包子",
+      "source": "https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/stores.json",
+      "lat": 25.01395,
+      "lon": 121.54261,
+      "locationEvidence": "https://mapcarta.com/N738612589",
+      "menu": [
+        {"name":"原味肉包","price":35,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["meat","pork","unknown"]},
+        {"name":"辣味肉包","price":35,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"蛋黃肉包","price":40,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"雞肉起司包","price":35,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"香菇蔬菜包","price":35,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"素香筍包","price":35,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"芝麻包","price":35,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"泰式打拋豬","price":40,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["meat","pork","unknown"]},
+        {"name":"紅豆包","price":30,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"生巧克力包","price":35,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"起司玉米包","price":35,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"黑糖饅頭","price":25,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"乳酪饅頭","price":35,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"蔥花捲","price":30,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"鮮奶饅頭","price":25,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"雜糧饅頭","price":30,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"紅茶","price":25,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"豆漿","price":30,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"無糖豆漿","price":30,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"],"ingredients":[["soyMilk",330,250,420]]},
+        {"name":"米漿","price":30,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"黑豆漿","price":30,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"豆漿紅茶","price":30,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"鮮奶紅茶","price":40,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]}
+      ]
+    },
+    {
+      "id": "ntust-o-pass-chicken",
+      "name": "歐趴雞肉 台科大一餐",
+      "address": "臺北市大安區基隆路四段43號｜台科大第一學生餐廳",
+      "category": "雞肉餐盒",
+      "source": "https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/stores.json",
+      "lat": 25.01395,
+      "lon": 121.54261,
+      "locationEvidence": "https://mapcarta.com/N738612589",
+      "menu": [
+        {"name":"銷魂飯（小）","price":90,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"銷魂飯（大）","price":110,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"舒肥雞胸飯","price":115,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"],"ingredients":[["rice",170,120,220],["chickenBreast",110,85,145],["greens",80,50,120],["cookingOil",8,4,15]]},
+        {"name":"去骨雞腿飯","price":125,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"蔬食菜飯（小）","price":70,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"蔬食菜飯（大）","price":80,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"加半熟蛋","price":20,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"銷魂肉加量","price":45,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"加一份胸肉","price":65,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"加一份腿肉","price":75,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"白飯","price":15,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"],"ingredients":[["rice",150,100,200]]},
+        {"name":"雞油拌飯","price":30,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"黃金泡菜","price":40,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"綜合菇湯","price":45,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"下水湯","price":40,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"豆漿紅茶","price":30,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]}
+      ]
+    },
+    {
+      "id": "ntust-ching-shin-fu-chuan",
+      "name": "清心福全 台科大一餐",
+      "address": "臺北市大安區基隆路四段43號｜台科大第一學生餐廳",
+      "category": "飲料",
+      "source": "https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/stores.json",
+      "lat": 25.01395,
+      "lon": 121.54261,
+      "locationEvidence": "https://mapcarta.com/N738612589",
+      "menu": []
+    },
+    {
+      "id": "ntust-mos-burger",
+      "name": "摩斯漢堡 台科大一餐",
+      "address": "臺北市大安區基隆路四段43號｜台科大第一學生餐廳",
+      "category": "漢堡",
+      "source": "https://www.mos.com.tw/shop/search_detail.aspx?id=B144",
+      "lat": 25.01395,
+      "lon": 121.54261,
+      "locationEvidence": "https://mapcarta.com/N738612589",
+      "checkedOn": "2026-12-07",
+      "menu": [
+        {"name":"摩斯漢堡（原味／辣味）","price":70,"source":"https://www.mos.com.tw/menu/set_detail.aspx?id=M000203","meal":true,"tags":["meat","beef","pork","unknown"],"published":{"kcal":433.9,"protein":17.8},"priceKind":"chain","checkedOn":"2026-12-07"},
+        {"name":"摩斯吉士漢堡（原味／辣味）","price":75,"source":"https://www.mos.com.tw/menu/set_detail.aspx?id=M000202","meal":true,"tags":["meat","beef","pork","dairy","unknown"],"published":{"kcal":478.9,"protein":18.7},"priceKind":"chain","checkedOn":"2026-12-07"},
+        {"name":"摘鮮綠摩斯炸蝦堡","price":85,"source":"https://www.mos.com.tw/menu/set_detail.aspx?id=M000000","meal":true,"tags":["fish","unknown"],"published":{"kcal":208,"protein":6.4},"priceKind":"chain","checkedOn":"2026-12-07"},
+        {"name":"摘鮮綠烤雞起司堡","price":80,"source":"https://www.mos.com.tw/menu/set_detail.aspx?id=M000856","meal":true,"tags":["meat","dairy","unknown"],"published":{"kcal":280.9,"protein":15.4},"priceKind":"chain","checkedOn":"2026-12-07"},
+        {"name":"摘鮮綠元氣摩力堡","price":120,"source":"https://www.mos.com.tw/menu/set_detail.aspx?id=M000985","meal":true,"tags":["egg","unknown"],"published":{"kcal":203.1,"protein":15},"priceKind":"chain","checkedOn":"2026-12-07"}
+      ]
+    },
+    {
+      "id": "ntust-a-hua-braised-snacks",
+      "name": "A華加湯滷味 台科大一餐",
+      "address": "臺北市大安區基隆路四段43號｜台科大第一學生餐廳",
+      "category": "滷味",
+      "source": "https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/stores.json",
+      "lat": 25.01395,
+      "lon": 121.54261,
+      "locationEvidence": "https://mapcarta.com/N738612589",
+      "menu": [
+        {"name":"細冬粉（1 包）","price":20,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"寬冬粉（1 包）","price":20,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"張君雅（1 包）","price":20,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"烏龍麵（1 包）","price":20,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"王子麵（1 包）","price":20,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"鍋燒麵（1 包）","price":25,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"蒸煮麵（1 包）","price":25,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"蔬菜麵（1 包）","price":25,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"關廟拉麵（1 包）","price":30,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"韓國 Q 麵（1 包）","price":35,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"洋蔥（35–50 公克）","price":15,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"金針菇（35–50 公克）","price":15,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"杏鮑菇（35–50 公克）","price":15,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"秀珍菇（35–50 公克）","price":15,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"玉米筍（3–4 支）","price":20,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"木耳（50–60 公克）","price":20,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"香菇（60–70 公克）","price":20,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"花椰菜（65–80 公克）","price":20,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"豆芽菜（1 份）","price":25,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"高麗菜（1 份）","price":25,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"空心菜（1 份）","price":25,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"大陸妹（1 份）","price":25,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"甜不辣（條狀 4 個）","price":15,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"凍豆腐（2 個）","price":15,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"海帶（1 個）","price":15,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"黑輪（1 個）","price":15,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"百頁豆腐（1 個，70–80 公克）","price":15,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"蘭花干（1 個，40–50 公克）","price":15,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"米血糕（1 個）","price":20,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"藥燉鴨血（50–70 公克）","price":20,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"竹輪（1 個）","price":20,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"芋籤（1 個）","price":20,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"豬皮（1 個）","price":25,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"炸豆包（1 個）","price":25,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"鱈魚燒（1 個）","price":25,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"大豆干（1 個）","price":25,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"大豆皮（1 個）","price":30,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"豬肉片（4 個）","price":30,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"魚包蛋（2 個）","price":25,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"大貢丸（2 個）","price":25,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"起司丸（2 個）","price":25,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"麻吉燒（2 個）","price":25,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"芋頭貢丸（2 個）","price":25,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"龍蝦沙拉（2 個）","price":25,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"蒟蒻（4 個）","price":25,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"雞胗（4 個）","price":25,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"韓國年糕（4 個）","price":25,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"魚餃（4 個）","price":25,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"鳥蛋（4 個）","price":25,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"水晶餃（4 個）","price":25,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"小豆干（4 個）","price":25,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"鴨肉丸（4 個）","price":25,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"鑫鑫腸（4 個）","price":25,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"蟹肉棒（4 個）","price":25,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"三角豆腐（4 個）","price":25,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"櫻花蝦卵（4 個）","price":25,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"魚卵卷（4 個）","price":25,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"A 餐","price":90,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"B 餐","price":90,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"1 號餐","price":90,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"2 號餐","price":90,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"3 號餐","price":90,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"4 號餐","price":90,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"5 號餐","price":90,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"6 號餐","price":90,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"7 號餐","price":90,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"王子麵快餐","price":60,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]}
+      ]
+    },
+    {
+      "id": "ntust-wenzhou-wonton",
+      "name": "溫州大餛飩 台科大一餐",
+      "address": "臺北市大安區基隆路四段43號｜台科大第一學生餐廳",
+      "category": "餛飩・麵食",
+      "source": "https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/stores.json",
+      "lat": 25.01395,
+      "lon": 121.54261,
+      "locationEvidence": "https://mapcarta.com/N738612589",
+      "menu": [
+        {"name":"蝦肉餛飩麵","price":80,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"菜肉餛飩麵","price":75,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"鮮肉餛飩麵","price":70,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"榨菜肉絲麵","price":90,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"牛肉河粉","price":95,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"豬肉河粉","price":95,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"過橋米線","price":95,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"瘦肉麵","price":90,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"豬肝麵","price":85,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"嘴邊肉麵","price":85,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"番茄蛋花麵","price":85,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"清江豆腐麵","price":70,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"魯肉飯","price":60,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"虱目魚肚麵","price":110,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"虱目魚柳麵","price":95,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"滷排骨麵","price":100,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"蝦肉炒手麵","price":100,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"菜肉炒手麵","price":95,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"鮮肉炒手麵","price":90,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"香辣老虎麵","price":65,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"炸醬麵","price":65,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"麻醬麵","price":60,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"旦旦麵","price":60,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"乾拌粉","price":85,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"酸辣粉","price":85,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"雙醬麵","price":75,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"沙茶牛肉炒麵","price":95,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"沙茶羊肉炒麵","price":95,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"沙茶豬肉炒麵","price":90,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"蝦仁炒麵","price":95,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"蔬菜炒麵","price":80,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"蝦仁蛋炒飯","price":95,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"香腸蛋炒飯","price":85,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"肉絲蛋炒飯","price":85,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"牛肉炒飯","price":95,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"羊肉炒飯","price":95,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"鯖魚炒飯","price":85,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"蝦肉炒手","price":80,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"菜肉炒手","price":75,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"鮮肉炒手","price":70,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"蝦肉餛飩湯","price":75,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"菜肉餛飩湯","price":70,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"鮮肉餛飩湯","price":65,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"青菜豆腐湯","price":40,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"瘦肉湯","price":65,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"豬肝湯","price":65,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"虱目魚雜湯","price":75,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"番茄蛋花湯","price":70,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"A 餐：老虎麵＋綜合餛飩湯","price":110,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"B 餐：炸醬麵＋綜合餛飩湯","price":110,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"C 餐：麻醬麵＋綜合餛飩湯","price":110,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"D 餐：旦旦麵＋綜合餛飩湯","price":110,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]}
+      ]
+    },
+    {
+      "id": "ntust-gaoli-yuan-korean",
+      "name": "高麗元韓式料理 台科大一餐",
+      "address": "臺北市大安區基隆路四段43號｜台科大第一學生餐廳",
+      "category": "韓式料理",
+      "source": "https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/stores.json",
+      "lat": 25.01395,
+      "lon": 121.54261,
+      "locationEvidence": "https://mapcarta.com/N738612589",
+      "menu": [
+        {"name":"韓式蔬菜拌飯","price":70,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"韓式豬肉拌飯","price":90,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"韓式腿排拌飯","price":90,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"韓式烤豬肉飯","price":90,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"韓式腿排飯","price":85,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"韓式蜜汁腿排飯","price":90,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"韓式炸雞飯","price":90,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"四菜飯","price":70,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"韓式牛雞雙拼飯","price":140,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"韓式牛豬雙拼飯","price":140,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"韓式豬雞雙拼飯","price":135,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"韓式辣醬炸雞飯","price":110,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"韓式椒鹽雞柳飯","price":110,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"韓式雞柳飯","price":110,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"韓式安東雞肉飯","price":95,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"韓式雞排飯","price":105,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"蔬菜豆腐鍋","price":90,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"蔬菜泡菜鍋","price":90,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"豆腐泡菜鍋","price":95,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"豬肉豆腐鍋","price":105,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"豬肉泡菜鍋","price":105,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"牛肉豆腐鍋","price":110,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"牛肉泡菜鍋","price":110,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"蔬菜部隊鍋","price":100,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"豬肉部隊鍋","price":120,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"牛肉部隊鍋","price":130,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"加飯","price":15,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"每增加一樣配菜","price":15,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"韓式泡菜","price":40,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]}
+      ]
+    },
+    {
+      "id": "ntust-free-style-cold-noodles",
+      "name": "涼麵自由吧 台科大一餐",
+      "address": "臺北市大安區基隆路四段43號｜台科大第一學生餐廳",
+      "category": "涼麵",
+      "source": "https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/stores.json",
+      "lat": 25.01395,
+      "lon": 121.54261,
+      "locationEvidence": "https://mapcarta.com/N738612589",
+      "menu": [
+        {"name":"菜菜肉燥乾拌麵","price":90,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"雙醬麵","price":90,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"烏醋乾拌麵（小）","price":60,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"烏醋乾拌麵（大）","price":80,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"乾拌麵（小）","price":55,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"乾拌麵（大）","price":75,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"菜菜肉燥意麵","price":90,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"泡菜意麵","price":75,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"乾拌意麵（小）","price":55,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"乾拌意麵（大）","price":75,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"招牌味噌湯麵（可素）","price":90,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"紫菜番茄烏龍湯麵","price":90,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"番茄烏龍麵","price":90,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"蕎麥麵","price":90,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"藜麥麵","price":90,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"綠藻麵","price":90,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"黃涼麵","price":90,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"菜菜雙醬刀削拌麵","price":90,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"菜菜麻醬刀削拌麵（素）","price":90,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"麻不辣刀削拌麵","price":90,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"菜菜雙醬番茄烏龍麵","price":90,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"菜菜麻醬番茄烏龍麵（素）","price":90,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"爆香柴魚烏龍麵","price":90,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"維力炸醬麵","price":65,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"菜菜維力炸醬烏龍麵","price":95,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"菜菜維力炸醬麵","price":95,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"菜菜維力炸醬刀削麵","price":95,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"豆皮番茄烏龍湯麵","price":105,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"豆皮番茄烏龍拌麵","price":105,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"豆皮三杯番茄烏龍拌麵","price":105,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"豆皮三杯刀削麵","price":105,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"柚香白玉豬肉湯麵","price":130,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"柚香白玉牛肉湯麵","price":150,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"職人壽喜燒豬肉麵","price":130,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"職人壽喜燒牛肉麵","price":150,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"泡菜拌麵","price":100,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"小雞亂炸涼麵","price":100,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"和風豆皮","price":35,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"亂炸鹹酥雞","price":60,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"韓式泡菜","price":30,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"加購牛肉片","price":50,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"加購豬肉片","price":30,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"溏心蛋","price":25,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"舒肥雞","price":30,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"燙豆芽菜","price":30,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"味噌湯（素）","price":15,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"貢丸味噌湯","price":35,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]}
+      ]
+    },
+    {
+      "id": "ntust-mama-li-noodles",
+      "name": "李媽媽麵店 台科大一餐",
+      "address": "臺北市大安區基隆路四段43號｜台科大第一學生餐廳",
+      "category": "麵食",
+      "source": "https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/stores.json",
+      "lat": 25.01395,
+      "lon": 121.54261,
+      "locationEvidence": "https://mapcarta.com/N738612589",
+      "menu": [
+        {"name":"傻瓜大乾麵","price":60,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"肉燥大乾麵","price":65,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"擔仔麵","price":65,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"切仔麵","price":65,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"貢丸麵","price":65,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"魚丸麵","price":65,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"大滷麵","price":75,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"哨子麵","price":75,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"鮮肉餛飩麵","price":70,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"鮮肉餛飩乾麵","price":70,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"酸辣餛飩麵","price":75,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"紅油炒手麵","price":70,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"香菇雞麵／飯","price":95,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"麻油雞麵／飯","price":95,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"十全大補雞麵／飯","price":95,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"赤肉羹麵／飯","price":75,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"魷魚羹麵／飯","price":75,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"花枝羹麵／飯","price":75,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"麻婆豆腐麵／飯","price":65,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"起司番茄肉醬麵／飯","price":90,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"青菜豆腐湯","price":45,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"魚丸湯","price":40,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"貢丸湯","price":40,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"酸辣湯","price":40,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"香菇雞湯","price":75,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"麻油雞湯","price":75,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"十全大補雞湯","price":75,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"鮮肉餛飩湯","price":60,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"酸菜豬肉鍋","price":95,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"菇菇豬肉鍋","price":95,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"蔬菜豬肉鍋","price":95,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"麻辣豬肉鍋","price":105,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"泡菜豬肉鍋","price":95,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"雞肉蔬菜鍋","price":95,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"韭菜水餃","price":85,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"高麗菜水餃","price":85,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"酸辣湯餃麵","price":95,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"香菇雞湯湯餃麵","price":95,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":true,"tags":["unknown"]},
+        {"name":"燙青菜","price":40,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"紅油炒手","price":60,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"十錦雞肉冬粉煲","price":105,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]},
+        {"name":"蘿蔔燒肉冬粉煲","price":105,"source":"https://github.com/COSCUP/NTUST-Foodlist/blob/main/data/menu.json","meal":false,"tags":["unknown"]}
+      ]
+    },
+    {
+      "id": "ntu-yummy-bear",
+      "name": "肥熊早早午餐 臺大店",
+      "address": "臺北市大安區羅斯福路四段1號｜臺大鹿鳴廣場",
+      "category": "早午餐",
+      "source": "https://meals.ntu.edu.tw/restaurant/index/type/0",
+      "menu": [
+        {"name":"香烤雞腿便當","price":null,"source":"https://meals.ntu.edu.tw/CampusDining/cal/diner","meal":true,"tags":["meat","unknown"],"published":{"kcal":749,"protein":50}},
+        {"name":"泰式打拋豬肉便當","price":null,"source":"https://meals.ntu.edu.tw/CampusDining/cal/diner","meal":true,"tags":["meat","unknown"],"published":{"kcal":846,"protein":37}},
+        {"name":"鯖魚便當","price":null,"source":"https://meals.ntu.edu.tw/CampusDining/cal/diner","meal":true,"tags":["meat","unknown"],"published":{"kcal":913,"protein":39}}
+      ]
+    },
+    {
+      "id": "ntu-chile",
+      "name": "七樂 臺大店",
+      "address": "臺北市大安區羅斯福路四段1號｜臺大鹿鳴廣場",
+      "category": "燒臘",
+      "source": "https://meals.ntu.edu.tw/restaurant/index/type/0",
+      "menu": [
+        {"name":"蜜汁叉燒飯","price":null,"source":"https://meals.ntu.edu.tw/CampusDining/cal/diner","meal":true,"tags":["meat","unknown"],"published":{"kcal":885,"protein":35}},
+        {"name":"脆皮燒肉飯","price":null,"source":"https://meals.ntu.edu.tw/CampusDining/cal/diner","meal":true,"tags":["meat","unknown"],"published":{"kcal":773,"protein":30}},
+        {"name":"烤雞腿飯","price":null,"source":"https://meals.ntu.edu.tw/CampusDining/cal/diner","meal":true,"tags":["meat","unknown"],"published":{"kcal":722,"protein":37}},
+        {"name":"油雞飯","price":null,"source":"https://meals.ntu.edu.tw/CampusDining/cal/diner","meal":true,"tags":["meat","unknown"],"published":{"kcal":679,"protein":37}}
+      ]
+    },
+    {
+      "id": "ntu-tomato",
+      "name": "番茄屋 臺大店",
+      "address": "臺北市大安區羅斯福路四段1號｜臺大鹿鳴廣場",
+      "category": "餐盒",
+      "source": "https://meals.ntu.edu.tw/restaurant/index/type/0",
+      "menu": [
+        {"name":"迷迭香煎腿排飯","price":null,"source":"https://meals.ntu.edu.tw/CampusDining/cal/diner","meal":true,"tags":["meat","unknown"],"published":{"kcal":683,"protein":33}},
+        {"name":"松露菌菇雞飯","price":null,"source":"https://meals.ntu.edu.tw/CampusDining/cal/diner","meal":true,"tags":["meat","unknown"],"published":{"kcal":689,"protein":34}},
+        {"name":"卡拉雞飯","price":null,"source":"https://meals.ntu.edu.tw/CampusDining/cal/diner","meal":true,"tags":["meat","unknown"],"published":{"kcal":759,"protein":36}},
+        {"name":"黑胡椒豬柳飯","price":null,"source":"https://meals.ntu.edu.tw/CampusDining/cal/diner","meal":true,"tags":["meat","unknown"],"published":{"kcal":691,"protein":34}}
+      ]
+    },
+    {
+      "id": "ntu-3q",
+      "name": "3Q脆皮雞排 臺大店",
+      "address": "臺北市大安區羅斯福路四段1號｜臺大鹿鳴廣場",
+      "category": "雞排",
+      "source": "https://meals.ntu.edu.tw/restaurant/index/type/0",
+      "menu": []
+    },
+    {
+      "id": "ntu-coin-pizza",
+      "name": "銅板披薩 臺大店",
+      "address": "臺北市大安區羅斯福路四段1號｜臺大舟山路",
+      "category": "披薩",
+      "source": "https://meals.ntu.edu.tw/restaurant/index/type/0",
+      "menu": []
+    },
+    {
+      "id": "ntu-shinemood",
+      "name": "小木屋鬆餅 臺大店",
+      "address": "臺北市大安區羅斯福路四段1號｜臺大鹿鳴廣場",
+      "category": "鬆餅",
+      "source": "https://meals.ntu.edu.tw/restaurant/index/type/0",
+      "checkedOn": "2026-12-07",
+      "menu": [
+        {"name":"藍莓鬆餅","price":null,"source":"https://meals.ntu.edu.tw/CampusDining/cal/facilities","meal":false,"tags":["unknown"],"published":{"kcal":379,"protein":9},"checkedOn":"2026-12-07"},
+        {"name":"巧克力香蕉鬆餅","price":null,"source":"https://meals.ntu.edu.tw/CampusDining/cal/facilities","meal":false,"tags":["unknown"],"published":{"kcal":587,"protein":11},"checkedOn":"2026-12-07"},
+        {"name":"抹茶紅豆鬆餅","price":null,"source":"https://meals.ntu.edu.tw/CampusDining/cal/facilities","meal":false,"tags":["unknown"],"published":{"kcal":667,"protein":14},"checkedOn":"2026-12-07"},
+        {"name":"香草卡士達鬆餅","price":null,"source":"https://meals.ntu.edu.tw/CampusDining/cal/facilities","meal":false,"tags":["unknown"],"published":{"kcal":524,"protein":10},"checkedOn":"2026-12-07"},
+        {"name":"碳烤雞腿蔬菜鬆餅","price":null,"source":"https://meals.ntu.edu.tw/CampusDining/cal/facilities","meal":true,"tags":["meat","unknown"],"published":{"kcal":495,"protein":20},"checkedOn":"2026-12-07"}
+      ]
+    },
+    {
+      "id": "ntu-subway",
+      "name": "SUBWAY 臺大店",
+      "address": "臺北市大安區羅斯福路四段85號｜臺大第二學生活動中心1樓",
+      "category": "潛艇堡",
+      "source": "https://meals.ntu.edu.tw/restaurant/index/type/0",
+      "checkedOn": "2026-12-07",
+      "menu": [
+        {"name":"嫩切雞肉 6 吋潛艇堡","price":null,"source":"https://meals.ntu.edu.tw/CampusDining/cal/facilities","meal":true,"tags":["meat","unknown"],"published":{"kcal":300,"protein":20},"checkedOn":"2026-12-07"},
+        {"name":"火腿 6 吋潛艇堡","price":null,"source":"https://meals.ntu.edu.tw/CampusDining/cal/facilities","meal":true,"tags":["meat","pork","unknown"],"published":{"kcal":317,"protein":19},"checkedOn":"2026-12-07"},
+        {"name":"燒烤牛肉 6 吋潛艇堡","price":null,"source":"https://meals.ntu.edu.tw/CampusDining/cal/facilities","meal":true,"tags":["meat","beef","unknown"],"published":{"kcal":346,"protein":21},"checkedOn":"2026-12-07"},
+        {"name":"鮪魚 6 吋潛艇堡","price":null,"source":"https://meals.ntu.edu.tw/CampusDining/cal/facilities","meal":true,"tags":["fish","unknown"],"published":{"kcal":507,"protein":22},"checkedOn":"2026-12-07"},
+        {"name":"蛋沙拉 6 吋潛艇堡","price":null,"source":"https://meals.ntu.edu.tw/CampusDining/cal/facilities","meal":true,"tags":["egg","unknown"],"published":{"kcal":421,"protein":17},"checkedOn":"2026-12-07"}
+      ]
+    },
+    {
+      "id": "ntu-lushan",
+      "name": "魯山人和風壽喜鍋物 臺大店",
+      "address": "臺北市大安區羅斯福路四段85號｜臺大第二學生活動中心1樓",
+      "category": "火鍋",
+      "source": "https://meals.ntu.edu.tw/restaurant/index/type/0",
+      "menu": []
+    },
+    {
+      "id": "ntu-taida-table",
+      "name": "曉鹿鳴樓",
+      "address": "臺北市大安區羅斯福路四段85號｜臺大第二學生活動中心1樓",
+      "category": "中式料理",
+      "source": "https://meals.ntu.edu.tw/restaurant/index/type/0",
+      "checkedOn": "2026-12-07",
+      "menu": [
+        {"name":"銷魂東坡肉","price":null,"source":"https://meals.ntu.edu.tw/CampusDining/cal/facilities","meal":false,"tags":["meat","pork","unknown"],"published":{"kcal":461,"protein":10},"checkedOn":"2026-12-07"},
+        {"name":"蔥爆牛肉絲","price":null,"source":"https://meals.ntu.edu.tw/CampusDining/cal/facilities","meal":false,"tags":["meat","beef","unknown"],"published":{"kcal":194,"protein":18},"checkedOn":"2026-12-07"},
+        {"name":"左宗棠雞","price":null,"source":"https://meals.ntu.edu.tw/CampusDining/cal/facilities","meal":false,"tags":["meat","unknown"],"published":{"kcal":118,"protein":13},"checkedOn":"2026-12-07"},
+        {"name":"紅燒黃魚","price":null,"source":"https://meals.ntu.edu.tw/CampusDining/cal/facilities","meal":false,"tags":["fish","unknown"],"published":{"kcal":114,"protein":12},"checkedOn":"2026-12-07"},
+        {"name":"蝦醬空心菜","price":null,"source":"https://meals.ntu.edu.tw/CampusDining/cal/facilities","meal":false,"tags":["fish","unknown"],"published":{"kcal":100,"protein":5},"checkedOn":"2026-12-07"}
+      ]
+    },
+    {
+      "id": "ntu-doki",
+      "name": "小鹿亂撞",
+      "address": "臺北市大安區羅斯福路四段85號｜臺大第二學生活動中心1樓",
+      "category": "西式料理",
+      "source": "https://meals.ntu.edu.tw/restaurant/index/type/0",
+      "menu": []
+    },
+    {
+      "id": "ntu-green-life",
+      "name": "小蔬杭 絕對蔬食",
+      "address": "臺北市大安區羅斯福路四段85號｜臺大第二學生活動中心2樓",
+      "category": "蔬食",
+      "source": "https://meals.ntu.edu.tw/restaurant/index/type/0",
+      "checkedOn": "2026-12-07",
+      "menu": [
+        {"name":"老皮嫩肉","price":null,"source":"https://meals.ntu.edu.tw/CampusDining/cal/facilities","meal":false,"tags":["egg","unknown"],"published":{"kcal":130,"protein":7},"checkedOn":"2026-12-07"},
+        {"name":"臭味相投","price":null,"source":"https://meals.ntu.edu.tw/CampusDining/cal/facilities","meal":false,"tags":["unknown"],"published":{"kcal":200,"protein":14},"checkedOn":"2026-12-07"},
+        {"name":"小蔬杭炒年糕","price":null,"source":"https://meals.ntu.edu.tw/CampusDining/cal/facilities","meal":false,"tags":["unknown"],"published":{"kcal":277,"protein":7},"checkedOn":"2026-12-07"}
+      ]
+    },
+    {
+      "id": "market-xiang-ji",
+      "name": "祥記炒燴",
+      "address": "臺北市中正區羅斯福路四段92號｜水源市場1樓62號攤",
+      "category": "炒燴",
+      "source": "https://wisely.tw/read-35574.html",
+      "menu": [
+        {"name":"肉片滑蛋燴飯","price":115,"source":"https://go.17eat.com/191/","meal":true,"tags":["unknown"]},
+        {"name":"咖哩雞肉燴飯","price":115,"source":"https://go.17eat.com/191/","meal":true,"tags":["unknown"]},
+        {"name":"蝦仁滑蛋燴飯","price":125,"source":"https://go.17eat.com/191/","meal":true,"tags":["unknown"]},
+        {"name":"牛肉滑蛋燴飯","price":135,"source":"https://go.17eat.com/191/","meal":true,"tags":["unknown"]}
+      ]
+    },
+    {
+      "id": "market-gongguan-rice-noodle",
+      "name": "公館米粉湯",
+      "address": "臺北市中正區羅斯福路四段92號｜水源市場1樓54號攤",
+      "category": "臺式小吃",
+      "source": "https://www.tcma.gov.taipei/News_Content.aspx?n=1A4C7120ABFD0F9F&s=55F3A5B5995A421B&sms=26C5BF03E7963F4E",
+      "checkedOn": "2026-12-07",
+      "menu": [
+        {"name":"米粉湯","price":null,"source":"https://tyaward.com.tw/%E6%97%85%E9%81%8A/%E6%B0%B4%E6%BA%90%E5%B8%82%E5%A0%B4%E6%8D%B7%E9%81%8B%E5%B9%BE%E8%99%9F%E5%87%BA%E5%8F%A3/","meal":true,"tags":["unknown"],"checkedOn":"2026-12-07"},
+        {"name":"嘴邊肉","price":null,"source":"https://tyaward.com.tw/%E6%97%85%E9%81%8A/%E6%B0%B4%E6%BA%90%E5%B8%82%E5%A0%B4%E6%8D%B7%E9%81%8B%E5%B9%BE%E8%99%9F%E5%87%BA%E5%8F%A3/","meal":false,"tags":["meat","pork","unknown"],"checkedOn":"2026-12-07"}
+      ]
+    },
+    {
+      "id": "market-luo-su",
+      "name": "羅素義式簡餐",
+      "address": "臺北市中正區羅斯福路四段92號｜水源市場1樓80號攤",
+      "category": "義式簡餐",
+      "source": "https://www-ws.gov.taipei/Download.ashx?icon=..pdf&n=6ZmE5Lu2MuOAgTIwMjXojIToirfooovmjIfmqJnoqo3orYnmlKTkvY3lkI3llq4ucGRm&u=LzAwMS9VcGxvYWQvNDA3L3JlbGZpbGUvMTAxNjIvOTM5NzYzMC8yYzdkNGNhNS04MzYwLTQ4MTYtOThhZi05MWYxMDEwZGViOWUucGRm#page=1",
+      "menu": []
+    },
+    {
+      "id": "liu-pan-fried-bun",
+      "name": "劉家水煎包",
+      "address": "臺北市中正區汀州路三段189號",
+      "category": "水煎包",
+      "source": "https://momoblog.tw/liujia-shuijanbao/",
+      "menu": [
+        {"name":"鮮肉水煎包","price":null,"source":"https://momoblog.tw/liujia-shuijanbao/","meal":false,"tags":["unknown"]},
+        {"name":"高麗菜水煎包","price":null,"source":"https://momoblog.tw/liujia-shuijanbao/","meal":false,"tags":["unknown"]},
+        {"name":"韭菜水煎包","price":null,"source":"https://momoblog.tw/liujia-shuijanbao/","meal":false,"tags":["unknown"]},
+        {"name":"鮮肉蒸包","price":null,"source":"https://momoblog.tw/liujia-shuijanbao/","meal":false,"tags":["unknown"]},
+        {"name":"豆沙蒸包","price":null,"source":"https://momoblog.tw/liujia-shuijanbao/","meal":false,"tags":["unknown"]}
+      ]
+    },
+    {
+      "id": "second-floor",
+      "name": "貳樓餐廳 公館店",
+      "address": "臺北市中正區羅斯福路三段316巷9弄5號",
+      "category": "早午餐・義大利麵",
+      "source": "https://www.secondfloorcafe.com/%E5%85%AC%E9%A4%A8%E5%BA%97.php",
+      "menu": []
+    },
+    {
+      "id": "lan-chia-gua-bao",
+      "name": "藍家割包",
+      "address": "臺北市中正區羅斯福路三段316巷8弄3號",
+      "category": "臺式小吃",
+      "source": "https://irenelife.com/blog/post/lan_jia_gua_bao",
+      "menu": [
+        {"name":"肥肉割包","price":75,"source":"https://irenelife.com/blog/post/lan_jia_gua_bao","meal":false,"tags":["meat","pork"]},
+        {"name":"瘦肉割包","price":75,"source":"https://irenelife.com/blog/post/lan_jia_gua_bao","meal":false,"tags":["meat","pork"]},
+        {"name":"綜合割包","price":75,"source":"https://irenelife.com/blog/post/lan_jia_gua_bao","meal":false,"tags":["meat","pork"]},
+        {"name":"綜合偏肥割包","price":75,"source":"https://irenelife.com/blog/post/lan_jia_gua_bao","meal":false,"tags":["meat","pork"]},
+        {"name":"綜合偏瘦割包","price":75,"source":"https://irenelife.com/blog/post/lan_jia_gua_bao","meal":false,"tags":["meat","pork"]}
+      ]
+    },
+    {
+      "id": "feng-cheng-ntu",
+      "name": "鳳城燒臘 臺大店",
+      "address": "臺北市大安區新生南路三段58之3號",
+      "category": "燒臘",
+      "source": "https://www.fengchengno1.com/",
+      "checkedOn": "2026-12-07",
+      "menu": [
+        {"name":"招牌三寶飯","price":null,"source":"https://uptogo.com.tw/%E7%BE%8E%E9%A3%9F/%E7%83%B9%E9%A3%AA%E6%96%99%E7%90%86/%E9%B3%B3%E5%9F%8E%E7%87%92%E8%87%98%E5%85%AC%E9%A4%A8/","meal":true,"tags":["unknown"],"checkedOn":"2026-12-07"},
+        {"name":"鴨腿飯","price":null,"source":"https://uptogo.com.tw/%E7%BE%8E%E9%A3%9F/%E7%83%B9%E9%A3%AA%E6%96%99%E7%90%86/%E9%B3%B3%E5%9F%8E%E7%87%92%E8%87%98%E5%85%AC%E9%A4%A8/","meal":true,"tags":["unknown"],"checkedOn":"2026-12-07"},
+        {"name":"鴨腿三寶飯","price":null,"source":"https://uptogo.com.tw/%E7%BE%8E%E9%A3%9F/%E7%83%B9%E9%A3%AA%E6%96%99%E7%90%86/%E9%B3%B3%E5%9F%8E%E7%87%92%E8%87%98%E5%85%AC%E9%A4%A8/","meal":true,"tags":["unknown"],"checkedOn":"2026-12-07"},
+        {"name":"化皮燒肉飯","price":null,"source":"https://uptogo.com.tw/%E7%BE%8E%E9%A3%9F/%E7%83%B9%E9%A3%AA%E6%96%99%E7%90%86/%E9%B3%B3%E5%9F%8E%E7%87%92%E8%87%98%E5%85%AC%E9%A4%A8/","meal":true,"tags":["unknown"],"checkedOn":"2026-12-07"},
+        {"name":"四寶飯","price":null,"source":"https://uptogo.com.tw/%E7%BE%8E%E9%A3%9F/%E7%83%B9%E9%A3%AA%E6%96%99%E7%90%86/%E9%B3%B3%E5%9F%8E%E7%87%92%E8%87%98%E5%85%AC%E9%A4%A8/","meal":true,"tags":["unknown"],"checkedOn":"2026-12-07"},
+        {"name":"廣州炒麵","price":null,"source":"https://uptogo.com.tw/%E7%BE%8E%E9%A3%9F/%E7%83%B9%E9%A3%AA%E6%96%99%E7%90%86/%E9%B3%B3%E5%9F%8E%E7%87%92%E8%87%98%E5%85%AC%E9%A4%A8/","meal":true,"tags":["unknown"],"checkedOn":"2026-12-07"},
+        {"name":"乾炒牛河","price":null,"source":"https://uptogo.com.tw/%E7%BE%8E%E9%A3%9F/%E7%83%B9%E9%A3%AA%E6%96%99%E7%90%86/%E9%B3%B3%E5%9F%8E%E7%87%92%E8%87%98%E5%85%AC%E9%A4%A8/","meal":true,"tags":["unknown"],"checkedOn":"2026-12-07"}
+      ]
+    },
+    {
+      "id": "market-long-ji",
+      "name": "龍記炒燴",
+      "address": "臺北市中正區羅斯福路四段92號｜水源市場1樓32號攤",
+      "category": "炒飯・炒燴",
+      "source": "https://supertaste.tvbs.com.tw/accessories/348817",
+      "checkedOn": "2026-12-07",
+      "menu": [
+        {"name":"三鮮蛋炒飯","price":120,"source":"https://tyaward.com.tw/%E6%97%85%E9%81%8A/%E6%B0%B4%E6%BA%90%E5%B8%82%E5%A0%B4%E6%8D%B7%E9%81%8B%E5%B9%BE%E8%99%9F%E5%87%BA%E5%8F%A3/","meal":true,"tags":["fish","egg","unknown"]}
+      ]
+    },
+    {
+      "id": "market-xiang-man",
+      "name": "祥滿速食餐坊",
+      "address": "臺北市中正區羅斯福路四段92號｜水源市場1樓",
+      "category": "便當・火鍋",
+      "source": "https://wisely.tw/read-35526.html",
+      "checkedOn": "2026-12-07",
+      "menu": [
+        {"name":"焢肉飯","price":null,"source":"https://wisely.tw/read-35526.html","meal":true,"tags":["unknown"]},
+        {"name":"滷雞腿飯","price":null,"source":"https://wisely.tw/read-35526.html","meal":true,"tags":["unknown"]},
+        {"name":"海鮮火鍋","price":null,"source":"https://wisely.tw/read-35526.html","meal":true,"tags":["unknown"]}
+      ]
+    },
+    {
+      "id": "market-da-shui-yuan",
+      "name": "大水元米食",
+      "address": "臺北市中正區羅斯福路四段92號｜水源市場1樓",
+      "category": "便當",
+      "source": "https://goodeat.tw/food/big-shuiyuan/",
+      "checkedOn": "2026-12-07",
+      "menuPhotoSource": "https://auntie.tw/20260403-2/",
+      "menu": [
+        {"name":"日式炸豬排飯","price":130,"source":"https://goodeat.tw/food/big-shuiyuan/","meal":true,"tags":["meat","pork","unknown"]},
+        {"name":"蒲燒鰻魚飯","price":250,"source":"https://goodeat.tw/food/big-shuiyuan/","meal":true,"tags":["fish","unknown"]},
+        {"name":"冰島鱈魚飯","price":110,"source":"https://goodeat.tw/food/big-shuiyuan/","meal":true,"tags":["fish","unknown"]},
+        {"name":"無骨雞腿飯","price":110,"source":"https://goodeat.tw/food/big-shuiyuan/","meal":true,"tags":["meat","unknown"],"ingredients":[["rice",160,120,220],["roastedChickenThigh",100,75,140],["greens",105,60,150],["cookingOil",8,3,15],["sugar",5,0,10]],"portionNotes":"一般外帶便當情境。白飯用北醫一碗約 160 g 作中值。雞腿採帶皮熟烤雞腿作為近似，重量為去骨可食部。自選配菜以葉菜及用油作為近似，醬汁以糖折算。份量非店家秤重。"},
+        {"name":"烤三層肉飯","price":110,"source":"https://goodeat.tw/food/big-shuiyuan/","meal":true,"tags":["meat","pork","unknown"]},
+        {"name":"脆皮雞腿飯","price":130,"source":"https://goodeat.tw/food/big-shuiyuan/","meal":true,"tags":["meat","unknown"]},
+        {"name":"腿庫飯","price":110,"source":"https://goodeat.tw/food/big-shuiyuan/","meal":true,"tags":["meat","pork","unknown"]},
+        {"name":"鮭魚飯","price":130,"source":"https://goodeat.tw/food/big-shuiyuan/","meal":true,"tags":["fish","unknown"]}
+      ]
+    },
+    {
+      "id": "market-yi-zhi-xiang",
+      "name": "壹之鄉排骨",
+      "address": "臺北市中正區羅斯福路四段92號｜水源市場1樓26號攤",
+      "category": "便當",
+      "source": "https://supertaste.tvbs.com.tw/infocard/24640",
+      "checkedOn": "2026-12-07",
+      "menu": [
+        {"name":"排骨飯","price":100,"source":"https://tyaward.com.tw/%E6%97%85%E9%81%8A/%E6%B0%B4%E6%BA%90%E5%B8%82%E5%A0%B4%E6%8D%B7%E9%81%8B%E5%B9%BE%E8%99%9F%E5%87%BA%E5%8F%A3/","meal":true,"tags":["meat","pork","unknown"]}
+      ]
+    },
+    {
+      "id": "market-san-shi-wu",
+      "name": "三時午咖哩屋",
+      "address": "臺北市中正區羅斯福路四段92號｜水源市場1樓98號攤",
+      "category": "咖哩",
+      "source": "https://supertaste.tvbs.com.tw/infocard/21981",
+      "checkedOn": "2026-12-07",
+      "menu": [
+        {"name":"炸豬排咖哩飯","price":110,"source":"https://tyaward.com.tw/%E6%97%85%E9%81%8A/%E6%B0%B4%E6%BA%90%E5%B8%82%E5%A0%B4%E6%8D%B7%E9%81%8B%E5%B9%BE%E8%99%9F%E5%87%BA%E5%8F%A3/","meal":true,"tags":["meat","pork","unknown"]}
+      ]
+    },
+    {
+      "id": "yin-ramen-gongguan",
+      "name": "隱家拉麵 公館店",
+      "address": "臺北市中正區羅斯福路四段52巷1之1號",
+      "category": "拉麵",
+      "source": "https://www.ramenclub.tw/shop-pages/enhanced-shop.php?id=767",
+      "checkedOn": "2026-12-07",
+      "menu": [
+        {"name":"豚骨醬油拉麵","price":null,"source":"https://www.fonfood.com/store/2827942","meal":true,"tags":["meat","pork","unknown"]},
+        {"name":"黃金雞湯拉麵","price":null,"source":"https://www.fonfood.com/store/2827942","meal":true,"tags":["meat","unknown"]},
+        {"name":"辛豚骨拉麵","price":null,"source":"https://www.fonfood.com/store/2827942","meal":true,"tags":["meat","pork","unknown"]},
+        {"name":"濃厚海老沾麵","price":null,"source":"https://www.fonfood.com/store/2827942","meal":true,"tags":["fish","unknown"]},
+        {"name":"豪華叉燒拼盤","price":null,"source":"https://www.fonfood.com/store/2827942","meal":false,"tags":["meat","pork","unknown"]}
+      ]
+    },
+    {
+      "id": "tai-yi",
+      "name": "臺一牛奶大王",
+      "address": "臺北市大安區新生南路三段82號",
+      "category": "冰品・甜湯",
+      "source": "https://www.taiyi-shop.com/",
+      "checkedOn": "2026-12-07",
+      "menu": [
+        {"name":"八寶冰","price":null,"source":"https://supertaste.tvbs.com.tw/review/348817","meal":false,"tags":["unknown"]},
+        {"name":"紅豆牛奶冰","price":null,"source":"https://supertaste.tvbs.com.tw/review/348817","meal":false,"tags":["unknown"]},
+        {"name":"麥角牛奶冰","price":null,"source":"https://supertaste.tvbs.com.tw/review/348817","meal":false,"tags":["unknown"]}
+      ]
+    },
+    {
+      "id": "ntu-cattle",
+      "name": "台大牛莊",
+      "address": "臺北市中正區羅斯福路三段286巷4弄4號",
+      "category": "便當",
+      "source": "https://kungkuan.org.tw/%E5%8F%B0%E5%A4%A7%E7%89%9B%E8%8E%8A/",
+      "checkedOn": "2026-12-07",
+      "menu": [
+        {"name":"排骨飯","price":null,"source":"https://kungkuan.org.tw/%E5%8F%B0%E5%A4%A7%E7%89%9B%E8%8E%8A/","meal":true,"tags":["unknown"]},
+        {"name":"滷肉飯","price":null,"source":"https://kungkuan.org.tw/%E5%8F%B0%E5%A4%A7%E7%89%9B%E8%8E%8A/","meal":true,"tags":["unknown"]},
+        {"name":"特餐","price":null,"source":"https://kungkuan.org.tw/%E5%8F%B0%E5%A4%A7%E7%89%9B%E8%8E%8A/","meal":true,"tags":["unknown"]},
+        {"name":"豬肉快餐","price":null,"source":"https://kungkuan.org.tw/%E5%8F%B0%E5%A4%A7%E7%89%9B%E8%8E%8A/","meal":true,"tags":["unknown"]}
+      ]
+    },
+    {
+      "id": "hai-shan-chicken-rice",
+      "name": "海山雞肉飯",
+      "address": "臺北市中正區汀州路三段151號1樓",
+      "category": "雞肉飯",
+      "source": "https://kungkuan.org.tw/%E6%B5%B7%E5%B1%B1%E9%9B%9E%E8%82%89%E9%A3%AF/",
+      "checkedOn": "2026-12-07",
+      "menu": [
+        {"name":"咖哩雞肉飯餐盒","price":null,"source":"https://kungkuan.org.tw/%E5%8A%9F%E8%83%BD%E9%A0%81%E9%9D%A2/shop/","meal":true,"tags":["meat","unknown"]}
+      ]
+    },
+    {
+      "id": "ntu-movenpick",
+      "name": "莫凡彼咖啡館 臺大二活店",
+      "address": "臺北市大安區羅斯福路四段85號｜臺大第二學生活動中心1樓",
+      "category": "西式料理",
+      "source": "https://meals.ntu.edu.tw/restaurant/index/type/0",
+      "checkedOn": "2026-12-07",
+      "menu": [
+        {"name":"櫻桃鴨胸芥子義大利麵","price":null,"source":"https://meals.ntu.edu.tw/CampusDining/cal/facilities","meal":true,"tags":["meat","unknown"],"published":{"kcal":650,"protein":28}},
+        {"name":"路易斯安納海鮮燉飯","price":null,"source":"https://meals.ntu.edu.tw/CampusDining/cal/facilities","meal":true,"tags":["fish","unknown"],"published":{"kcal":676,"protein":28}},
+        {"name":"炭烤牛排青醬烤飯","price":null,"source":"https://meals.ntu.edu.tw/CampusDining/cal/facilities","meal":true,"tags":["meat","beef","unknown"],"published":{"kcal":768,"protein":36}},
+        {"name":"海陸總匯披薩","price":null,"source":"https://meals.ntu.edu.tw/CampusDining/cal/facilities","meal":true,"tags":["meat","fish","unknown"],"published":{"kcal":732,"protein":31}},
+        {"name":"焗烤蔬菜千層麵","price":null,"source":"https://meals.ntu.edu.tw/CampusDining/cal/facilities","meal":true,"tags":["unknown"],"published":{"kcal":653,"protein":22}}
+      ]
+    },
+    {
+      "id": "ntu-just-italian",
+      "name": "義饗食堂",
+      "address": "臺北市大安區羅斯福路四段1號｜臺大尊賢館",
+      "category": "義式料理",
+      "source": "https://meals.ntu.edu.tw/restaurant/info/id/94",
+      "checkedOn": "2026-12-07",
+      "menu": [
+        {"name":"黑松露牛小排義大利麵","price":null,"source":"https://meals.ntu.edu.tw/CampusDining/cal/facilities","meal":true,"tags":["meat","beef","unknown"],"published":{"kcal":765,"protein":35}},
+        {"name":"青醬雞肉義大利麵","price":null,"source":"https://meals.ntu.edu.tw/CampusDining/cal/facilities","meal":true,"tags":["meat","unknown"],"published":{"kcal":684,"protein":28}},
+        {"name":"夏威夷火腿披薩","price":null,"source":"https://meals.ntu.edu.tw/CampusDining/cal/facilities","meal":true,"tags":["meat","pork","unknown"],"published":{"kcal":706,"protein":29}},
+        {"name":"奶油白醬時蔬筆管麵","price":null,"source":"https://meals.ntu.edu.tw/CampusDining/cal/facilities","meal":true,"tags":["dairy","unknown"],"published":{"kcal":681,"protein":23}},
+        {"name":"羅勒野菇田園披薩","price":null,"source":"https://meals.ntu.edu.tw/CampusDining/cal/facilities","meal":true,"tags":["unknown"],"published":{"kcal":677,"protein":22}}
+      ]
+    },
+    {
+      "id": "shang-he-noodles",
+      "name": "上賀麵食館",
+      "address": "臺北市大安區羅斯福路三段333巷2之1號",
+      "category": "麵食",
+      "source": "https://kungkuan.org.tw/%E4%B8%8A%E8%B3%80%E9%BA%B5%E9%A3%9F%E9%A4%A8/",
+      "checkedOn": "2026-12-07",
+      "menu": []
+    },
+    {
+      "id": "university-stinky-tofu",
+      "name": "大學麻辣臭豆腐",
+      "address": "臺北市中正區羅斯福路四段24巷11之1號",
+      "category": "臺式小吃",
+      "source": "https://kungkuan.org.tw/%E5%A4%A7%E5%AD%B8%E9%BA%BB%E8%BE%A3%E8%87%AD%E8%B1%86%E8%85%90/",
+      "checkedOn": "2026-12-07",
+      "menu": [
+        {"name":"麻辣臭豆腐","price":null,"source":"https://kungkuan.org.tw/%E5%A4%A7%E5%AD%B8%E9%BA%BB%E8%BE%A3%E8%87%AD%E8%B1%86%E8%85%90/","meal":false,"tags":["unknown"]},
+        {"name":"甜不辣","price":null,"source":"https://kungkuan.org.tw/%E5%A4%A7%E5%AD%B8%E9%BA%BB%E8%BE%A3%E8%87%AD%E8%B1%86%E8%85%90/","meal":false,"tags":["unknown"]},
+        {"name":"肉圓","price":null,"source":"https://kungkuan.org.tw/%E5%A4%A7%E5%AD%B8%E9%BA%BB%E8%BE%A3%E8%87%AD%E8%B1%86%E8%85%90/","meal":false,"tags":["unknown"]}
+      ]
+    },
+    {
+      "id": "xin-dian-gongguan",
+      "name": "辛殿麻辣鍋 公館店",
+      "address": "臺北市中正區羅斯福路三段316巷9弄1號",
+      "category": "火鍋吃到飽",
+      "source": "https://inline.app/booking/-LDKPhTT6bNhwjRVHpC2?language=zh-tw",
+      "checkedOn": "2026-12-07",
+      "menu": [
+        {"name":"麻辣鍋吃到飽","price":null,"source":"https://onelife.tw/menu/951","meal":true,"tags":["unknown"]}
+      ]
+    },
+    {
+      "id": "market-monkey-coffee",
+      "name": "潑猴咖啡",
+      "address": "臺北市中正區羅斯福路四段92號｜水源市場2樓65號位",
+      "category": "咖啡",
+      "source": "https://kungkuan.org.tw/%E6%BD%91%E7%8C%B4%E5%92%96%E5%95%A1/",
+      "checkedOn": "2026-12-07",
+      "menu": []
+    },
+    {
+      "id": "gongguan-stinky-pot",
+      "name": "公館臭臭鍋",
+      "address": "臺北市中正區汀州路三段206號",
+      "category": "小火鍋",
+      "source": "https://www.gotaipei.taipei/store.php?company_id=3118&lmenuid=1&qzip=&smenuid=1",
+      "checkedOn": "2026-12-07",
+      "menu": [
+        {"name":"藥膳牛肉鍋","price":null,"source":"https://www.ubereats.com/tw/store/%E5%85%AC%E9%A4%A8%E8%87%AD%E8%87%AD%E9%8D%8B/vkUC230UXVWd2Npv1ybhNw?diningMode=PICKUP","meal":true,"tags":["unknown"]},
+        {"name":"素食鍋","price":null,"source":"https://www.ubereats.com/tw/store/%E5%85%AC%E9%A4%A8%E8%87%AD%E8%87%AD%E9%8D%8B/vkUC230UXVWd2Npv1ybhNw?diningMode=PICKUP","meal":true,"tags":["unknown"]}
+      ]
+    },
+    {
+      "id": "mr-jardeng",
+      "name": "想聚 Mr.Jardeng",
+      "address": "臺北市中正區羅斯福路四段148號1樓",
+      "category": "義式料理",
+      "source": "https://www.opentable.com.tw/restaurant/profile/178727",
+      "checkedOn": "2026-12-07",
+      "menu": []
+    },
+    {
+      "id": "alang-fried-chicken",
+      "name": "阿郎鹽酥雞",
+      "address": "臺北市中正區羅斯福路四段90巷5號｜水源市場後門側",
+      "category": "鹽酥雞",
+      "source": "https://easywallet.easycard.com.tw/userange/?page=329",
+      "checkedOn": "2026-12-07",
+      "menu": [
+        {"name":"炸雞皮","price":null,"source":"https://fooday.app/zh-TW/spots/BELcuRwwWu37hKiMiwpQWM","meal":false,"tags":["unknown"]},
+        {"name":"炸魷魚","price":null,"source":"https://fooday.app/zh-TW/spots/BELcuRwwWu37hKiMiwpQWM","meal":false,"tags":["unknown"]},
+        {"name":"雞心","price":null,"source":"https://fooday.app/zh-TW/spots/BELcuRwwWu37hKiMiwpQWM","meal":false,"tags":["unknown"]}
+      ]
+    },
+    {
+      "id": "jianmian-bistro",
+      "name": "澗面小酒館",
+      "address": "臺北市中正區汀州路三段251號2樓之1",
+      "category": "餐酒館",
+      "source": "https://www.gotaipei.taipei/store.php?company_id=3105&lmenuid=1&qzip=&smenuid=1",
+      "checkedOn": "2026-12-07",
+      "menu": [
+        {"name":"滷味飯","price":null,"source":"https://www.pttweb.cc/bbs/Food/M.1773493816.A.C13","meal":true,"tags":["unknown"]},
+        {"name":"威士忌肉桂捲","price":null,"source":"https://www.pttweb.cc/bbs/Food/M.1773493816.A.C13","meal":false,"tags":["unknown"]}
+      ]
+    },
+    {
+      "id": "watchbbq-gongguan",
+      "name": "瓦崎燒烤火鍋 公館店",
+      "address": "臺北市大安區新生南路三段104號2樓",
+      "category": "燒烤火鍋",
+      "source": "https://www.gotaipei.taipei/store.php?company_id=2074&lmenuid=7&qzip=&smenuid=7",
+      "checkedOn": "2026-12-07",
+      "menu": [
+        {"name":"燒烤火鍋吃到飽","price":null,"source":"https://carina.com.tw/watchbbq-taiwan/","meal":true,"tags":["unknown"]}
+      ]
+    },
+    {
+      "id": "miss-energy-gongguan",
+      "name": "能量小姐 公館店",
+      "category": "健康餐盒",
+      "source": "https://www.missenergy.com.tw/article.php?lang=tw&tb=4",
+      "address": "臺北市中正區羅斯福路4段52巷8號",
+      "menu": [
+        {"name":"香滷雞腿（正常飯量）","price":140,"priceKind":"chain","source":"https://missenergy.com.tw/product.php?lang=tw&tb=2","tags":["meat","unknown"],"meal":true,"published":{"kcal":602}},
+        {"name":"鹽烤鯖魚（正常飯量）","price":140,"priceKind":"chain","source":"https://missenergy.com.tw/product.php?lang=tw&tb=2","tags":["fish","unknown"],"meal":true,"published":{"kcal":542}},
+        {"name":"泡菜豬里肌（正常飯量）","price":135,"priceKind":"chain","source":"https://missenergy.com.tw/product.php?lang=tw&tb=2","tags":["meat","pork","unknown"],"meal":true,"published":{"kcal":469}},
+        {"name":"水煮嫩雞胸（正常飯量）","price":135,"priceKind":"chain","source":"https://missenergy.com.tw/product.php?lang=tw&tb=2","tags":["meat","unknown"],"meal":true,"published":{"kcal":546}},
+        {"name":"蒜泥豬里肌（正常飯量）","price":130,"priceKind":"chain","source":"https://missenergy.com.tw/product.php?lang=tw&tb=2","tags":["meat","pork","unknown"],"meal":true,"published":{"kcal":470}},
+        {"name":"韓式菇菇雞（正常飯量）","price":135,"priceKind":"chain","source":"https://missenergy.com.tw/product.php?lang=tw&tb=2","tags":["meat","unknown"],"meal":true,"published":{"kcal":602}},
+        {"name":"麻香口水雞（正常飯量）","price":135,"priceKind":"chain","source":"https://missenergy.com.tw/product.php?lang=tw&tb=2","tags":["meat","unknown"],"meal":true,"published":{"kcal":578}},
+        {"name":"清滷牛腱（正常飯量）","price":200,"priceKind":"chain","source":"https://missenergy.com.tw/product.php?lang=tw&tb=2","tags":["meat","beef","unknown"],"meal":true,"published":{"kcal":527}},
+        {"name":"日式蔥鹽雞（正常飯量）","price":135,"priceKind":"chain","source":"https://missenergy.com.tw/product.php?lang=tw&tb=2","tags":["meat","unknown"],"meal":true,"published":{"kcal":350}},
+        {"name":"泰式打拋雞（正常飯量）","price":140,"priceKind":"chain","source":"https://missenergy.com.tw/product.php?lang=tw&tb=2","tags":["meat","fish","unknown"],"meal":true,"published":{"kcal":505}},
+        {"name":"厚切牛肉排（正常飯量）","price":155,"priceKind":"chain","source":"https://missenergy.com.tw/product.php?lang=tw&tb=2","tags":["meat","beef","unknown"],"meal":true,"published":{"kcal":591}},
+        {"name":"日式壽喜牛便當（正常飯量）","price":145,"priceKind":"chain","source":"https://missenergy.com.tw/product.php?lang=tw&tb=2","tags":["meat","beef","unknown"],"meal":true,"published":{"kcal":686}},
+        {"name":"照燒雞腿排（正常飯量）","price":145,"priceKind":"chain","source":"https://www.missenergy.com.tw/product.php?currentpage=2&lang=tw&tb=2","tags":["meat","unknown"],"meal":true,"published":{"kcal":632}},
+        {"name":"鷹嘴豆咖哩（正常飯量）","price":125,"priceKind":"chain","source":"https://www.missenergy.com.tw/product.php?currentpage=2&lang=tw&tb=2","tags":["unknown"],"meal":true,"published":{"kcal":624}},
+        {"name":"菜飯餐盒（正常飯量）","price":105,"priceKind":"chain","source":"https://www.missenergy.com.tw/product.php?currentpage=2&lang=tw&tb=2","tags":["egg","unknown"],"meal":true,"published":{"kcal":350}}
+      ]
+    },
+    {
+      "id": "bafang-ntu",
+      "name": "八方雲集 台大店",
+      "category": "鍋貼水餃",
+      "source": "https://ezorder.8way.com.tw/",
+      "address": "臺北市大安區羅斯福路3段333巷9號1樓",
+      "menu": [
+        {"name":"紅燒牛肉麵（粗麵）","price":168,"source":"https://food.codecity.com.tw/b/bafang","tags":["meat","beef","unknown"],"meal":true},
+        {"name":"清燉牛肉麵（粗麵）","price":168,"source":"https://food.codecity.com.tw/b/bafang","tags":["meat","beef","unknown"],"meal":true},
+        {"name":"麻辣牛肉麵（粗麵）","price":178,"source":"https://food.codecity.com.tw/b/bafang","tags":["meat","beef","unknown"],"meal":true},
+        {"name":"古早味乾麵（細麵）","price":45,"source":"https://food.codecity.com.tw/b/bafang","tags":["unknown"],"meal":true},
+        {"name":"麻醬乾麵（細麵）","price":55,"source":"https://food.codecity.com.tw/b/bafang","tags":["unknown"],"meal":true},
+        {"name":"招牌乾麵（微辣，粗麵）","price":55,"source":"https://food.codecity.com.tw/b/bafang","tags":["unknown"],"meal":true},
+        {"name":"梁師傅排骨麵（粗麵）","price":105,"source":"https://food.codecity.com.tw/b/bafang","tags":["meat","pork","unknown"],"meal":true},
+        {"name":"古早味湯麵（細麵）","price":45,"source":"https://food.codecity.com.tw/b/bafang","tags":["unknown"],"meal":true},
+        {"name":"酸辣湯麵（細麵）","price":70,"source":"https://food.codecity.com.tw/b/bafang","tags":["unknown"],"meal":true},
+        {"name":"珍珠餛飩麵（細麵）","price":70,"source":"https://food.codecity.com.tw/b/bafang","tags":["unknown"],"meal":true},
+        {"name":"菜肉大餛飩麵（細麵）","price":80,"source":"https://food.codecity.com.tw/b/bafang","tags":["meat","unknown"],"meal":true},
+        {"name":"榨菜肉絲麵（粗麵）","price":80,"source":"https://food.codecity.com.tw/b/bafang","tags":["meat","unknown"],"meal":true},
+        {"name":"玉米湯餃（招牌，8顆）","price":90,"source":"https://food.codecity.com.tw/b/bafang","tags":["unknown"],"meal":true},
+        {"name":"玉米湯餃（鮮蝦，8顆）","price":119,"source":"https://food.codecity.com.tw/b/bafang","tags":["unknown"],"meal":true},
+        {"name":"玉米湯餃（蔬食，8顆）","price":95,"source":"https://food.codecity.com.tw/b/bafang","tags":["unknown"],"meal":true},
+        {"name":"酸辣湯餃（招牌，8顆）","price":90,"source":"https://food.codecity.com.tw/b/bafang","tags":["unknown"],"meal":true},
+        {"name":"紅燒牛湯餃（招牌，8顆）","price":120,"source":"https://food.codecity.com.tw/b/bafang","tags":["meat","beef","unknown"],"meal":true},
+        {"name":"麻辣牛湯餃（招牌，8顆）","price":125,"source":"https://food.codecity.com.tw/b/bafang","tags":["meat","beef","unknown"],"meal":true},
+        {"name":"酸辣湯","price":35,"source":"https://food.codecity.com.tw/b/bafang"},
+        {"name":"玉米濃湯","price":35,"source":"https://food.codecity.com.tw/b/bafang"},
+        {"name":"原塊花枝魚丸湯","price":40,"source":"https://food.codecity.com.tw/b/bafang"},
+        {"name":"珍珠餛飩湯（6顆）","price":50,"source":"https://food.codecity.com.tw/b/bafang"},
+        {"name":"菜肉大餛飩湯（4顆）","price":60,"source":"https://food.codecity.com.tw/b/bafang"},
+        {"name":"招牌鍋貼","price":null,"source":"https://food.codecity.com.tw/b/bafang"},
+        {"name":"韭菜鍋貼","price":null,"source":"https://food.codecity.com.tw/b/bafang"},
+        {"name":"招牌水餃","price":null,"source":"https://food.codecity.com.tw/b/bafang"},
+        {"name":"韭菜水餃","price":null,"source":"https://food.codecity.com.tw/b/bafang"}
+      ]
+    },
+    {
+      "id": "weilun-gongguan",
+      "name": "維綸麵食館",
+      "category": "麵食",
+      "source": "https://news.ustv.com.tw/food/shop/11314",
+      "address": "臺北市中正區汀州路3段279號",
+      "menu": [
+        {"name":"羊肉搶鍋麵","price":null,"source":"https://news.ustv.com.tw/food/shop/11314","tags":["meat","unknown"],"meal":true},
+        {"name":"牛肉炒餅","price":null,"source":"https://news.ustv.com.tw/food/shop/11314","tags":["meat","beef","unknown"],"meal":true},
+        {"name":"豆沙鍋餅","price":null,"source":"https://news.ustv.com.tw/food/shop/11314"},
+        {"name":"韭菜盒子","price":null,"source":"https://news.ustv.com.tw/food/shop/11314"}
+      ]
+    },
+    {
+      "id": "shunyuan-gongguan",
+      "name": "順園小館",
+      "category": "麵食",
+      "source": "https://news.ustv.com.tw/food/shop/5460",
+      "address": "臺北市中正區汀州路3段281號1樓",
+      "menu": [
+        {"name":"豬肉餡餅","price":null,"source":"https://news.ustv.com.tw/food/shop/5460"},
+        {"name":"一窩絲餅","price":null,"source":"https://news.ustv.com.tw/food/shop/5460"},
+        {"name":"牛肉大捲","price":null,"source":"https://news.ustv.com.tw/food/shop/5460"}
+      ]
+    },
+    {
+      "id": "shanxi-gongguan",
+      "name": "山西刀削麵",
+      "category": "刀削麵",
+      "source": "https://mamibuy.com.tw/talk/article/260311/%E5%8F%B0%E5%8C%97%E7%BE%8E%E9%A3%9F%E6%8E%A8%E8%96%A6%E5%8F%B0%E5%A4%A7%E7%BE%8E%E9%A3%9F%E5%BF%85%E5%90%83%E5%B1%B1%E8%A5%BF%E5%88%80%E5%89%8A%E9%BA%B5Q%E5%BD%88%E5%B8%B6",
+      "address": "臺北市中正區羅斯福路4段24巷12弄10之1號1樓",
+      "menu": [
+        {"name":"番茄牛肉麵","price":null,"source":"https://mamibuy.com.tw/talk/article/260311/%E5%8F%B0%E5%8C%97%E7%BE%8E%E9%A3%9F%E6%8E%A8%E8%96%A6%E5%8F%B0%E5%A4%A7%E7%BE%8E%E9%A3%9F%E5%BF%85%E5%90%83%E5%B1%B1%E8%A5%BF%E5%88%80%E5%89%8A%E9%BA%B5Q%E5%BD%88%E5%B8%B6","tags":["meat","beef","unknown"],"meal":true},
+        {"name":"高麗菜水餃","price":null,"source":"https://mamibuy.com.tw/talk/article/260311/%E5%8F%B0%E5%8C%97%E7%BE%8E%E9%A3%9F%E6%8E%A8%E8%96%A6%E5%8F%B0%E5%A4%A7%E7%BE%8E%E9%A3%9F%E5%BF%85%E5%90%83%E5%B1%B1%E8%A5%BF%E5%88%80%E5%89%8A%E9%BA%B5Q%E5%BD%88%E5%B8%B6"}
+      ]
+    },
+    {
+      "id": "chiyou-gongguan",
+      "name": "喫尤平價鐵板燒 公館店",
+      "category": "鐵板燒",
+      "source": "https://www.chiyou.com.tw/contact-9",
+      "address": "臺北市中正區汀州路3段247號1樓",
+      "menu": [
+        {"name":"去骨雞腿","price":null,"source":"https://www.foodpanda.com.tw/restaurant/zboh/chi-you-ping-jia-tie-ban-shao-tai-bei-gong-guan-dian","tags":["meat","unknown"],"meal":true},
+        {"name":"沙朗牛排","price":null,"source":"https://www.foodpanda.com.tw/restaurant/zboh/chi-you-ping-jia-tie-ban-shao-tai-bei-gong-guan-dian","tags":["meat","beef","unknown"],"meal":true},
+        {"name":"牛肉片","price":null,"source":"https://www.foodpanda.com.tw/restaurant/zboh/chi-you-ping-jia-tie-ban-shao-tai-bei-gong-guan-dian","tags":["meat","beef","unknown"],"meal":true},
+        {"name":"豬肉片","price":null,"source":"https://www.foodpanda.com.tw/restaurant/zboh/chi-you-ping-jia-tie-ban-shao-tai-bei-gong-guan-dian","tags":["meat","pork","unknown"],"meal":true},
+        {"name":"羊肉片","price":null,"source":"https://www.foodpanda.com.tw/restaurant/zboh/chi-you-ping-jia-tie-ban-shao-tai-bei-gong-guan-dian","tags":["meat","unknown"],"meal":true},
+        {"name":"多利魚","price":null,"source":"https://www.foodpanda.com.tw/restaurant/zboh/chi-you-ping-jia-tie-ban-shao-tai-bei-gong-guan-dian","tags":["fish","unknown"],"meal":true}
+      ]
+    },
+    {
+      "id": "baidicheng-gongguan",
+      "name": "白帝城川式滷味 台北公館店",
+      "category": "滷味",
+      "source": "https://www.foodpanda.com.tw/restaurant/t7nm/bai-di-cheng-chuan-shi-lu-wei-tai-bei-gong-guan-dian",
+      "address": "臺北市中正區羅斯福路4段136巷8號",
+      "menu": [
+        {"name":"麻辣皮蛋豆腐（涼拌）","price":null,"source":"https://www.foodpanda.com.tw/restaurant/t7nm/bai-di-cheng-chuan-shi-lu-wei-tai-bei-gong-guan-dian"},
+        {"name":"招牌豆腐","price":null,"source":"https://www.foodpanda.com.tw/restaurant/t7nm/bai-di-cheng-chuan-shi-lu-wei-tai-bei-gong-guan-dian"},
+        {"name":"王子麵","price":null,"source":"https://www.foodpanda.com.tw/restaurant/t7nm/bai-di-cheng-chuan-shi-lu-wei-tai-bei-gong-guan-dian"},
+        {"name":"寬冬粉","price":null,"source":"https://www.foodpanda.com.tw/restaurant/t7nm/bai-di-cheng-chuan-shi-lu-wei-tai-bei-gong-guan-dian"},
+        {"name":"冬粉","price":null,"source":"https://www.foodpanda.com.tw/restaurant/t7nm/bai-di-cheng-chuan-shi-lu-wei-tai-bei-gong-guan-dian"},
+        {"name":"粄條","price":null,"source":"https://www.foodpanda.com.tw/restaurant/t7nm/bai-di-cheng-chuan-shi-lu-wei-tai-bei-gong-guan-dian"},
+        {"name":"烏龍麵","price":null,"source":"https://www.foodpanda.com.tw/restaurant/t7nm/bai-di-cheng-chuan-shi-lu-wei-tai-bei-gong-guan-dian"},
+        {"name":"蒸煮麵","price":null,"source":"https://www.foodpanda.com.tw/restaurant/t7nm/bai-di-cheng-chuan-shi-lu-wei-tai-bei-gong-guan-dian"}
+      ]
+    },
+    {
+      "id": "moyang-gongguan",
+      "name": "墨洋拉麵",
+      "category": "拉麵",
+      "source": "https://supertaste.tvbs.com.tw/review/348817",
+      "address": "臺北市中正區羅斯福路4段136巷10號",
+      "menu": [
+        {"name":"極上貝貝拉麵","price":null,"source":"https://supertaste.tvbs.com.tw/review/348817","tags":["fish","meat","pork","unknown"],"meal":true},
+        {"name":"泡系雞豚拉麵","price":null,"source":"https://supertaste.tvbs.com.tw/review/348817","tags":["meat","pork","unknown"],"meal":true}
+      ]
+    },
+    {
+      "id": "mize-gongguan",
+      "name": "米澤製麵 台北公館店",
+      "category": "烏龍麵",
+      "source": "https://www.ubereats.com/tw/store/%E7%B1%B3%E6%BE%A4%E8%A3%BD%E9%BA%B5-%E5%8F%B0%E5%8C%97%E5%85%AC%E9%A4%A8%E5%BA%97-%E8%AE%9A%E5%B2%90%E7%83%8F%E9%BE%8D%E9%BA%B5%E5%B0%88%E9%96%80%E5%BA%97/frko6as8UXCnDDL-5AzWEQ",
+      "address": "臺北市中正區羅斯福路4段132號1樓",
+      "menu": [
+        {"name":"豚骨烏龍湯麵","price":null,"source":"https://www.ubereats.com/tw/store/%E7%B1%B3%E6%BE%A4%E8%A3%BD%E9%BA%B5-%E5%8F%B0%E5%8C%97%E5%85%AC%E9%A4%A8%E5%BA%97-%E8%AE%9A%E5%B2%90%E7%83%8F%E9%BE%8D%E9%BA%B5%E5%B0%88%E9%96%80%E5%BA%97/frko6as8UXCnDDL-5AzWEQ","tags":["meat","pork","unknown"],"meal":true},
+        {"name":"溫玉牛肉烏龍麵","price":null,"source":"https://www.ubereats.com/tw/store/%E7%B1%B3%E6%BE%A4%E8%A3%BD%E9%BA%B5-%E5%8F%B0%E5%8C%97%E5%85%AC%E9%A4%A8%E5%BA%97-%E8%AE%9A%E5%B2%90%E7%83%8F%E9%BE%8D%E9%BA%B5%E5%B0%88%E9%96%80%E5%BA%97/frko6as8UXCnDDL-5AzWEQ","tags":["egg","meat","beef","unknown"],"meal":true},
+        {"name":"溫玉明太子烏龍麵乾","price":null,"source":"https://www.ubereats.com/tw/store/%E7%B1%B3%E6%BE%A4%E8%A3%BD%E9%BA%B5-%E5%8F%B0%E5%8C%97%E5%85%AC%E9%A4%A8%E5%BA%97-%E8%AE%9A%E5%B2%90%E7%83%8F%E9%BE%8D%E9%BA%B5%E5%B0%88%E9%96%80%E5%BA%97/frko6as8UXCnDDL-5AzWEQ","tags":["egg","fish","unknown"],"meal":true},
+        {"name":"豆皮烏龍麵","price":null,"source":"https://www.ubereats.com/tw/store/%E7%B1%B3%E6%BE%A4%E8%A3%BD%E9%BA%B5-%E5%8F%B0%E5%8C%97%E5%85%AC%E9%A4%A8%E5%BA%97-%E8%AE%9A%E5%B2%90%E7%83%8F%E9%BE%8D%E9%BA%B5%E5%B0%88%E9%96%80%E5%BA%97/frko6as8UXCnDDL-5AzWEQ","tags":["fish","unknown"],"meal":true},
+        {"name":"唐揚親子丼飯","price":null,"source":"https://www.ubereats.com/tw/store/%E7%B1%B3%E6%BE%A4%E8%A3%BD%E9%BA%B5-%E5%8F%B0%E5%8C%97%E5%85%AC%E9%A4%A8%E5%BA%97-%E8%AE%9A%E5%B2%90%E7%83%8F%E9%BE%8D%E9%BA%B5%E5%B0%88%E9%96%80%E5%BA%97/frko6as8UXCnDDL-5AzWEQ","tags":["meat","egg","unknown"],"meal":true},
+        {"name":"竹簍涼麵乾","price":null,"source":"https://www.ubereats.com/tw/store/%E7%B1%B3%E6%BE%A4%E8%A3%BD%E9%BA%B5-%E5%8F%B0%E5%8C%97%E5%85%AC%E9%A4%A8%E5%BA%97-%E8%AE%9A%E5%B2%90%E7%83%8F%E9%BE%8D%E9%BA%B5%E5%B0%88%E9%96%80%E5%BA%97/frko6as8UXCnDDL-5AzWEQ","tags":["unknown"],"meal":true},
+        {"name":"咖哩豬排飯","price":null,"source":"https://www.ubereats.com/tw/store/%E7%B1%B3%E6%BE%A4%E8%A3%BD%E9%BA%B5-%E5%8F%B0%E5%8C%97%E5%85%AC%E9%A4%A8%E5%BA%97-%E8%AE%9A%E5%B2%90%E7%83%8F%E9%BE%8D%E9%BA%B5%E5%B0%88%E9%96%80%E5%BA%97/frko6as8UXCnDDL-5AzWEQ","tags":["meat","pork","unknown"],"meal":true},
+        {"name":"厚切豬排丼飯","price":null,"source":"https://www.ubereats.com/tw/store/%E7%B1%B3%E6%BE%A4%E8%A3%BD%E9%BA%B5-%E5%8F%B0%E5%8C%97%E5%85%AC%E9%A4%A8%E5%BA%97-%E8%AE%9A%E5%B2%90%E7%83%8F%E9%BE%8D%E9%BA%B5%E5%B0%88%E9%96%80%E5%BA%97/frko6as8UXCnDDL-5AzWEQ","tags":["meat","pork","unknown"],"meal":true},
+        {"name":"咖哩牛肉烏龍麵","price":null,"source":"https://www.ubereats.com/tw/store/%E7%B1%B3%E6%BE%A4%E8%A3%BD%E9%BA%B5-%E5%8F%B0%E5%8C%97%E5%85%AC%E9%A4%A8%E5%BA%97-%E8%AE%9A%E5%B2%90%E7%83%8F%E9%BE%8D%E9%BA%B5%E5%B0%88%E9%96%80%E5%BA%97/frko6as8UXCnDDL-5AzWEQ","tags":["meat","beef","unknown"],"meal":true},
+        {"name":"泡菜牛肉烏龍麵","price":null,"source":"https://www.ubereats.com/tw/store/%E7%B1%B3%E6%BE%A4%E8%A3%BD%E9%BA%B5-%E5%8F%B0%E5%8C%97%E5%85%AC%E9%A4%A8%E5%BA%97-%E8%AE%9A%E5%B2%90%E7%83%8F%E9%BE%8D%E9%BA%B5%E5%B0%88%E9%96%80%E5%BA%97/frko6as8UXCnDDL-5AzWEQ","tags":["meat","beef","unknown"],"meal":true},
+        {"name":"咖哩烏龍麵乾","price":null,"source":"https://www.ubereats.com/tw/store/%E7%B1%B3%E6%BE%A4%E8%A3%BD%E9%BA%B5-%E5%8F%B0%E5%8C%97%E5%85%AC%E9%A4%A8%E5%BA%97-%E8%AE%9A%E5%B2%90%E7%83%8F%E9%BE%8D%E9%BA%B5%E5%B0%88%E9%96%80%E5%BA%97/frko6as8UXCnDDL-5AzWEQ","tags":["unknown"],"meal":true},
+        {"name":"味噌烏龍湯麵","price":null,"source":"https://www.ubereats.com/tw/store/%E7%B1%B3%E6%BE%A4%E8%A3%BD%E9%BA%B5-%E5%8F%B0%E5%8C%97%E5%85%AC%E9%A4%A8%E5%BA%97-%E8%AE%9A%E5%B2%90%E7%83%8F%E9%BE%8D%E9%BA%B5%E5%B0%88%E9%96%80%E5%BA%97/frko6as8UXCnDDL-5AzWEQ","tags":["unknown"],"meal":true},
+        {"name":"山菜烏龍湯麵","price":null,"source":"https://www.ubereats.com/tw/store/%E7%B1%B3%E6%BE%A4%E8%A3%BD%E9%BA%B5-%E5%8F%B0%E5%8C%97%E5%85%AC%E9%A4%A8%E5%BA%97-%E8%AE%9A%E5%B2%90%E7%83%8F%E9%BE%8D%E9%BA%B5%E5%B0%88%E9%96%80%E5%BA%97/frko6as8UXCnDDL-5AzWEQ","tags":["unknown"],"meal":true},
+        {"name":"湯咖哩烏龍湯麵","price":null,"source":"https://www.ubereats.com/tw/store/%E7%B1%B3%E6%BE%A4%E8%A3%BD%E9%BA%B5-%E5%8F%B0%E5%8C%97%E5%85%AC%E9%A4%A8%E5%BA%97-%E8%AE%9A%E5%B2%90%E7%83%8F%E9%BE%8D%E9%BA%B5%E5%B0%88%E9%96%80%E5%BA%97/frko6as8UXCnDDL-5AzWEQ","tags":["unknown"],"meal":true}
+      ]
+    }
+  ]
+}

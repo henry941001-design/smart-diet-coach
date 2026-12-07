@@ -1,1 +1,812 @@
-{"candidates":[]}
+{
+  "source": "https://www-ws.gov.taipei/Download.ashx?icon=..pdf&n=6ZmE5Lu2LTIwMjXmhJvmiIDlhazppKgg6Jed6LW354uC5q2h44CM5ZWG5ZyI5Yqg56K85Yi444CN5bqX5a625riF5YaKLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDA5L3JlbGZpbGUvMTAxNjIvOTQ4NTY1OC83M2NkN2Y2Mi02OWIyLTRlOTktYjlkNC0yZTYwZGFkZjhhN2QucGRm#page=1",
+  "sourceName": "臺北市公館商圈活動合作店家",
+  "sourceYear": 2025,
+  "purpose": "初步候選清冊。活動名單不能證明目前營業，清冊不由網站 API 公開。",
+  "candidates": [
+    {
+      "name": "天津糖炒栗子",
+      "address": "台北市中正區羅斯福路四段50-2號",
+      "status": "needs_verification",
+      "next": "核對營業、精確店址與分店菜單"
+    },
+    {
+      "name": "QQQ粉圓豆花",
+      "address": "台北市中正區羅斯福路四段90巷",
+      "status": "needs_verification",
+      "next": "核對營業、精確店址與分店菜單",
+      "additionalSources": [
+        "easycard-gongguan-night-market-2026"
+      ]
+    },
+    {
+      "name": "喜禾嘉",
+      "address": "台北市中正區汀州路三段233號1樓",
+      "status": "needs_verification",
+      "next": "核對營業、精確店址與分店菜單"
+    },
+    {
+      "name": "多多小吃",
+      "address": "台北市大安區溫州街70號",
+      "status": "needs_verification",
+      "next": "核對營業、精確店址與分店菜單"
+    },
+    {
+      "name": "酒販角落",
+      "address": "台北市中正區思源街1號",
+      "status": "needs_verification",
+      "next": "核對營業、精確店址與分店菜單"
+    },
+    {
+      "name": "澗面小酒館Bar&Café",
+      "address": "台北市中正區汀州路三段251號2樓",
+      "status": "catalogued_menu_incomplete",
+      "next": "補店內價格、可用餐日期及營養資料",
+      "catalogId": "jianmian-bistro",
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "name": "阿郎鹽酥雞",
+      "address": "台北市中正區羅斯福路四段90巷5號",
+      "status": "catalogued_menu_incomplete",
+      "next": "補店內價格、可用餐日期及營養資料",
+      "catalogId": "alang-fried-chicken",
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "name": "瓦崎燒烤火鍋",
+      "address": "台北市大安區新生南路三段104號2樓",
+      "status": "catalogued_menu_incomplete",
+      "next": "補店內價格、可用餐日期及營養資料",
+      "catalogId": "watchbbq-gongguan",
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "name": "印度民族風QureshiHouse",
+      "address": "台北市中正區汀州路三段126號",
+      "status": "needs_verification",
+      "next": "核對營業、精確店址與分店菜單"
+    },
+    {
+      "name": "濃厚綠豆沙",
+      "address": "台北市中正區羅斯福路四段90巷",
+      "status": "needs_verification",
+      "next": "核對營業、精確店址與分店菜單"
+    },
+    {
+      "name": "貝沙愛爾蘭咖啡",
+      "address": "台北市中正區羅斯福路三段278號",
+      "status": "needs_verification",
+      "next": "核對營業、精確店址與分店菜單"
+    },
+    {
+      "name": "台大烤玉米",
+      "address": "台北市中正區羅斯福路四段90巷",
+      "status": "needs_verification",
+      "next": "核對營業、精確店址與分店菜單"
+    },
+    {
+      "name": "甜甜圈",
+      "address": "台北市中正區羅斯福路四段90巷",
+      "status": "needs_verification",
+      "next": "核對營業、精確店址與分店菜單"
+    },
+    {
+      "name": "公館薪僑園水源婚宴會館",
+      "address": "台北市中正區思源街16號",
+      "status": "needs_verification",
+      "next": "核對營業、精確店址與分店菜單"
+    },
+    {
+      "name": "摩瑪克",
+      "address": "台北市中正區汀州路三段176號、台北市中正區 汀州路三段172號、台北市中正區汀州路三段178 號、台北市中正區羅斯福路四段24巷12弄4號、 台灣中正區羅斯福路四段24巷12弄8號",
+      "status": "needs_verification",
+      "next": "核對營業、精確店址與分店菜單"
+    },
+    {
+      "name": "德克士脆皮炸雞",
+      "address": "台北市中正區羅斯福路三段316巷16號",
+      "status": "possibly_inactive",
+      "next": "外送平台標示歇業，需另向品牌或現場核對實體店",
+      "checkedOn": "2026-12-07",
+      "evidence": "https://www.ubereats.com/tw/store/dicos%E5%BE%B7%E5%85%8B%E5%A3%AB%E8%84%86%E7%9A%AE%E7%82%B8%E9%9B%9E%E5%8F%B0%E5%8C%97%E5%8F%B0%E5%A4%A7%E5%BA%97/JKYKofsXXbC1RCPbhSxR7Q"
+    },
+    {
+      "name": "兄弟蚵仔麵線",
+      "address": "臺北市中正區汀州路3段235號",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "needs_verification",
+      "next": "核對分店仍營業、實體門牌、現場菜單"
+    },
+    {
+      "name": "維綸麵食館",
+      "address": "臺北市中正區汀州路3段279號",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "catalogued_menu_incomplete",
+      "next": "查核完整菜單、門市價格、餐點營養與精確座標",
+      "catalogId": "weilun-gongguan",
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "name": "順園小館",
+      "address": "臺北市中正區汀州路3段281號1樓",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "catalogued_menu_incomplete",
+      "next": "報導未確認價格日期。查核現行菜單、份量、營養與精確座標",
+      "catalogId": "shunyuan-gongguan",
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "name": "意記客家魷魚焿",
+      "address": "臺北市中正區汀州路3段289號1樓",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "needs_verification",
+      "next": "核對分店仍營業、實體門牌、現場菜單"
+    },
+    {
+      "name": "阿薄郎台式小酒館",
+      "address": "臺北市中正區汀州路3段96號",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "needs_verification",
+      "next": "核對分店仍營業、實體門牌、現場菜單"
+    },
+    {
+      "name": "山西刀削麵",
+      "address": "臺北市中正區羅斯福路4段24巷12弄10之1號1樓",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "catalogued_menu_incomplete",
+      "next": "查核完整菜單、門市價格、餐點營養與精確座標",
+      "catalogId": "shanxi-gongguan",
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "name": "YU POKE夏威夷生魚飯",
+      "address": "臺北市中正區羅斯福路4段24巷12弄4號1樓",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "needs_verification",
+      "next": "核對分店仍營業、實體門牌、現場菜單"
+    },
+    {
+      "name": "享美企業有限公司(HAPPY LEMON)",
+      "address": "臺北市中正區羅斯福路4段24巷14號1樓",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "needs_verification",
+      "next": "核對分店仍營業、實體門牌、現場菜單"
+    },
+    {
+      "name": "黛黛茶",
+      "address": "臺北市中正區羅斯福路4段136巷3號",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "needs_verification",
+      "next": "核對分店仍營業、實體門牌、現場菜單"
+    },
+    {
+      "name": "白帝城川式滷味",
+      "address": "臺北市中正區羅斯福路4段136巷8號",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "catalogued_menu_incomplete",
+      "next": "查核完整菜單、門市價格、餐點營養與精確座標",
+      "catalogId": "baidicheng-gongguan",
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "name": "元晴茶行－一沐日",
+      "address": "臺北市中正區羅斯福路4段16號1樓",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "needs_verification",
+      "next": "核對分店仍營業、實體門牌、現場菜單"
+    },
+    {
+      "name": "築本屋",
+      "address": "臺北市中正區羅斯福路4段52巷6號1樓",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "needs_verification",
+      "next": "核對分店仍營業、實體門牌、現場菜單"
+    },
+    {
+      "name": "能量小姐餐館",
+      "address": "臺北市中正區羅斯福路4段52巷8號",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "catalogued_menu_incomplete",
+      "next": "品牌熱量為正常飯量。查核分店供應、半飯價格與蛋白質及精確座標",
+      "catalogId": "miss-energy-gongguan",
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "name": "大狗麵線",
+      "address": "臺北市中正區羅斯福路4段76-2號1樓",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "needs_verification",
+      "next": "核對分店仍營業、實體門牌、現場菜單"
+    },
+    {
+      "name": "喫尤平價鐵板燒",
+      "address": "臺北市中正區汀州路3段247號1樓",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "catalogued_menu_incomplete",
+      "next": "查核完整菜單、門市價格、餐點營養與精確座標",
+      "catalogId": "chiyou-gongguan",
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "name": "德記姑姑的店",
+      "address": "臺北市中正區羅斯福路4段52巷16弄4號",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "needs_verification",
+      "next": "核對分店仍營業、實體門牌、現場菜單"
+    },
+    {
+      "name": "大盛豬排",
+      "address": "臺北市中正區羅斯福路4段52巷16弄15之1號",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "needs_verification",
+      "next": "核對分店仍營業、實體門牌、現場菜單"
+    },
+    {
+      "name": "雲泰小鎮餐坊",
+      "address": "臺北市中正區羅斯福路4段90巷2之2號1樓",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "needs_verification",
+      "next": "核對分店仍營業、實體門牌、現場菜單"
+    },
+    {
+      "name": "巴蜀現撈",
+      "address": "臺北市中正區羅斯福路4段70-1號1樓",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "needs_verification",
+      "next": "核對分店仍營業、實體門牌、現場菜單"
+    },
+    {
+      "name": "米澤製麵",
+      "address": "臺北市中正區羅斯福路4段132號1樓",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "catalogued_menu_incomplete",
+      "next": "查核完整菜單、門市價格、餐點營養與精確座標",
+      "catalogId": "mize-gongguan",
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "name": "魯山人壽喜鍋物",
+      "address": "臺北市大安區羅斯福路4段85號",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "needs_verification",
+      "next": "核對分店仍營業、實體門牌、現場菜單"
+    },
+    {
+      "name": "烏弄 UNOCHA",
+      "address": "臺北市中正區羅斯福路4段90巷2之1號",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "needs_verification",
+      "next": "核對分店仍營業、實體門牌、現場菜單"
+    },
+    {
+      "name": "墨洋拉麵",
+      "address": "臺北市中正區羅斯福路4段136巷10號",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "catalogued_menu_incomplete",
+      "next": "查核完整菜單、門市價格、餐點營養與精確座標",
+      "catalogId": "moyang-gongguan",
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "name": "新卡莎素食西餐廳",
+      "address": "臺北市中正區羅斯福路4段52巷1號1樓",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "needs_verification",
+      "next": "核對分店仍營業、實體門牌、現場菜單"
+    },
+    {
+      "name": "發發公館牧場(陌生人商行)",
+      "address": "臺北市中正區汀州路3段164號1樓",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "needs_verification",
+      "next": "核對分店仍營業、實體門牌、現場菜單"
+    },
+    {
+      "name": "公館清蒸肉圓",
+      "address": "臺北市中正區汀州路3段150號1樓旁",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "needs_verification",
+      "next": "核對分店仍營業、實體門牌、現場菜單"
+    },
+    {
+      "name": "轉轉發現義大利麵",
+      "address": "臺北市中正區汀州路3段140號",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "needs_verification",
+      "next": "核對分店仍營業、實體門牌、現場菜單"
+    },
+    {
+      "name": "蠻丁蛋蛋勾ㄇㄚ奶",
+      "address": "臺北市中正區汀州路3段165號",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "needs_verification",
+      "next": "核對分店仍營業、實體門牌、現場菜單"
+    },
+    {
+      "name": "丼壽司",
+      "address": "臺北市中正區汀州路3段165號1樓",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "needs_verification",
+      "next": "核對分店仍營業、實體門牌、現場菜單"
+    },
+    {
+      "name": "胖老爹台大公館店",
+      "address": "臺北市中正區汀州路3段167號1樓",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "needs_verification",
+      "next": "核對分店仍營業、實體門牌、現場菜單"
+    },
+    {
+      "name": "小飯館兒貳零貳餐坊",
+      "address": "臺北市中正區汀州路3段202號",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "needs_verification",
+      "next": "核對分店仍營業、實體門牌、現場菜單"
+    },
+    {
+      "name": "有飲創意飲品有限公司",
+      "address": "臺北市中正區汀州路3段221號",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "needs_verification",
+      "next": "核對分店仍營業、實體門牌、現場菜單"
+    },
+    {
+      "name": "容城麻辣火鍋店",
+      "address": "臺北市中正區汀州路3段231號1樓",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "needs_verification",
+      "next": "核對分店仍營業、實體門牌、現場菜單"
+    },
+    {
+      "name": "嘉義雞肉飯",
+      "address": "臺北市中正區汀州路3段233號",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "needs_verification",
+      "next": "核對分店仍營業、實體門牌、現場菜單"
+    },
+    {
+      "name": "狗一下居酒食堂",
+      "address": "臺北市中正區汀州路3段271號1樓",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "needs_verification",
+      "next": "核對分店仍營業、實體門牌、現場菜單"
+    },
+    {
+      "name": "柒食貳",
+      "address": "臺北市大安區溫州街72號1樓",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "needs_verification",
+      "next": "核對分店仍營業、實體門牌、現場菜單"
+    },
+    {
+      "name": "達文西咖啡",
+      "address": "臺北市大安區溫州街58巷2號1樓",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "needs_verification",
+      "next": "核對分店仍營業、實體門牌、現場菜單"
+    },
+    {
+      "name": "璞豆咖啡(璞豆院餐飲有限公司)",
+      "address": "臺北市大安區溫州街58巷2號1樓",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "needs_verification",
+      "next": "核對分店仍營業、實體門牌、現場菜單"
+    },
+    {
+      "name": "MARYJANE PIZZA",
+      "address": "臺北市大安區溫州街89號",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "needs_verification",
+      "next": "核對分店仍營業、實體門牌、現場菜單"
+    },
+    {
+      "name": "好處餐酒館",
+      "address": "臺北市大安區羅斯福路3段283巷14弄30號",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "needs_verification",
+      "next": "核對分店仍營業、實體門牌、現場菜單"
+    },
+    {
+      "name": "俄羅斯城堡",
+      "address": "臺北市大安區羅斯福路3段333巷14號1樓",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "needs_verification",
+      "next": "核對分店仍營業、實體門牌、現場菜單"
+    },
+    {
+      "name": "福樂素食",
+      "address": "臺北市大安區羅斯福路3段333巷20號",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "needs_verification",
+      "next": "核對分店仍營業、實體門牌、現場菜單"
+    },
+    {
+      "name": "八方雲集餐飲股份有限公司(台大直營店)",
+      "address": "臺北市大安區羅斯福路3段333巷9號1樓",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "catalogued_menu_incomplete",
+      "next": "部分價格來自 2026-07-17 台大店點餐系統快照。複查現場價格、單顆計價品項、餐點營養與精確座標",
+      "catalogId": "bafang-ntu",
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "name": "何家甜品鋪(公館汀州)",
+      "address": "臺北市中正區汀州路3段124號",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "needs_verification",
+      "next": "核對分店仍營業、實體門牌、現場菜單"
+    },
+    {
+      "name": "源士林粥品",
+      "address": "臺北市中正區汀州路3段134號",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "needs_verification",
+      "next": "核對分店仍營業、實體門牌、現場菜單"
+    },
+    {
+      "name": "龜記茗品",
+      "address": "臺北市中正區汀州路3段174-1號",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "needs_verification",
+      "next": "核對分店仍營業、實體門牌、現場菜單"
+    },
+    {
+      "name": "法點法食",
+      "address": "臺北市中正區汀州路3段210號",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "needs_verification",
+      "next": "核對分店仍營業、實體門牌、現場菜單"
+    },
+    {
+      "name": "麥味登 北市台大店(福康事業有限公司)",
+      "address": "臺北市中正區羅斯福路4段118號1樓",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "needs_verification",
+      "next": "核對分店仍營業、實體門牌、現場菜單"
+    },
+    {
+      "name": "鮮奶饅頭店",
+      "address": "臺北市中正區羅斯福路4段24巷10號",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "needs_verification",
+      "next": "核對分店仍營業、實體門牌、現場菜單"
+    },
+    {
+      "name": "十二巷拉麵",
+      "address": "臺北市中正區羅斯福路4段12巷1號",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "needs_verification",
+      "next": "核對分店仍營業、實體門牌、現場菜單"
+    },
+    {
+      "name": "山嵐",
+      "address": "臺北市中正區羅斯福路4段136巷1弄13號",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "needs_verification",
+      "next": "核對分店仍營業、實體門牌、現場菜單"
+    },
+    {
+      "name": "水源婚宴會館",
+      "address": "臺北市中正區思源街16號2樓",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "needs_verification",
+      "next": "核對分店仍營業、實體門牌、現場菜單"
+    },
+    {
+      "name": "客文",
+      "address": "臺北市中正區羅斯福路4段24巷13號",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "needs_verification",
+      "next": "核對分店仍營業、實體門牌、現場菜單"
+    },
+    {
+      "name": "頂呱呱_公館店",
+      "address": "臺北市中正區羅斯福路4段134號1樓",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "needs_verification",
+      "next": "核對分店仍營業、實體門牌、現場菜單"
+    },
+    {
+      "name": "甘蔗媽媽 台北公館店",
+      "address": "臺北市中正區汀州路3段130號1樓",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "needs_verification",
+      "next": "核對分店仍營業、實體門牌、現場菜單"
+    },
+    {
+      "name": "豪香熱炒台大店",
+      "address": "臺北市大安區羅斯福路3段333巷7號1樓",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "needs_verification",
+      "next": "核對分店仍營業、實體門牌、現場菜單"
+    },
+    {
+      "name": "小飯廳",
+      "address": "臺北市大安區羅斯福路3段333巷6號1樓",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "needs_verification",
+      "next": "核對分店仍營業、實體門牌、現場菜單"
+    },
+    {
+      "name": "東石小館(韓熙思無人拉麵店)",
+      "address": "臺北市中正區汀州路3段168號1樓",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "needs_verification",
+      "next": "核對分店仍營業、實體門牌、現場菜單"
+    },
+    {
+      "name": "夢駝鈴風味坊",
+      "address": "臺北市中正區汀州路3段108號",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "needs_verification",
+      "next": "核對分店仍營業、實體門牌、現場菜單"
+    },
+    {
+      "name": "茗香園冰室公館店",
+      "address": "臺北市中正區羅斯福路4段132號2樓",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "needs_verification",
+      "next": "核對分店仍營業、實體門牌、現場菜單"
+    },
+    {
+      "name": "西西里克SHISHLIK",
+      "address": "臺北市中正區羅斯福路4段138號2樓",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "needs_verification",
+      "next": "核對分店仍營業、實體門牌、現場菜單"
+    },
+    {
+      "name": "咖啡靜自有限公司",
+      "address": "臺北市中正區羅斯福路4段136巷6弄23號",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "needs_verification",
+      "next": "核對分店仍營業、實體門牌、現場菜單"
+    },
+    {
+      "name": "翠薪越南餐廳",
+      "address": "臺北市中正區羅斯福路4段24巷11號1樓",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "needs_verification",
+      "next": "核對分店仍營業、實體門牌、現場菜單"
+    },
+    {
+      "name": "韓天閣",
+      "address": "臺北市中正區羅斯福路四段78巷1弄11號",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "needs_verification",
+      "next": "核對分店仍營業、實體門牌、現場菜單"
+    },
+    {
+      "name": "鍋in",
+      "address": "臺北市中正區汀州路3段196號",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "needs_verification",
+      "next": "核對分店仍營業、實體門牌、現場菜單"
+    },
+    {
+      "name": "大埔鐵板燒 公館店",
+      "address": "臺北市中正區汀州路3段287號",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "needs_verification",
+      "next": "核對分店仍營業、實體門牌、現場菜單"
+    },
+    {
+      "name": "佳興魚丸店(丸美尤物小吃店)",
+      "address": "臺北市中正區汀州路3段243號",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "needs_verification",
+      "next": "核對分店仍營業、實體門牌、現場菜單"
+    },
+    {
+      "name": "海山雞肉飯",
+      "address": "臺北市中正區汀州路3段151號1樓",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "needs_verification",
+      "next": "核對分店仍營業、實體門牌、現場菜單"
+    },
+    {
+      "name": "南館餐飲店",
+      "address": "臺北市中正區汀州路3段171號",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "needs_verification",
+      "next": "核對分店仍營業、實體門牌、現場菜單"
+    },
+    {
+      "name": "麻辣巴蕾",
+      "address": "臺北市中正區汀州路3段183號",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "needs_verification",
+      "next": "核對分店仍營業、實體門牌、現場菜單"
+    },
+    {
+      "name": "公館臭臭鍋",
+      "address": "臺北市中正區汀州路3段206號",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "needs_verification",
+      "next": "核對分店仍營業、實體門牌、現場菜單"
+    },
+    {
+      "name": "韓庭州",
+      "address": "臺北市大安區溫州街87號",
+      "sourceId": "taipei-food-hygiene-2024",
+      "status": "needs_verification",
+      "next": "核對分店仍營業、實體門牌、現場菜單"
+    },
+    {
+      "name": "10元碳烤",
+      "address": null,
+      "sourceId": "easycard-gongguan-night-market-2026",
+      "status": "needs_verification",
+      "next": "找實體攤位、核對營業與菜單"
+    },
+    {
+      "name": "印度拉茶",
+      "address": null,
+      "sourceId": "easycard-gongguan-night-market-2026",
+      "status": "needs_verification",
+      "next": "找實體攤位、核對營業與菜單"
+    },
+    {
+      "name": "素食地瓜球",
+      "address": null,
+      "sourceId": "easycard-gongguan-night-market-2026",
+      "status": "needs_verification",
+      "next": "找實體攤位、核對營業與菜單"
+    },
+    {
+      "name": "回味麵煎餅",
+      "address": null,
+      "sourceId": "easycard-gongguan-night-market-2026",
+      "status": "needs_verification",
+      "next": "找實體攤位、核對營業與菜單"
+    },
+    {
+      "name": "章魚燒",
+      "address": null,
+      "sourceId": "easycard-gongguan-night-market-2026",
+      "status": "needs_verification",
+      "next": "找實體攤位、核對營業與菜單"
+    },
+    {
+      "name": "一洋小舖",
+      "address": null,
+      "sourceId": "easycard-gongguan-night-market-2026",
+      "status": "needs_verification",
+      "next": "找實體攤位、核對營業與菜單"
+    },
+    {
+      "name": "老芋仔芋頭",
+      "address": null,
+      "sourceId": "easycard-gongguan-night-market-2026",
+      "status": "needs_verification",
+      "next": "找實體攤位、核對營業與菜單"
+    },
+    {
+      "name": "蚵仔麵線．臭豆腐",
+      "address": null,
+      "sourceId": "easycard-gongguan-night-market-2026",
+      "status": "needs_verification",
+      "next": "找實體攤位、核對營業與菜單"
+    },
+    {
+      "name": "大腸麵線",
+      "address": null,
+      "sourceId": "easycard-gongguan-night-market-2026",
+      "status": "needs_verification",
+      "next": "找實體攤位、核對營業與菜單"
+    },
+    {
+      "name": "那個蛋吐司",
+      "address": null,
+      "sourceId": "easycard-gongguan-night-market-2026",
+      "status": "needs_verification",
+      "next": "找實體攤位、核對營業與菜單"
+    },
+    {
+      "name": "通哥日式串燒",
+      "address": null,
+      "sourceId": "easycard-gongguan-night-market-2026",
+      "status": "needs_verification",
+      "next": "找實體攤位、核對營業與菜單"
+    },
+    {
+      "name": "小胖刈包",
+      "address": null,
+      "sourceId": "easycard-gongguan-night-market-2026",
+      "status": "needs_verification",
+      "next": "找實體攤位、核對營業與菜單"
+    },
+    {
+      "name": "宜蘭蔥餅",
+      "address": null,
+      "sourceId": "easycard-gongguan-night-market-2026",
+      "status": "needs_verification",
+      "next": "找實體攤位、核對營業與菜單"
+    },
+    {
+      "name": "烏蛋達人",
+      "address": null,
+      "sourceId": "easycard-gongguan-night-market-2026",
+      "status": "needs_verification",
+      "next": "找實體攤位、核對營業與菜單"
+    },
+    {
+      "name": "公館麻油雞",
+      "address": null,
+      "sourceId": "easycard-gongguan-night-market-2026",
+      "status": "needs_verification",
+      "next": "找實體攤位、核對營業與菜單"
+    },
+    {
+      "name": "府城古早味糕點&紅茶冰手",
+      "address": null,
+      "sourceId": "easycard-gongguan-night-market-2026",
+      "status": "needs_verification",
+      "next": "找實體攤位、核對營業與菜單"
+    },
+    {
+      "name": "麻辣臭豆腐",
+      "address": null,
+      "sourceId": "easycard-gongguan-night-market-2026",
+      "status": "needs_verification",
+      "next": "找實體攤位、核對營業與菜單"
+    },
+    {
+      "name": "公館煎餃",
+      "address": null,
+      "sourceId": "easycard-gongguan-night-market-2026",
+      "status": "needs_verification",
+      "next": "找實體攤位、核對營業與菜單"
+    },
+    {
+      "name": "怡仁紅茶冰手調飲料",
+      "address": null,
+      "sourceId": "easycard-gongguan-night-market-2026",
+      "status": "needs_verification",
+      "next": "找實體攤位、核對營業與菜單"
+    },
+    {
+      "name": "雄記蔥抓餅",
+      "address": null,
+      "sourceId": "easycard-gongguan-night-market-2026",
+      "status": "needs_verification",
+      "next": "找實體攤位、核對營業與菜單"
+    },
+    {
+      "name": "天婦羅口味香雞排",
+      "address": null,
+      "sourceId": "easycard-gongguan-night-market-2026",
+      "status": "needs_verification",
+      "next": "找實體攤位、核對營業與菜單"
+    },
+    {
+      "name": "阿二鹽水雞",
+      "address": null,
+      "sourceId": "easycard-gongguan-night-market-2026",
+      "status": "needs_verification",
+      "next": "找實體攤位、核對營業與菜單"
+    },
+    {
+      "name": "楊家潤餅",
+      "address": null,
+      "sourceId": "easycard-gongguan-night-market-2026",
+      "status": "needs_verification",
+      "next": "找實體攤位、核對營業與菜單"
+    }
+  ],
+  "sources": [
+    {
+      "id": "taipei-food-hygiene-2024",
+      "name": "臺北市衛生局臺大公館商圈餐飲衛生評核清冊",
+      "year": 2024,
+      "url": "https://www-ws.gov.taipei/Download.ashx?icon=..pdf&n=MTEz5bm06aSQ6aOy6KGb55Sf566h55CG5YiG57Sa6KmV5qC46YCa6YGO6Ie65aSn5YWs6aSo5ZWG5ZyI5qWt6ICF5riF5YaKLnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNjg0L3JlbGZpbGUvNDcxOTcvNzk1NDg2My8xYjhmZDJmMy0yZGY3LTRkYTEtYmM0YS01ZTA0NTFiZjljNTAucGRm#page=1"
+    },
+    {
+      "id": "easycard-gongguan-night-market-2026",
+      "name": "悠遊公司指定活動攤商名單公館夜市區",
+      "year": 2026,
+      "url": "https://www.easycard.com.tw/_upload/files/20260813nightmarket_v1.pdf#page=2"
+    }
+  ]
+}
