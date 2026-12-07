@@ -200,8 +200,10 @@
       "name": "築本屋",
       "address": "臺北市中正區羅斯福路4段52巷6號1樓",
       "sourceId": "taipei-food-hygiene-2024",
-      "status": "needs_verification",
-      "next": "核對分店仍營業、實體門牌、現場菜單"
+      "status": "catalogued_menu_incomplete",
+      "next": "核對近期門市價格、實際營養及精確座標。參考價採 2026 年 7 月公館店菜單。",
+      "catalogId": "tsukimotoya-gongguan",
+      "checkedOn": "2026-12-07"
     },
     {
       "name": "能量小姐餐館",
@@ -476,8 +478,18 @@
       "name": "十二巷拉麵",
       "address": "臺北市中正區羅斯福路4段12巷1號",
       "sourceId": "taipei-food-hygiene-2024",
-      "status": "needs_verification",
-      "next": "核對分店仍營業、實體門牌、現場菜單"
+      "status": "closed",
+      "next": "公開登記資料轉載顯示原十二巷拉麵館歇業，同址已由其他業者登記。新業者另查，不沿用舊菜單。",
+      "catalogId": "twelve-alley-ramen-gongguan",
+      "checkedOn": "2026-12-07",
+      "aliases": [
+        "十二巷拉麵館",
+        "公館商圈 十二巷拉麵"
+      ],
+      "evidence": [
+        "https://www.cnca.com.tw/registration/00743999/",
+        "https://www.findcompany.com.tw/en/%E5%8D%81%E4%BA%8C%E5%B7%B7%E6%8B%89%E9%BA%B5%E9%A4%A8"
+      ]
     },
     {
       "name": "山嵐",
@@ -547,7 +559,12 @@
       "address": "臺北市中正區羅斯福路4段132號2樓",
       "sourceId": "taipei-food-hygiene-2024",
       "status": "needs_verification",
-      "next": "核對分店仍營業、實體門牌、現場菜單"
+      "next": "同址舊報導與歇業標示並存，等店方或營運方證實分店現況再收錄。",
+      "checkedOn": "2026-12-07",
+      "evidence": [
+        "https://ifoodie.tw/restaurant/5c219e7423679c1c11954e96-%E8%8C%97%E9%A6%99%E5%9C%92%E5%86%B0%E5%AE%A4-%E5%85%AC%E9%A4%A8%E5%BA%97-%E5%B7%B2%E6%AD%87%E6%A5%AD-",
+        "https://www.fonfood.com/store/53566"
+      ]
     },
     {
       "name": "西西里克SHISHLIK",
@@ -567,8 +584,10 @@
       "name": "翠薪越南餐廳",
       "address": "臺北市中正區羅斯福路4段24巷11號1樓",
       "sourceId": "taipei-food-hygiene-2024",
-      "status": "needs_verification",
-      "next": "核對分店仍營業、實體門牌、現場菜單"
+      "status": "catalogued_menu_incomplete",
+      "next": "複查店內完整菜單、價目、單人份量與精確座標。",
+      "catalogId": "madame-jill-gongguan",
+      "checkedOn": "2026-12-07"
     },
     {
       "name": "韓天閣",
@@ -588,8 +607,10 @@
       "name": "大埔鐵板燒 公館店",
       "address": "臺北市中正區汀州路3段287號",
       "sourceId": "taipei-food-hygiene-2024",
-      "status": "needs_verification",
-      "next": "核對分店仍營業、實體門牌、現場菜單"
+      "status": "catalogued_menu_incomplete",
+      "next": "外送菜單僅用於辨識品項。查核內用價格、餐點營養與精確座標。",
+      "catalogId": "dapu-teppanyaki-gongguan",
+      "checkedOn": "2026-12-07"
     },
     {
       "name": "佳興魚丸店(丸美尤物小吃店)",
