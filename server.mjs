@@ -3,6 +3,7 @@ import {readFile} from 'node:fs/promises';
 import {execFile} from 'node:child_process';
 import {RequestError, accountStore, requireLocalAccountRequest} from './accounts.mjs';
 import {managedCatalog} from './managed-catalog.mjs';
+import {googleAuth} from './google-auth.mjs';
 
 const host = process.env.DIET_HOST || '127.0.0.1';
 const port = Number(process.env.PORT || 8080);
@@ -12,6 +13,7 @@ const model = process.env.GEMINI_MODEL || 'gemini-3.1-flash-lite';
 const catalog = managedCatalog();
 const users = accountStore('user');
 const managers = accountStore('manager');
+const google = googleAuth(users,()=>server.address().port);
 const adminPort = Number(process.env.DIET_ADMIN_PORT || 8081);
 // 只接受用這些主機名稱連進來，擋掉 DNS rebinding（其他網站借用本機伺服器與金鑰）。
 // 若改用 DIET_HOST 開放區網，請在 DIET_ALLOWED_HOSTS 列出允許的名稱，例如 192.168.1.20。
@@ -250,7 +252,22 @@ const server = createServer(async (req, res) => {
       return json(res, 200, {ai: !!aiKey, places: !!placesKey, account});
     }
     if (path.startsWith('/api/account/')) {
+      if (req.method === 'GET' && path === '/api/account/google/callback') {
+        if (!google.status(req).googleReady) throw new RequestError(503, 'Google 登入尚未設定。');
+        const outcome = await google.callback(req,res,new URL(req.url,'http://localhost').searchParams);
+        res.writeHead(303,{Location:'/?google='+outcome,'Cache-Control':'no-store','Referrer-Policy':'no-referrer'});
+        return res.end();
+      }
       requireLocalAccountRequest(req);
+      if (req.method === 'POST' && path === '/api/account/google/start') {
+        if (!google.status(req).googleReady) throw new RequestError(503, 'Google 登入尚未在這個網址啟用。');
+        const {mode}=await jsonBody(req,1024);
+        return json(res,200,google.start(req,res,mode,req.headers['x-diet-account']));
+      }
+      if (req.method === 'GET' && path === '/api/account/session') {
+        const data=await accountRoute(req,res,'session',users,true);
+        return json(res,200,{...data,...google.status(req),...(data.username?users.googleStatus(data.username):{})});
+      }
       return json(res, 200, await accountRoute(req, res, path.slice('/api/account/'.length), users, true));
     }
     const catalogueRequest = req.method === 'GET' && path === '/api/catalog';

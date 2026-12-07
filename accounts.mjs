@@ -61,6 +61,11 @@ export function accountStore(kind, directory) {
       username TEXT REFERENCES account(username) ON DELETE CASCADE, id TEXT, value TEXT NOT NULL,
       PRIMARY KEY (username, id)
     ) STRICT;
+    CREATE TABLE IF NOT EXISTS google_identity (
+      subject TEXT PRIMARY KEY,
+      username TEXT NOT NULL UNIQUE REFERENCES account(username) ON DELETE CASCADE,
+      google_only INTEGER NOT NULL CHECK (google_only IN (0, 1))
+    ) STRICT;
   `);
   let active = 0;
   let windowStart = Date.now();
@@ -127,20 +132,63 @@ export function accountStore(kind, directory) {
     });
   }
 
-  function session(req) {
-    const token = currentToken(req);
+  function sessionByToken(token) {
     return token ? db.prepare('SELECT username FROM session WHERE token_hash = ? AND expires > ?')
       .get(token, Math.floor(Date.now() / 1000)) ?? null : null;
   }
 
-  return {db, create, begin, login, end, session};
+  function session(req) {
+    return sessionByToken(currentToken(req));
+  }
+
+  function googleStatus(username) {
+    const row = db.prepare('SELECT google_only FROM google_identity WHERE username = ?').get(username);
+    return {googleLinked:!!row, googleOnly:row?.google_only === 1};
+  }
+
+  function googleAccount(subject, binding) {
+    db.exec('BEGIN IMMEDIATE');
+    try {
+      const existing = db.prepare('SELECT username FROM google_identity WHERE subject = ?').get(subject);
+      let username;
+      if (binding) {
+        username = binding.username;
+        if (sessionByToken(binding.token)?.username !== username) {
+          throw new RequestError(401, '登入已失效，請重新登入再綁定。');
+        }
+        if (existing?.username !== username) {
+          if (existing || googleStatus(username).googleLinked) {
+            throw new RequestError(409, '這個 Google 帳號或智能飲控帳號已綁定。');
+          }
+          db.prepare('INSERT INTO google_identity VALUES (?, ?, 0)').run(subject, username);
+        }
+      } else if (existing) {
+        username = existing.username;
+      } else {
+        username = 'g-' + randomBytes(14).toString('hex');
+        db.prepare('INSERT INTO account VALUES (?, ?, ?)').run(username, randomBytes(16), randomBytes(64));
+        db.prepare('INSERT INTO google_identity VALUES (?, ?, 1)').run(subject, username);
+      }
+      db.exec('COMMIT');
+      return username;
+    } catch (error) {
+      db.exec('ROLLBACK');
+      throw error;
+    }
+  }
+
+  return {db, create, begin, login, end, session, currentToken, googleStatus, googleAccount};
 }
 
-export function requireLocalAccountRequest(req) {
+export function requireLoopbackRequest(req) {
   if (!/^(127\.0\.0\.1|::1|::ffff:127\.0\.0\.1)$/.test(req.socket.remoteAddress || '') ||
       !/^(127\.0\.0\.1|localhost|\[::1\])(?::\d+)?$/i.test(req.headers.host || '')) {
     throw new RequestError(403, '帳號功能僅在此電腦的本機網址開放。');
   }
+}
+
+export function requireLocalAccountRequest(req) {
+  requireLoopbackRequest(req);
   const origin = req.headers.origin;
   const site = req.headers['sec-fetch-site'];
   if ((origin && origin !== 'http://' + req.headers.host) ||

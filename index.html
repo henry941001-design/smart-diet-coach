@@ -37,6 +37,17 @@
 .auth-status{margin:0;min-height:2em;color:var(--mute);font-size:.875rem;padding:4px 0}
 .auth-status.err{color:var(--err)}
 .auth-mode{margin-top:12px;min-height:42px;width:100%}
+.google-access{margin:22px 0 12px}
+.google-button{min-height:46px;padding:8px 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-weight:700;cursor:pointer}
+.google-access .google-button{width:100%}
+.google-button:disabled{cursor:default;opacity:.65}
+.auth-divider{display:flex;align-items:center;gap:12px;color:var(--mute);font-size:.85rem;margin:14px 0}
+.auth-divider::before,.auth-divider::after{content:"";flex:1;height:1px;background:var(--line)}
+.account-panel{width:min(420px,calc(100% - 32px));padding:24px;border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--ink)}
+.account-panel::backdrop{background:#10271db0}
+.account-panel p{margin:8px 0}
+.account-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.account-panel .badge{display:inline-flex;margin:10px 0;padding:4px 10px;border-radius:999px;background:var(--panel);color:var(--ink);font-size:.85rem;font-weight:700}
 #accountOpen{border:1px solid #ffffff7a;border-radius:9px;padding:6px 12px;color:#fff;background:#101f1640;font-weight:700;cursor:pointer}
 #accountOpen:focus-visible{outline:2px solid white;outline-offset:2px}
 @media(max-width:640px){.auth-screen{padding:14px}.auth-panel{grid-template-columns:1fr}.auth-brand{padding:24px;gap:10px}.auth-brand p{font-size:23px}}
@@ -160,6 +171,11 @@ summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:
     <section class="auth-content" aria-labelledby="accountTitle">
       <h1 id="accountTitle">使用者登入</h1>
       <p class="hint" id="accountHint">登入後查看飲食紀錄和下一餐推薦。</p>
+      <div class="google-access">
+        <button type="button" class="google-button" id="googleLogin" disabled>使用 Google 登入</button>
+        <p id="googleLoginStatus" class="auth-status" role="status"></p>
+      </div>
+      <p class="auth-divider">或使用智能飲控帳號</p>
       <form id="accountForm">
         <label for="accountName">帳號</label>
         <input id="accountName" name="username" autocomplete="username" minlength="3" maxlength="32" required autocapitalize="none" spellcheck="false">
@@ -183,8 +199,19 @@ summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:
   <nav class="tabs" aria-label="主要功能">
     <a href="#record" data-v="record">記錄這一餐</a><a href="#today" data-v="today">今日</a><a href="#next" data-v="next">下一餐</a><a href="#goals" data-v="goals">目標</a>
   </nav>
-  <button type="button" id="accountOpen">登出</button>
+  <button type="button" id="accountOpen">帳號設定</button>
 </div></header>
+<dialog class="account-panel" id="accountSettings" aria-labelledby="accountSettingsTitle">
+  <h2 id="accountSettingsTitle">帳號設定</h2>
+  <p id="accountIdentity"></p>
+  <span class="badge" id="googleBadge"></span>
+  <p id="googleBindingStatus" class="status" role="status"></p>
+  <div class="account-actions">
+    <button type="button" class="google-button" id="googleLink" disabled>綁定 Google 帳號</button>
+    <button type="button" class="btn alt sm" id="accountLogout">登出</button>
+    <button type="button" class="btn alt sm" id="accountSettingsClose">關閉</button>
+  </div>
+</dialog>
 
 <main>
 <section class="view" id="v-record">
@@ -359,6 +386,13 @@ const unitOf=id=>FOODS[id]?.[6]||'g';
 let profile={...DEF},meals=[],items=[],imgBlob=null,src='manual',day=new Date();
 let accountUser=null,accountMode='login';
 let services={ai:false,places:false},serviceCheck=Promise.resolve();
+let googleAvailable=false;
+const oauthResult=new URLSearchParams(location.search).get('google');
+if(oauthResult!==null){
+  const clean=new URL(location.href);
+  clean.searchParams.delete('google');
+  history.replaceState(null,'',clean);
+}
 function checkSessionResponse(response){
   if(response.status===401&&accountUser){
     $('appShell').hidden=true;
@@ -409,11 +443,50 @@ function updateAccountMode(mode){
   authStatus('');
   $('accountName').focus();
 }
-$('accountOpen').addEventListener('click',async()=>{
-  $('accountOpen').disabled=true;
+$('accountOpen').addEventListener('click',()=>$('accountSettings').showModal());
+$('accountSettingsClose').addEventListener('click',()=>$('accountSettings').close());
+$('accountLogout').addEventListener('click',async()=>{
+  $('accountLogout').disabled=true;
   try{await accountRequest('logout',{});location.reload()}
-  catch(e){$('accountOpen').disabled=false;$('accountOpen').textContent='登出失敗，請重試'}
+  catch(e){$('accountLogout').disabled=false;$('googleBindingStatus').textContent='登出失敗，請重試。'}
 });
+const googleMessages={
+  linked:'Google 帳號已綁定。原本的飲食紀錄與目標會保留。',
+  cancelled:'已取消 Google 授權。',
+  expired:'這次 Google 登入已逾時，請再試一次。',
+  failed:'Google 驗證未完成，請稍後再試。',
+  'already-linked':'這個 Google 帳號或智能飲控帳號已綁定。'
+};
+function setupGoogle(data){
+  googleAvailable=data.googleReady===true;
+  const availability=googleAvailable?'':data.googleOrigin?
+    '請從 '+data.googleOrigin+' 開啟 Google 登入。':'這個版本尚未設定 Google 登入。';
+  const message=Object.hasOwn(googleMessages,oauthResult)?googleMessages[oauthResult]:'';
+  $('googleLogin').disabled=!googleAvailable;
+  $('googleLoginStatus').textContent=message||availability||'已有飲食紀錄？先用原帳號登入，再到「帳號設定」綁定 Google。';
+  if(!data.username)return;
+  $('accountIdentity').textContent=data.googleOnly?'Google 使用者':'使用者帳號 '+data.username;
+  $('googleBadge').textContent=data.googleLinked?'已綁定 Google':'尚未綁定 Google';
+  $('googleLink').hidden=Boolean(data.googleLinked);
+  $('googleLink').disabled=!googleAvailable||Boolean(data.googleLinked);
+  $('googleBindingStatus').textContent=message||(data.googleLinked?
+    '下次可以使用這個 Google 帳號登入。':availability||'綁定後可用 Google 登入原本的帳號。');
+}
+async function goGoogle(mode){
+  if(!googleAvailable)return;
+  const button=$(mode==='link'?'googleLink':'googleLogin');
+  const status=$(mode==='link'?'googleBindingStatus':'googleLoginStatus');
+  button.disabled=true;status.textContent='正在前往 Google…';
+  try{
+    const data=await accountRequest('google/start',{mode});
+    location.assign(data.url);
+  }catch(error){
+    button.disabled=false;
+    status.textContent=error instanceof TypeError||error instanceof SyntaxError?'目前無法啟動 Google 登入，請再試一次。':error.message;
+  }
+}
+$('googleLogin').addEventListener('click',()=>goGoogle('login'));
+$('googleLink').addEventListener('click',()=>goGoogle('link'));
 $('accountReveal').addEventListener('click',()=>revealPassword($('accountPassword').type==='password'));
 $('accountMode').addEventListener('click',()=>updateAccountMode(accountMode==='login'?'register':'login'));
 $('accountForm').addEventListener('submit',async e=>{
@@ -436,6 +509,7 @@ async function boot(){
   }
   try{
     const data=await accountRequest('session');
+    setupGoogle(data);
     if(!data.username){
       $('accountLogin').disabled=false;$('accountMode').disabled=false;
       authStatus('');$('accountName').focus();
@@ -443,9 +517,9 @@ async function boot(){
     }
     accountUser=data.username;
     profile={...DEF,...data.profile};meals=data.meals;
-    $('accountOpen').textContent=data.username+' · 登出';
     $('syncStatus').textContent='紀錄儲存在這個帳號。';
     $('authScreen').hidden=true;$('appShell').hidden=false;
+    if(Object.hasOwn(googleMessages,oauthResult))$('accountSettings').showModal();
     serviceCheck=fetch('./api/config',{signal:AbortSignal.timeout(4000)})
       .then(res=>res.ok?res.json():null).then(config=>{if(config)services=config}).catch(()=>{});
     renderItems();route();renderAll();loadRestaurants();

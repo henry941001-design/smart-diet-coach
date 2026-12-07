@@ -59,6 +59,19 @@ node setup-admin.mjs manager
 
 本機資料包含 `.runtime/users.sqlite`、`.runtime/managers.sqlite` 與 `.runtime/catalog.sqlite`。可以在啟動網站和執行管理者設定時使用相同的 `DIET_DATA_DIR` 指定資料位置。備份時請先關閉網站。三個資料庫皆為執行環境資料。
 
+### 啟用 Google 登入
+
+在 Google Cloud 建立類型為「網頁應用程式」的 OAuth 用戶端，並將 `http://127.0.0.1:8080/api/account/google/callback` 加入已授權的重新導向 URI。如果專案的 OAuth 受眾採測試模式，將試用帳號加入測試使用者。詳見 [Google Web Server OAuth 設定](https://developers.google.com/identity/protocols/oauth2/web-server)。
+
+將用戶端 ID 與用戶端密鑰填入專案資料夾內的本機 `.env`，再重新啟動。這兩項是 Google Cloud 的 OAuth 設定。
+
+```dotenv
+DIET_GOOGLE_CLIENT_ID=你的 OAuth 用戶端 ID
+DIET_GOOGLE_CLIENT_SECRET=你的 OAuth 用戶端密鑰
+```
+
+用 `http://127.0.0.1:8080/` 開啟登入頁。若自訂連接埠，用該埠設定已授權的重新導向 URI。要使用 `localhost` 時，可另設 `DIET_GOOGLE_REDIRECT_URI` 為完整的 `http://localhost:8080/api/account/google/callback`，Google Cloud 與瀏覽器也都使用同一個主機名稱。請勿把 `.env`、用戶端密鑰或個人帳號資料提交到 GitHub。
+
 ## 資料說明
 
 - 營養表 `FOODS` 為常見食物每 100 g（飲料每 100 ml）熟重的**約略值**，正式使用前請以[衛福部食品營養成分資料庫](https://consumer.fda.gov.tw/Food/TFND.aspx)校正。
