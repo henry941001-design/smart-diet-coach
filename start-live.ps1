@@ -9,8 +9,13 @@ $nodeCommand = Get-Command node.exe -ErrorAction SilentlyContinue
 $node = if ($nodeCommand) {
     $nodeCommand.Source
 } else {
-    $installedNode = Join-Path $env:ProgramFiles 'nodejs\node.exe'
-    if (Test-Path -LiteralPath $installedNode -PathType Leaf) { $installedNode }
+    $registeredInstall = (Get-ItemProperty -LiteralPath 'HKLM:\SOFTWARE\Node.js' -ErrorAction SilentlyContinue).InstallPath
+    $installDirs = @($registeredInstall, (Join-Path $env:ProgramFiles 'nodejs'),
+        (Join-Path $PSScriptRoot '.runtime\node')) | Where-Object { $_ }
+    foreach ($directory in $installDirs) {
+        $installedNode = Join-Path $directory 'node.exe'
+        if (Test-Path -LiteralPath $installedNode -PathType Leaf) { $installedNode; break }
+    }
 }
 if (-not $node) {
     Write-Host 'Node.js was not found. Install Node.js 22.13 or later from https://nodejs.org'
