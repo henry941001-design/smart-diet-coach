@@ -1,19 +1,35 @@
 import {createServer} from 'node:http';
 import {readFile} from 'node:fs/promises';
 import {execFile} from 'node:child_process';
-import {RequestError, accountStore, requireLocalAccountRequest} from './accounts.mjs';
+import {isAbsolute} from 'node:path';
+import {RequestError, accountStore, requireLocalAccountRequest, requireSameOriginRequest} from './accounts.mjs';
 import {managedCatalog} from './managed-catalog.mjs';
 import {googleAuth} from './google-auth.mjs';
 
-const host = process.env.DIET_HOST || '127.0.0.1';
+function readPublicOrigin() {
+  const value = process.env.DIET_PUBLIC_ORIGIN;
+  if (!value) return null;
+  const url = new URL(value);
+  if (url.protocol !== 'https:' || url.pathname !== '/' || url.search || url.hash ||
+      url.username || url.password) {
+    throw new Error('DIET_PUBLIC_ORIGIN 必須是 HTTPS 網站來源，不含路徑或參數。');
+  }
+  if (!process.env.DIET_DATA_DIR || !isAbsolute(process.env.DIET_DATA_DIR)) {
+    throw new Error('正式版需要以 DIET_DATA_DIR 指定持久化磁碟的絕對路徑。');
+  }
+  return url;
+}
+
+const publicOrigin = readPublicOrigin();
+const host = process.env.DIET_HOST || (publicOrigin ? '0.0.0.0' : '127.0.0.1');
 const port = Number(process.env.PORT || 8080);
 const aiKey = process.env.GEMINI_API_KEY?.trim();
 const placesKey = process.env.GEOAPIFY_API_KEY?.trim();
 const model = process.env.GEMINI_MODEL || 'gemini-3.1-flash-lite';
 const catalog = managedCatalog();
-const users = accountStore('user');
+const users = accountStore('user', undefined, {secureCookie: Boolean(publicOrigin)});
 const managers = accountStore('manager');
-const google = googleAuth(users,()=>server.address().port);
+const google = googleAuth(users,()=>server.address().port,publicOrigin);
 const adminPort = Number(process.env.DIET_ADMIN_PORT || 8081);
 // 只接受用這些主機名稱連進來，擋掉 DNS rebinding（其他網站借用本機伺服器與金鑰）。
 // 若改用 DIET_HOST 開放區網，請在 DIET_ALLOWED_HOSTS 列出允許的名稱，例如 192.168.1.20。
@@ -21,9 +37,15 @@ const allowedNames = new Set(['127.0.0.1', 'localhost', '[::1]', host.toLowerCas
   ...(process.env.DIET_ALLOWED_HOSTS || '').split(',').map(name => name.trim().toLowerCase()).filter(Boolean)]);
 function allowedHost(header) {
   const value = String(header || '').toLowerCase();
+  if (publicOrigin) return value === publicOrigin.host;
   const match = value.match(/^(\[[^\]]+\]|[^:]+)(?::(\d+))?$/);
   if (!match) return false;
   return allowedNames.has(match[1]) && (!match[2] || Number(match[2]) === server.address().port);
+}
+
+function requireUserRequest(req) {
+  if (!publicOrigin) return requireLocalAccountRequest(req);
+  requireSameOriginRequest(req, publicOrigin.origin, {requirePostOrigin:true});
 }
 
 const files = new Map([
@@ -244,11 +266,12 @@ function limitRequests(path) {
 
 const server = createServer(async (req, res) => {
   try {
-    if (!allowedHost(req.headers.host)) throw new RequestError(403, '請用 http://127.0.0.1 開啟本程式。');
     const path = new URL(req.url, 'http://localhost').pathname;
+    if (req.method === 'GET' && path === '/healthz') return json(res, 200, {ok:true});
+    if (!allowedHost(req.headers.host)) throw new RequestError(403, '請從設定的網站網址開啟本程式。');
     if (req.method === 'GET' && path === '/api/config') {
       let account = false;
-      try { requireLocalAccountRequest(req); account = true; } catch {}
+      try { requireUserRequest(req); account = true; } catch {}
       return json(res, 200, {ai: !!aiKey, places: !!placesKey, account});
     }
     if (path.startsWith('/api/account/')) {
@@ -258,7 +281,7 @@ const server = createServer(async (req, res) => {
         res.writeHead(303,{Location:'/?google='+outcome,'Cache-Control':'no-store','Referrer-Policy':'no-referrer'});
         return res.end();
       }
-      requireLocalAccountRequest(req);
+      requireUserRequest(req);
       if (req.method === 'POST' && path === '/api/account/google/start') {
         if (!google.status(req).googleReady) throw new RequestError(503, 'Google 登入尚未在這個網址啟用。');
         const {mode}=await jsonBody(req,1024);
@@ -273,7 +296,7 @@ const server = createServer(async (req, res) => {
     const catalogueRequest = req.method === 'GET' && path === '/api/catalog';
     const providerRequest = req.method === 'POST' && routes.has(path);
     if (catalogueRequest || providerRequest) {
-      requireLocalAccountRequest(req);
+      requireUserRequest(req);
       if (!users.session(req)) throw new RequestError(401, '請先登入使用者帳號。');
     }
     if (catalogueRequest) {
@@ -346,7 +369,8 @@ async function start() {
   const publicAddress = await listen(server, port, host);
   const browserHost = ['0.0.0.0', '::'].includes(publicAddress.address) ? '127.0.0.1' : publicAddress.address;
   const url = `http://${browserHost.includes(':') ? '[' + browserHost + ']' : browserHost}:${publicAddress.port}/`;
-  console.log(`智能飲控 → ${url}`);
+  console.log(`智能飲控 → ${publicOrigin?.origin ?? url}`);
+  if (publicOrigin) console.log(`HTTP listener port: ${publicAddress.port}`);
   try {
     const adminAddress = await listen(adminServer, adminPort, '127.0.0.1');
     console.log(`餐廳管理 → http://127.0.0.1:${adminAddress.port}/admin/`);
@@ -355,8 +379,9 @@ async function start() {
       '無法啟動本機管理介面：' + error.message);
   }
   if (process.platform === 'win32' && process.argv.includes('--open')) {
-    execFile('rundll32.exe', ['url.dll,FileProtocolHandler', url], {windowsHide:true}, error => {
-      if (error) console.error(`無法自動開啟瀏覽器，請在這台電腦開啟 ${url}`);
+    const browserUrl = publicOrigin?.href ?? url;
+    execFile('rundll32.exe', ['url.dll,FileProtocolHandler', browserUrl], {windowsHide:true}, error => {
+      if (error) console.error(`無法自動開啟瀏覽器，請在這台電腦開啟 ${browserUrl}`);
     });
   }
 }

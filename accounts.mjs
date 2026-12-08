@@ -38,7 +38,7 @@ function credentials({username, password}) {
   return [name, password];
 }
 
-export function accountStore(kind, directory) {
+export function accountStore(kind, directory, {secureCookie = false} = {}) {
   const manager = kind === 'manager';
   const db = runtimeDatabase(manager ? 'managers.sqlite' : 'users.sqlite', directory);
   const cookieName = manager ? 'diet_manager_session' : 'diet_app_session';
@@ -90,7 +90,7 @@ export function accountStore(kind, directory) {
   }
 
   function cookie(res, token, age) {
-    res.setHeader('Set-Cookie', `${cookieName}=${token}; Path=${cookiePath}; Max-Age=${age}; HttpOnly; SameSite=Strict`);
+    res.setHeader('Set-Cookie', `${cookieName}=${token}; Path=${cookiePath}; Max-Age=${age}; HttpOnly; SameSite=Strict${secureCookie ? '; Secure' : ''}`);
   }
 
   function end(req, res) {
@@ -189,9 +189,14 @@ export function requireLoopbackRequest(req) {
 
 export function requireLocalAccountRequest(req) {
   requireLoopbackRequest(req);
+  requireSameOriginRequest(req, 'http://' + req.headers.host);
+}
+
+export function requireSameOriginRequest(req, expectedOrigin, {requirePostOrigin = false} = {}) {
   const origin = req.headers.origin;
   const site = req.headers['sec-fetch-site'];
-  if ((origin && origin !== 'http://' + req.headers.host) ||
+  if ((origin !== undefined && origin !== expectedOrigin) ||
+      (requirePostOrigin && req.method === 'POST' && origin !== expectedOrigin) ||
       (site && site !== 'same-origin' && site !== 'none')) {
     throw new RequestError(403, '請從原本的登入頁操作。');
   }

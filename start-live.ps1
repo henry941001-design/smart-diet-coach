@@ -1,6 +1,7 @@
 param(
     [switch]$NoBrowser,
-    [switch]$PromptForGeminiKey
+    [switch]$PromptForGeminiKey,
+    [string]$PublicOrigin
 )
 
 $ErrorActionPreference = 'Stop'
@@ -43,16 +44,39 @@ function Read-SessionKey([string]$Label, [string]$Name) {
 }
 
 $addedKeys = @()
+$previousHostSettings = @{}
 $serverArgs = @()
 if (-not $NoBrowser) { $serverArgs += '--open' }
 $exitCode = 1
 try {
+    if ($PublicOrigin) {
+        $site = [Uri]$PublicOrigin
+        if (-not $site.IsAbsoluteUri -or $site.Scheme -ne 'https' -or
+            $site.AbsolutePath -ne '/' -or $site.Query -or $site.Fragment -or $site.UserInfo) {
+            throw 'PublicOrigin must be an HTTPS origin without a path, query or credentials.'
+        }
+        $origin = $site.GetLeftPart([System.UriPartial]::Authority)
+        $hostSettings = @{
+            DIET_HOST = '127.0.0.1'
+            DIET_PUBLIC_ORIGIN = $origin
+            DIET_DATA_DIR = Join-Path $PSScriptRoot '.runtime'
+            DIET_GOOGLE_REDIRECT_URI = "$origin/api/account/google/callback"
+            PORT = '8080'
+        }
+        foreach ($name in $hostSettings.Keys) {
+            $previousHostSettings[$name] = [Environment]::GetEnvironmentVariable($name, 'Process')
+            [Environment]::SetEnvironmentVariable($name, $hostSettings[$name], 'Process')
+        }
+    }
     if ($PromptForGeminiKey) { Read-SessionKey 'Gemini API key' 'GEMINI_API_KEY' }
     & $node @nodeOptions $server @serverArgs
     $exitCode = $LASTEXITCODE
 } finally {
     foreach ($name in $addedKeys) {
         [Environment]::SetEnvironmentVariable($name, $null, 'Process')
+    }
+    foreach ($name in $previousHostSettings.Keys) {
+        [Environment]::SetEnvironmentVariable($name, $previousHostSettings[$name], 'Process')
     }
 }
 exit $exitCode

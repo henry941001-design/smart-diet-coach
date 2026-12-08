@@ -1,0 +1,9 @@
+{
+  "name": "smart-diet-coach",
+  "private": true,
+  "engines": {"node": ">=22.13 <25"},
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test deployment.test.mjs"
+  }
+}

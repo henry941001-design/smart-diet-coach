@@ -9,18 +9,21 @@ const seconds = () => Math.floor(Date.now() / 1000);
 const cookieName = 'diet_google_flow';
 const lifetime = 300;
 
-export function googleAuth(users, localPort) {
+export function googleAuth(users, localPort, publicOrigin) {
   const clientId = process.env.DIET_GOOGLE_CLIENT_ID?.trim();
   const clientSecret = process.env.DIET_GOOGLE_CLIENT_SECRET?.trim();
   let configuredRedirect;
   try {
     if (process.env.DIET_GOOGLE_REDIRECT_URI) {
       configuredRedirect = new URL(process.env.DIET_GOOGLE_REDIRECT_URI);
-      if (configuredRedirect.protocol !== 'http:' || !['127.0.0.1','localhost'].includes(configuredRedirect.hostname) ||
+      const validOrigin = publicOrigin ? configuredRedirect.origin === publicOrigin.origin :
+        configuredRedirect.protocol === 'http:' && ['127.0.0.1','localhost'].includes(configuredRedirect.hostname);
+      if (!validOrigin ||
           configuredRedirect.pathname !== callbackPath || configuredRedirect.username || configuredRedirect.password ||
           configuredRedirect.search || configuredRedirect.hash) throw new Error('Invalid OAuth redirect');
     }
   } catch {
+    if (publicOrigin) throw new Error('DIET_GOOGLE_REDIRECT_URI 必須與正式 HTTPS 網址及回呼路徑相符。');
     console.error('DIET_GOOGLE_REDIRECT_URI 必須是本機的 Google OAuth 回呼網址。');
     return {status:()=>({googleReady:false})};
   }
@@ -29,17 +32,19 @@ export function googleAuth(users, localPort) {
   let keys = [], keyExpiry = 0, keyRequest;
 
   function redirectUri() {
-    return configuredRedirect?.href ?? `http://127.0.0.1:${localPort()}${callbackPath}`;
+    return configuredRedirect?.href ??
+      (publicOrigin ? publicOrigin.origin : `http://127.0.0.1:${localPort()}`) + callbackPath;
   }
 
   function status(req) {
     if (!enabled) return {googleReady:false};
     const origin = new URL(redirectUri()).origin;
-    return {googleReady:origin === 'http://' + req.headers.host, googleOrigin:origin};
+    const scheme = publicOrigin ? 'https://' : 'http://';
+    return {googleReady:origin === scheme + req.headers.host, googleOrigin:origin};
   }
 
   function setFlowCookie(res, value, age) {
-    res.setHeader('Set-Cookie', `${cookieName}=${value}; Path=${callbackPath}; Max-Age=${age}; HttpOnly; SameSite=Lax`);
+    res.setHeader('Set-Cookie', `${cookieName}=${value}; Path=${callbackPath}; Max-Age=${age}; HttpOnly; SameSite=Lax${publicOrigin ? '; Secure' : ''}`);
   }
 
   function start(req, res, mode, username) {
@@ -108,7 +113,7 @@ export function googleAuth(users, localPort) {
   }
 
   async function callback(req, res, params) {
-    requireLoopbackRequest(req);
+    if (!publicOrigin) requireLoopbackRequest(req);
     if (!status(req).googleReady) throw new RequestError(503, 'Google 登入尚未在這個網址啟用。');
     const state = params.get('state');
     const flow = flows.get(state);
