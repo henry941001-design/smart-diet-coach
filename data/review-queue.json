@@ -856,6 +856,69 @@
       "checkedOn": "2026-12-07",
       "sourceType": "user_report",
       "next": "使用者回報已歇業，維持下架。若公開來源明確證實原店復業，再重新核對。"
+    },
+    {
+      "name": "里洋烘焙坊 臺大一活",
+      "address": "臺北市大安區羅斯福路四段1號｜臺大第一學生活動中心",
+      "catalogId": "ntu-ac1-lee-yung",
+      "source": "https://meals.ntu.edu.tw/restaurant/info/id/210",
+      "checkedOn": "2026-12-08",
+      "status": "catalogued_menu_incomplete",
+      "next": "補分店現場價格、份量及完整供應菜單"
+    },
+    {
+      "name": "蛋白盒子 臺大一活",
+      "address": "臺北市大安區羅斯福路四段1號｜臺大第一學生活動中心",
+      "catalogId": "ntu-ac1-protein-box",
+      "source": "https://meals.ntu.edu.tw/restaurant/info/id/318",
+      "checkedOn": "2026-12-08",
+      "status": "catalogued_menu_incomplete",
+      "next": "補分店現場價格、份量及完整供應菜單"
+    },
+    {
+      "name": "糧晨GET食 臺大一活",
+      "address": "臺北市大安區羅斯福路四段1號｜臺大第一學生活動中心",
+      "catalogId": "ntu-ac1-get-food",
+      "source": "https://meals.ntu.edu.tw/restaurant/info/id/319",
+      "checkedOn": "2026-12-08",
+      "status": "catalogued_menu_incomplete",
+      "next": "補分店現場價格、份量及完整供應菜單"
+    },
+    {
+      "name": "四海遊龍 臺大一活",
+      "address": "臺北市大安區羅斯福路四段1號｜臺大第一學生活動中心",
+      "catalogId": "ntu-ac1-yuloong",
+      "source": "https://meals.ntu.edu.tw/restaurant/info/id/160",
+      "checkedOn": "2026-12-08",
+      "status": "catalogued_menu_incomplete",
+      "next": "補分店現場價格、份量及完整供應菜單"
+    },
+    {
+      "name": "水雲朵 臺大一活",
+      "address": "臺北市大安區羅斯福路四段1號｜臺大第一學生活動中心",
+      "catalogId": "ntu-ac1-drinkstore",
+      "source": "https://meals.ntu.edu.tw/restaurant/info/id/207",
+      "checkedOn": "2026-12-08",
+      "status": "catalogued_menu_incomplete",
+      "next": "補分店現場價格、份量及完整供應菜單"
+    },
+    {
+      "name": "Gia越式河粉 臺大一活",
+      "address": "臺北市大安區羅斯福路四段1號｜臺大第一學生活動中心",
+      "catalogId": "ntu-ac1-gia-pho",
+      "source": "https://meals.ntu.edu.tw/restaurant/info/id/342",
+      "checkedOn": "2026-12-08",
+      "status": "catalogued_menu_incomplete",
+      "next": "補分店現場價格、份量及完整供應菜單"
+    },
+    {
+      "name": "摩斯漢堡 台大公館店",
+      "address": "臺北市中正區羅斯福路三段306號1、2樓",
+      "catalogId": "mos-gongguan",
+      "source": "https://www.mos.com.tw/shop/search_detail.aspx?id=B381",
+      "checkedOn": "2026-12-08",
+      "status": "catalogued_menu_incomplete",
+      "next": "確認該門市實際供應項目、現場單點價與分店座標"
     }
   ],
   "sources": [
@@ -870,6 +933,12 @@
       "name": "悠遊公司指定活動攤商名單公館夜市區",
       "year": 2026,
       "url": "https://www.easycard.com.tw/_upload/files/20260813nightmarket_v1.pdf#page=2"
+    },
+    {
+      "id": "ntu-first-activity-dining",
+      "name": "臺大第一學生活動中心廠商與分櫃資料",
+      "url": "https://meals.ntu.edu.tw/restaurant/info/id/48",
+      "checkedOn": "2026-12-08"
     }
   ]
 }
